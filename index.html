@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tests interactivos para las asignaturas de ASIR">
+  <meta name="theme-color" content="#111827">
+  <title>ASIR Test Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="tests.js" defer></script>
+  <script src="asgbd-daypo.js" defer></script>
+  <script src="iaw-daypo.js" defer></script>
+  <script src="iso-daypo-68879.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" data-action="home" aria-label="Ir al inicio">
+        <span class="brand-mark">A</span>
+        <span><strong>ASIR</strong> Test Lab</span>
+      </button>
+      <div class="topbar-actions">
+        <span class="local-badge" title="Los resultados se guardan en este dispositivo">
+          <span class="status-dot"></span> Progreso local
+        </span>
+        <button class="icon-button" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM6 12a1 1 0 0 1-1 1H4a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm11.66-5.66a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0ZM8.46 15.54a1 1 0 0 1 0 1.41l-.71.71a1 1 0 0 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0Zm9.2.71a1 1 0 0 1-1.41 1.41l-.71-.71a1 1 0 0 1 1.41-1.41l.71.71ZM8.46 7.05a1 1 0 1 1-1.41 1.41l-.71-.71a1 1 0 0 1 1.41-1.41l.71.71ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <footer class="footer">
+      <span>Hecho para estudiar, fallar y volver a intentarlo.</span>
+      <span class="footer-separator">•</span>
+      <span>ASIR 2026/27</span>
+    </footer>
+  </div>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
