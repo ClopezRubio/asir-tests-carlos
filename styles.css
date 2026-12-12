@@ -113,6 +113,9 @@ button.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shado
 .test-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; box-shadow: 0 1px 0 rgba(16,24,40,.02); }
 .test-card h3 { font-size: 1.25rem; margin-bottom: 9px; }
 .test-card p { color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
+.test-title-row { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 9px; margin-bottom: 7px; }
+.test-title-row h3 { margin: 0; }
+.test-source-name { margin-bottom: 9px !important; color: var(--accent-dark) !important; font-size: .78rem; font-weight: 700; }
 .test-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: .77rem; }
 .test-actions { min-width: 185px; }
@@ -124,6 +127,23 @@ button.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shado
 .best-score { margin-top: 10px; text-align: center; color: var(--muted); font-size: .78rem; }
 .source-note { margin-top: 22px; color: var(--muted); font-size: .8rem; line-height: 1.5; }
 .source-note a { color: var(--accent-dark); }
+.catalog-heading { margin-top: 46px; }
+.catalog-heading > div { min-width: 0; }
+.catalog-heading .section-description { margin-top: 6px; }
+.daypo-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.daypo-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none; display: flex; justify-content: space-between; gap: 16px; transition: transform .18s, border-color .18s, box-shadow .18s; }
+.daypo-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow); }
+.daypo-card h3 { margin: 13px 0 6px; font-size: 1rem; line-height: 1.35; }
+.daypo-card p { margin: 0; color: var(--muted); font-size: .82rem; }
+.daypo-badges { display: flex; flex-wrap: wrap; gap: 7px; }
+.priority-badge, .import-badge { border-radius: 999px; padding: 5px 8px; font-size: .7rem; font-weight: 750; }
+.priority-badge.important { color: #b42318; background: #fee4e2; }
+.priority-badge.recommended { color: #175cd3; background: #eaf2ff; }
+.import-badge.done { color: var(--good); background: var(--good-soft); }
+.import-badge.pending { color: var(--warning); background: var(--warning-soft); }
+.external-mark { flex: 0 0 auto; color: var(--accent-dark); font-size: 1.15rem; }
+[data-theme="dark"] .priority-badge.important { color: #ff9a94; background: #48211f; }
+[data-theme="dark"] .priority-badge.recommended { color: #8db7ff; background: #172f57; }
 
 .setup-card, .quiz-card, .results-card { max-width: 820px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); }
 .setup-card { padding: clamp(24px, 5vw, 46px); }
@@ -204,6 +224,8 @@ button.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shado
   h1 { font-size: 2.45rem; }
   .hero { margin-bottom: 30px; }
   .subject-grid { grid-template-columns: 1fr; }
+  .daypo-list { grid-template-columns: 1fr; }
+  .catalog-heading { align-items: flex-start; flex-direction: column; }
   .subject-card { min-height: 170px; }
   .page-heading { align-items: flex-start; }
   .page-icon { width: 52px; height: 52px; border-radius: 15px; }
@@ -221,3 +243,4 @@ button.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shado
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+

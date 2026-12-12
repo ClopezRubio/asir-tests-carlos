@@ -15,6 +15,13 @@
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
+  const normalizarUrlDaypo = (url = "") => String(url).replace(/#test\/?$/, "").replace(/\/$/, "");
+
+  function obtenerReferenciaDaypo(test) {
+    const urlFuente = normalizarUrlDaypo(test.fuente?.url);
+    return (data.enlacesDaypo || []).find((enlace) => normalizarUrlDaypo(enlace.url) === urlFuente);
+  }
+
   const barajar = (lista) => {
     const copia = [...lista];
     for (let i = copia.length - 1; i > 0; i -= 1) {
@@ -56,6 +63,8 @@
   function renderInicio() {
     document.title = "ASIR Test Lab";
     const progreso = leerProgreso();
+    const totalPreguntas = data.tests.reduce((total, test) => total + test.preguntas.length, 0);
+    const totalEnlaces = data.enlacesDaypo?.length || 0;
     app.innerHTML = `
       <section class="hero">
         <div class="eyebrow">Banco personal de preguntas</div>
@@ -65,20 +74,25 @@
 
       <div class="section-head">
         <h2>Asignaturas</h2>
-        <p>${data.tests.length} ${data.tests.length === 1 ? "test disponible" : "tests disponibles"} · más en preparación</p>
+        <p>${data.tests.length} tests interactivos · ${totalPreguntas} preguntas · ${totalEnlaces} Daypo catalogados</p>
       </div>
       <section class="subject-grid" aria-label="Listado de asignaturas">
         ${data.asignaturas.map((asignatura) => {
           const tests = data.tests.filter((test) => test.asignaturaId === asignatura.id);
+          const enlaces = (data.enlacesDaypo || []).filter((enlace) => enlace.asignaturaId === asignatura.id);
           const intentos = tests.reduce((total, test) => total + (progreso[test.id]?.intentos || 0), 0);
+          const tieneContenido = tests.length || enlaces.length;
+          const resumen = tests.length
+            ? `${tests.length} test${tests.length === 1 ? "" : "s"} · ${intentos} intento${intentos === 1 ? "" : "s"}`
+            : `${enlaces.length} Daypo pendiente${enlaces.length === 1 ? "" : "s"}`;
           const contenido = `
             <span class="subject-code">${escapar(asignatura.codigo)}</span>
             <h3>${escapar(asignatura.nombre)}</h3>
             <div class="subject-meta">
-              <span>${tests.length ? `${tests.length} test · ${intentos} intento${intentos === 1 ? "" : "s"}` : "Sin tests todavía"}</span>
-              ${tests.length ? '<span class="subject-arrow">→</span>' : ""}
+              <span>${tieneContenido ? resumen : "Sin tests todavía"}</span>
+              ${tieneContenido ? '<span class="subject-arrow">→</span>' : ""}
             </div>`;
-          return tests.length
+          return tieneContenido
             ? `<button class="subject-card" style="--subject:${asignatura.color}" data-subject="${asignatura.id}">${contenido}</button>`
             : `<article class="subject-card empty" style="--subject:${asignatura.color}">${contenido}</article>`;
         }).join("")}
@@ -89,6 +103,7 @@
     const asignatura = data.asignaturas.find((item) => item.id === asignaturaId);
     if (!asignatura) return renderNoEncontrado();
     const tests = data.tests.filter((test) => test.asignaturaId === asignaturaId);
+    const enlaces = (data.enlacesDaypo || []).filter((enlace) => enlace.asignaturaId === asignaturaId);
     const progreso = leerProgreso();
     document.title = `${asignatura.codigo} · ASIR Test Lab`;
 
@@ -110,10 +125,15 @@
       <section class="test-list">
         ${tests.length ? tests.map((test) => {
           const guardado = progreso[test.id];
+          const referencia = obtenerReferenciaDaypo(test);
           return `
             <article class="test-card">
               <div>
-                <h3>${escapar(test.titulo)}</h3>
+                <div class="test-title-row">
+                  <h3>${escapar(test.titulo)}</h3>
+                  ${referencia ? `<span class="priority-badge ${referencia.prioridad === "Muy importante" ? "important" : "recommended"}">${escapar(referencia.prioridad)}</span>` : ""}
+                </div>
+                ${test.fuente ? `<p class="test-source-name">Banco independiente · ${escapar(test.fuente.nombre)}</p>` : ""}
                 <p>${escapar(test.descripcion)}</p>
                 <div class="test-tags">
                   <span class="tag">${test.preguntas.length} preguntas</span>
@@ -129,7 +149,29 @@
             </article>`;
         }).join("") : '<div class="empty-state">Todavía no hay tests en esta asignatura.</div>'}
       </section>
-      ${tests[0]?.fuente ? `<p class="source-note">El primer banco se ha importado y depurado a partir de <a href="${tests[0].fuente.url}" target="_blank" rel="noopener noreferrer">${escapar(tests[0].fuente.nombre)}</a>. Se han reformulado algunas opciones para evitar ambigüedades.</p>` : ""}`;
+      ${tests.length ? '<p class="source-note">Cada tarjeta corresponde a un Daypo independiente; no se mezclan preguntas de fuentes distintas. Los bancos conservan las respuestas indicadas en su fuente y, cuando una pregunta no traía cuatro opciones, solo se han añadido distractores para mantener el formato.</p>' : ""}
+      ${enlaces.length ? `
+        <div class="section-head catalog-heading">
+          <div>
+            <h2>Todos los Daypo de la asignatura</h2>
+            <p class="section-description">Cada banco se mantiene separado y conserva la relevancia indicada en Notion.</p>
+          </div>
+          <p>${enlaces.filter((enlace) => enlace.importado).length} importado${enlaces.filter((enlace) => enlace.importado).length === 1 ? "" : "s"} · ${enlaces.filter((enlace) => !enlace.importado).length} pendiente${enlaces.filter((enlace) => !enlace.importado).length === 1 ? "" : "s"}</p>
+        </div>
+        <section class="daypo-list" aria-label="Enlaces Daypo prioritarios">
+          ${enlaces.map((enlace) => `
+            <a class="daypo-card" href="${escapar(enlace.url)}" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="daypo-badges">
+                  <span class="priority-badge ${enlace.prioridad === "Muy importante" ? "important" : "recommended"}">${escapar(enlace.prioridad)}</span>
+                  <span class="import-badge ${enlace.importado ? "done" : "pending"}">${enlace.importado ? "Importado" : "Pendiente"}</span>
+                </div>
+                <h3>${escapar(enlace.titulo)}</h3>
+                <p>${enlace.preguntas} preguntas en la fuente</p>
+              </div>
+              <span class="external-mark" aria-hidden="true">↗</span>
+            </a>`).join("")}
+        </section>` : ""}`;
   }
 
   function renderPreparacion(testId) {
@@ -361,3 +403,4 @@
   window.addEventListener("hashchange", resolverRuta);
   resolverRuta();
 })();
+
