@@ -2,7 +2,7 @@
 
 Aplicación web estática para practicar preguntas tipo test de las asignaturas de ASIR.
 
-La versión actual incluye 7 tests interactivos, 591 preguntas y un catálogo de 23 bancos Daypo prioritarios. Cada Daypo se mantiene como un test independiente dentro de su asignatura y conserva la relevancia indicada en Notion. Los enlaces todavía no importados aparecen identificados como pendientes.
+La versión actual incluye 8 tests interactivos, 676 preguntas y un catálogo de 23 bancos Daypo prioritarios. Cada Daypo se mantiene como un test independiente dentro de su asignatura y conserva la relevancia indicada en Notion. Los enlaces todavía no importados aparecen identificados como pendientes.
 
 ## Publicación
 
@@ -35,4 +35,5 @@ Los datos están en los archivos JavaScript de la raíz del repositorio. El arch
 - Corrección inmediata y puntuación.
 - Repetición de preguntas falladas.
 - Mejor resultado guardado en `localStorage`.
+
 
