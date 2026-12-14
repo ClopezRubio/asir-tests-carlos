@@ -22,6 +22,17 @@
     return (data.enlacesDaypo || []).find((enlace) => normalizarUrlDaypo(enlace.url) === urlFuente);
   }
 
+  function renderExplicacion(pregunta) {
+    const referencia = pregunta.referencia;
+    if (!pregunta.explicacion && !referencia) return "";
+    const pagina = referencia?.pagina ? ` · ${/[–,-]/.test(String(referencia.pagina)) ? "págs." : "pág."} ${referencia.pagina}` : "";
+    const fuente = referencia ? [referencia.libro, referencia.edicion].filter(Boolean).join(" · ") + pagina : "";
+    return `<div class="answer-explanation">
+      ${pregunta.explicacion ? `<strong>¿Por qué?</strong><p>${escapar(pregunta.explicacion)}</p>` : ""}
+      ${fuente ? `<div class="book-reference"><span aria-hidden="true">▤</span><span><strong>En el libro:</strong> ${escapar(fuente)}</span></div>` : ""}
+    </div>`;
+  }
+
   const barajar = (lista) => {
     const copia = [...lista];
     for (let i = copia.length - 1; i > 0; i -= 1) {
@@ -269,6 +280,7 @@
         <article class="quiz-card">
           <div class="question-kicker">Pregunta ${numero}</div>
           <h1 class="question-title">${escapar(pregunta.pregunta)}</h1>
+          ${pregunta.codigo ? `<pre class="question-code"><code>${escapar(pregunta.codigo)}</code></pre>` : ""}
           ${pregunta.imagen ? `<figure class="question-media">
             <img src="${escapar(pregunta.imagen)}" alt="${escapar(pregunta.imagenAlt || "Imagen de apoyo para la pregunta")}">
             ${pregunta.imagenPie ? `<figcaption>${escapar(pregunta.imagenPie)}</figcaption>` : ""}
@@ -291,8 +303,11 @@
           </div>
           ${sesion.respondida ? `
             <div class="feedback ${sesion.seleccionada === pregunta.correcta ? "correct" : "incorrect"}">
-              <strong>${sesion.seleccionada === pregunta.correcta ? "¡Correcto!" : "Respuesta incorrecta."}</strong>
-              ${sesion.seleccionada === pregunta.correcta ? "" : `<span>La respuesta correcta es: ${escapar(pregunta.respuestas[pregunta.correcta])}</span>`}
+              <div class="feedback-summary">
+                <strong>${sesion.seleccionada === pregunta.correcta ? "¡Correcto!" : "Respuesta incorrecta."}</strong>
+                ${sesion.seleccionada === pregunta.correcta ? "" : `<span>Respuesta correcta: ${escapar(pregunta.respuestas[pregunta.correcta])}</span>`}
+              </div>
+              ${sesion.seleccionada === pregunta.correcta ? "" : renderExplicacion(pregunta)}
             </div>
             <div class="quiz-next"><button class="primary-button" data-next-question>${numero === sesion.preguntas.length ? "Ver resultado" : "Siguiente →"}</button></div>` : ""}
         </article>
@@ -403,4 +418,5 @@
   window.addEventListener("hashchange", resolverRuta);
   resolverRuta();
 })();
+
 

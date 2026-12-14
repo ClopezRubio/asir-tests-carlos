@@ -19,11 +19,15 @@ Los datos están en los archivos JavaScript de la raíz del repositorio. El arch
   imagen: "assets/preguntas/imagen-opcional.png",
   imagenAlt: "Descripción accesible de la imagen",
   respuestas: ["Opción A", "Opción B", "Opción C", "Opción D"],
-  correcta: 0
+  correcta: 0,
+  explicacion: "Breve explicación de la respuesta correcta",
+  referencia: { libro: "Nombre del libro", edicion: "3.ª ed. (2026)", pagina: 86 }
 }
 ```
 
 `correcta` es la posición de la solución empezando a contar desde cero: 0 es A, 1 es B, 2 es C y 3 es D.
+
+`explicacion` y `referencia` son opcionales. Solo aparecen después de una respuesta incorrecta. `pagina` admite tanto un número como un intervalo (por ejemplo, `"75–76"`). La propiedad opcional `codigo` permite mostrar un fragmento de código en el enunciado.
 
 ## Funcionamiento
 
@@ -32,7 +36,7 @@ Los datos están en los archivos JavaScript de la raíz del repositorio. El arch
 - Catálogo de Daypo marcados como muy importantes o muy recomendables.
 - Selección de 10, 20, 30 o todas las preguntas.
 - Orden original o aleatorio.
-- Corrección inmediata y puntuación.
+- Corrección inmediata, puntuación y explicaciones con referencias al libro cuando están disponibles (ASO: 85 preguntas revisadas).
 - Repetición de preguntas falladas.
 - Mejor resultado guardado en `localStorage`.
 

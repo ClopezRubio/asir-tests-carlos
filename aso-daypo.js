@@ -8,7 +8,7 @@
   "id": "aso-asir-aso",
   "asignaturaId": "aso",
   "titulo": "ASIR · Administración de Sistemas Operativos",
-  "descripcion": "Banco completo de Administración de Sistemas Operativos importado de Daypo, con sus 85 preguntas y corrección inmediata.",
+  "descripcion": "Banco de 85 preguntas de Daypo, revisado con el manual de ILERNA (3.ª edición, marzo de 2026), con explicaciones y referencias.",
   "actualizado": "14/12/2026",
   "fuente": {
     "nombre": "Daypo · ASIR - ASO",
@@ -17,14 +17,20 @@
   "preguntas": [
     {
       "id": "aso-asir-aso-001",
-      "pregunta": "¿Cuántas particiones podemos crear como máximo en un disco con sistema GPT?",
+      "pregunta": "Según el esquema GPT de Windows descrito en el temario, ¿cuántas particiones se pueden crear como máximo?",
       "respuestas": [
         "Ilimitadas",
         "128",
         "64",
         "4"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "En el esquema GPT que describe el libro se pueden crear hasta 128 particiones primarias sin tener que recurrir a la partición extendida de MBR.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 73
+      }
     },
     {
       "id": "aso-asir-aso-002",
@@ -35,7 +41,13 @@
         "FAT32",
         "exFAT"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "ReFS es un sistema de archivos orientado a almacenamiento empresarial y servidores. Está pensado para gestionar grandes volúmenes de datos con mayor resistencia a errores.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": "75–76"
+      }
     },
     {
       "id": "aso-asir-aso-003",
@@ -46,7 +58,13 @@
         "Alojar el cargador de arranque.",
         "Almacenar datos del usuario."
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "La ESP es una partición independiente desde la que el firmware UEFI localiza los archivos necesarios para iniciar el sistema operativo, incluido su cargador.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 75
+      }
     },
     {
       "id": "aso-asir-aso-004",
@@ -57,18 +75,30 @@
         "/bin",
         "/etc"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "En /etc se guarda la configuración general del sistema y de sus servicios. Las configuraciones personales de cada usuario normalmente están en su carpeta personal.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 86
+      }
     },
     {
       "id": "aso-asir-aso-005",
-      "pregunta": "¿Cuál es el comando en Linux para listar el contenido de un directorio?",
+      "pregunta": "¿Qué comando de Bash utiliza el temario para listar el contenido de un directorio?",
       "respuestas": [
         "list",
-        "dir",
+        "cd",
         "ls",
         "show"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "ls muestra las entradas de un directorio. Por ejemplo, ls /home lista su contenido; cd, por el contrario, cambia de directorio. La orden dir también existe en GNU/Linux, por lo que se ha sustituido esa opción ambigua de Daypo.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 89
+      }
     },
     {
       "id": "aso-asir-aso-006",
@@ -79,7 +109,13 @@
         "/admin",
         "/superuser"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "El usuario root tiene su propia carpeta personal, /root, fuera de /home, donde suelen estar las carpetas de los usuarios normales.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 86
+      }
     },
     {
       "id": "aso-asir-aso-007",
@@ -90,7 +126,13 @@
         "ReFS",
         "exFAT"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "exFAT es una variante de FAT pensada principalmente para memorias flash. A diferencia de FAT32, admite archivos de más de 4 GiB.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 76
+      }
     },
     {
       "id": "aso-asir-aso-008",
@@ -101,18 +143,30 @@
         "bcd",
         "winload.exe"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "BCD significa Boot Configuration Data. Es el almacén de configuración que consulta BOOTMGR antes de pasar el control al cargador de Windows. No es el propio ejecutable de arranque.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 79
+      }
     },
     {
       "id": "aso-asir-aso-009",
-      "pregunta": "En qué directorio de Linux se encuentran los archivos ejecutables del usuario?",
+      "pregunta": "¿En qué directorio de Linux se ubican los ejecutables de los paquetes de la distribución dentro de /usr?",
       "respuestas": [
         "/bin",
         "/sbin",
         "/usr/local/bin",
         "/usr/bin"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "/usr/bin aloja los ejecutables de los paquetes distribuidos con el sistema. /usr/local/bin se reserva habitualmente para programas instalados localmente por el administrador.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 86
+      }
     },
     {
       "id": "aso-asir-aso-010",
@@ -123,7 +177,13 @@
         "Contener los ejecutables del sistema",
         "Guardar los archivos de log del sistema"
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "/home reúne las carpetas personales de los usuarios ordinarios, con sus documentos y ajustes. Los registros suelen estar en /var/log.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 86
+      }
     },
     {
       "id": "aso-asir-aso-011",
@@ -134,7 +194,13 @@
         "ls -l",
         "rm -r"
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "La opción -r de cp hace una copia recursiva, incluyendo los archivos y subdirectorios de la carpeta de origen. mv mueve y rm elimina.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 89
+      }
     },
     {
       "id": "aso-asir-aso-012",
@@ -145,18 +211,30 @@
         "mount",
         "fsck -a"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "fsck comprueba el sistema de archivos; la opción -a solicita la reparación automática cuando está soportada. La partición debe desmontarse antes de repararla.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 89
+      }
     },
     {
       "id": "aso-asir-aso-013",
-      "pregunta": "¿Cómo se muestra la versión del kernel de Linux en uso?",
+      "pregunta": "¿Qué orden uname permite mostrar la versión del núcleo de Linux en uso?",
       "respuestas": [
         "cat /proc/version",
         "kernel -info",
         "uname -r -v",
         "linux -v"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "uname -r muestra la versión de publicación del núcleo y -v aporta información sobre su compilación. Ambos parámetros se pueden combinar.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 94
+      }
     },
     {
       "id": "aso-asir-aso-014",
@@ -167,7 +245,13 @@
         "apt list --installed",
         "yum list installed"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "apt list --installed filtra el listado de APT para mostrar los paquetes instalados; apt list sin ese filtro incluye los disponibles.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 100
+      }
     },
     {
       "id": "aso-asir-aso-015",
@@ -178,7 +262,13 @@
         "Servicio",
         "Programa"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "El hilo representa una secuencia de ejecución que el planificador puede asignar a la CPU. Un proceso puede contener varios hilos que comparten recursos.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 41
+      }
     },
     {
       "id": "aso-asir-aso-016",
@@ -189,18 +279,30 @@
         "end [PID]",
         "stop -9 [PID]"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "kill -9 envía SIGKILL al PID indicado. Fuerza la terminación del proceso, a diferencia de SIGTERM (15), que permite una finalización ordenada.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 49
+      }
     },
     {
       "id": "aso-asir-aso-017",
       "pregunta": "¿Qué instrucción en Linux abre un proceso con menor prioridad?",
       "respuestas": [
         "start /low",
-        "nice -10 [process name]",
+        "nice -n 10 [nombre del proceso]",
         "top [process name]",
         "start --priority=low"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "Un valor nice más alto implica menor prioridad de CPU. nice -n 10 es la sintaxis explícita para reducir la prioridad; el ejemplo nice -10 del libro utiliza una sintaxis equivalente antigua.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 49
+      }
     },
     {
       "id": "aso-asir-aso-018",
@@ -211,7 +313,13 @@
         "system V",
         "upstart"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "systemd organiza el arranque y los demonios mediante unidades y objetivos (targets), en lugar de depender de los niveles de ejecución tradicionales de SysV init.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 53
+      }
     },
     {
       "id": "aso-asir-aso-019",
@@ -222,18 +330,30 @@
         "Muestra todos los procesos de Firefox en ejecución.",
         "Asigna mayor prioridad a los procesos de Firefox."
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "ps -e lista los procesos del sistema. La tubería | pasa esa lista a grep, que conserva las líneas que contienen firefox.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 48
+      }
     },
     {
       "id": "aso-asir-aso-020",
       "pregunta": "¿Cuál es el propósito de systemctl --failed?",
       "respuestas": [
-        "Listar todos los servicios fallidos.",
+        "Listar todas las unidades fallidas.",
         "Detener todos los servicios que presentan errores.",
         "Reiniciar servicios que han fallado.",
         "Mostrar todos los servicios activos."
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "systemctl --failed muestra las unidades de systemd que están en estado fallido. No las detiene ni las reinicia.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 54
+      }
     },
     {
       "id": "aso-asir-aso-021",
@@ -244,7 +364,13 @@
         "Kill-Process",
         "Stop-Process"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "Stop-Process es el cmdlet que permite terminar procesos en PowerShell, por ejemplo mediante su identificador con -Id.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 45
+      }
     },
     {
       "id": "aso-asir-aso-022",
@@ -255,7 +381,13 @@
         "tree -h",
         "ps tree"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "pstree representa los procesos mediante una estructura jerárquica, de modo que se pueden ver las relaciones entre padres e hijos.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 48
+      }
     },
     {
       "id": "aso-asir-aso-023",
@@ -266,7 +398,13 @@
         "Crea un nuevo proceso con ese nombre.",
         "Reiniciar todos los procesos con ese nombre."
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "killall aplica la señal a los procesos que coinciden con el nombre indicado. kill, en cambio, suele dirigirse a un PID concreto.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 49
+      }
     },
     {
       "id": "aso-asir-aso-024",
@@ -277,7 +415,13 @@
         "Bloqueado",
         "Esperando"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "Un proceso preparado puede ejecutarse y está esperando su turno para recibir CPU. Si tuviera que esperar por un recurso o evento, estaría bloqueado.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 40
+      }
     },
     {
       "id": "aso-asir-aso-025",
@@ -288,7 +432,13 @@
         "No disponible",
         "Preparado"
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "Un proceso bloqueado no puede avanzar hasta que llegue el recurso o evento que necesita. Después puede volver a la cola de preparados.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 40
+      }
     },
     {
       "id": "aso-asir-aso-026",
@@ -299,7 +449,13 @@
         "Los procesos se programan en función del nivel de prioridad asignado.",
         "Divide el tiempo total de CPU en varias porciones o cuantos de tiempo."
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "SJF (Shortest Job First) selecciona el trabajo que se estima que tardará menos. FCFS lo hace por orden de llegada y Round Robin reparte turnos de CPU.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 42
+      }
     },
     {
       "id": "aso-asir-aso-027",
@@ -310,7 +466,13 @@
         "Es el nivel de prioridad del proceso.",
         "Es el tamaño que ocupa el proceso en la memoria."
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "El PID identifica de forma única a un proceso mientras existe. Permite consultar su estado o enviarle señales sin confundirlo con otras instancias.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 41
+      }
     },
     {
       "id": "aso-asir-aso-028",
@@ -321,18 +483,30 @@
         "IPSec",
         "SSH"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "SSH establece una conexión cifrada y autenticada para manejar equipos remotos. Telnet ofrece acceso similar, pero no protege los datos transmitidos.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 107
+      }
     },
     {
       "id": "aso-asir-aso-029",
-      "pregunta": "¿Qué protocolo permite acceder y controlar el escritorio de un ordenador remoto de manera segura independientemente de la plataforma?",
+      "pregunta": "¿Qué protocolo de escritorio remoto multiplataforma utiliza normalmente el puerto 5900?",
       "respuestas": [
         "Telnet",
         "RDP",
         "SSH",
         "VNC"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "VNC permite controlar gráficamente equipos de distintas plataformas mediante un cliente y un servidor. La seguridad depende de que se configure el cifrado o un túnel seguro.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": "107–108"
+      }
     },
     {
       "id": "aso-asir-aso-030",
@@ -343,7 +517,13 @@
         "23",
         "3389"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "RDP utiliza de forma predeterminada el puerto 3389. SSH suele utilizar el 22, Telnet el 23 y VNC el 5900.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 108
+      }
     },
     {
       "id": "aso-asir-aso-031",
@@ -354,7 +534,13 @@
         "WSUS",
         "DNS"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "WSUS centraliza la distribución y aprobación de actualizaciones de Microsoft en los equipos administrados, evitando gestionar cada máquina individualmente.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 122
+      }
     },
     {
       "id": "aso-asir-aso-032",
@@ -365,7 +551,13 @@
         "keygen-rsa",
         "rsa-genkey"
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "ssh-keygen genera pares de claves para la autenticación SSH. Para solicitar explícitamente RSA se puede ejecutar ssh-keygen -t rsa.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 112
+      }
     },
     {
       "id": "aso-asir-aso-033",
@@ -376,7 +568,13 @@
         "RDP",
         "Telnet"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "Telnet envía los datos y las credenciales sin cifrar, de modo que pueden ser interceptados. SSH es la alternativa segura para administración remota.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 108
+      }
     },
     {
       "id": "aso-asir-aso-034",
@@ -387,7 +585,13 @@
         "AES",
         "ECC"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "ECC utiliza criptografía de clave pública basada en curvas elípticas. AES y 3DES son simétricos; TCP es un protocolo de transporte.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 109
+      }
     },
     {
       "id": "aso-asir-aso-035",
@@ -396,9 +600,15 @@
         "Es el antecesor de SSL.",
         "Emplea certificados digitales para verificar la identidad.",
         "Se utiliza, de manera universal, en navegadores.",
-        "Emplea la criptografía para cifrar los datos en la capa de aplicación."
+        "Utiliza criptografía para proteger los datos durante su transmisión."
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "TLS apareció después de SSL y lo reemplazó. Por eso es incorrecto decir que TLS fue su antecesor.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 109
+      }
     },
     {
       "id": "aso-asir-aso-036",
@@ -409,7 +619,13 @@
         "Equilibrio de carga",
         "Seguridad"
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "Un servidor de aplicaciones puede almacenar datos en caché, repartir carga y aplicar controles de seguridad. Amplificar señales es una tarea de dispositivos de comunicaciones.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 134
+      }
     },
     {
       "id": "aso-asir-aso-037",
@@ -420,18 +636,30 @@
         "Costes de mantenimiento elevados",
         "Mayor consumo de ancho de banda"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "RDS puede integrarse con Active Directory para centralizar cuentas, permisos y aplicaciones disponibles para los usuarios del dominio.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 137
+      }
     },
     {
       "id": "aso-asir-aso-038",
-      "pregunta": "¿Qué tipo de licencia se necesita para acceder a los servicios proporcionados por un servidor en una red?",
+      "pregunta": "¿Qué tipo de licencia CAL permite que varios usuarios accedan a los servicios del servidor desde un mismo equipo?",
       "respuestas": [
         "Licencia de servidor",
         "CAL de dispositivo",
         "Licencia de software",
         "ML de dispositivo"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "Una CAL de dispositivo autoriza el acceso desde un equipo concreto a varios usuarios. Si se quiere licenciar a una persona que usa varios equipos, se elige una CAL de usuario.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 139
+      }
     },
     {
       "id": "aso-asir-aso-039",
@@ -442,7 +670,13 @@
         "Incrementar la capacidad de almacenamiento.",
         "Reducir el consumo de energía."
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "El certificado permite autenticar la puerta de enlace y establecer una conexión cifrada con los clientes. Su nombre debe coincidir con el nombre DNS completo del servidor.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 144
+      }
     },
     {
       "id": "aso-asir-aso-040",
@@ -453,7 +687,13 @@
         "ML de dispositivo",
         "ML por OSE"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "La ML de dispositivo concede derechos de administración de entornos de sistema operativo (OSE) desde un equipo, independientemente de quién lo utilice.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 139
+      }
     },
     {
       "id": "aso-asir-aso-041",
@@ -464,18 +704,30 @@
         "4",
         "2"
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "En el modelo de granja del libro se distribuyen los roles principales entre tres servidores: host de sesión, agente de conexión y puerta de enlace/acceso web. No se cuenta el controlador de dominio.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 154
+      }
     },
     {
       "id": "aso-asir-aso-042",
       "pregunta": "¿Cómo se garantiza la alta disponibilidad en una granja de servidores de aplicaciones?",
       "respuestas": [
-        "A través de la replicación de datos en tiempo real.",
+        "Redirigiendo las conexiones a otros servidores si uno falla.",
         "Uso exclusivo de software de código abierto.",
         "Utilizando hardware propietario.",
         "Implementando estrictas políticas de seguridad."
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "Si un servidor falla o está en mantenimiento, el agente de conexión dirige nuevas conexiones hacia otros servidores disponibles. Así se evita depender de un único host.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 153
+      }
     },
     {
       "id": "aso-asir-aso-043",
@@ -486,7 +738,13 @@
         "ML por usuario",
         "CAL de usuario"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "La CAL de usuario está asociada a la persona, no a un equipo concreto. Es apropiada cuando un usuario necesita conectarse desde distintos dispositivos.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 139
+      }
     },
     {
       "id": "aso-asir-aso-044",
@@ -497,7 +755,13 @@
         "FTP",
         "HTTP/HTTPS"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "Los servidores de aplicaciones del modelo web proporcionan acceso mediante HTTP o su variante cifrada HTTPS. SMTP se utiliza para correo, FTP para archivos y SNMP para gestión de red.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 134
+      }
     },
     {
       "id": "aso-asir-aso-045",
@@ -508,7 +772,13 @@
         "LPD",
         "CUPS"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "LPD (Line Printer Daemon) es un protocolo clásico de impresión que el libro destaca por su sencillez de implementación en Unix.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 158
+      }
     },
     {
       "id": "aso-asir-aso-046",
@@ -519,7 +789,13 @@
         "631",
         "445"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "IPP utiliza normalmente TCP 631 para enviar y gestionar trabajos de impresión. LPD emplea el 515 y SMB suele utilizar el 445.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 159
+      }
     },
     {
       "id": "aso-asir-aso-047",
@@ -530,7 +806,13 @@
         "Conectar directamente al ordenador.",
         "Representar una impresora física dentro del sistema."
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "Una impresora lógica es la representación virtual de una impresora física. Permite definir colas, configuraciones o reglas de acceso diferentes para un mismo dispositivo.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 161
+      }
     },
     {
       "id": "aso-asir-aso-048",
@@ -541,18 +823,30 @@
         "--accept-from-any",
         "--remote-any"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "cupsctl --remote-any habilita la recepción de trabajos desde cualquier dirección. --remote-admin, en cambio, habilita la administración remota.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 175
+      }
     },
     {
       "id": "aso-asir-aso-049",
-      "pregunta": "¿Cuál de los siguientes es un servicio de directorio popular?",
+      "pregunta": "¿Cuál de los siguientes es un protocolo popular de acceso a servicios de directorio?",
       "respuestas": [
         "SQL",
         "HTTP",
         "FTP",
         "LDAP"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "LDAP permite consultar y modificar información de un directorio, por ejemplo sus cuentas, grupos y recursos. SQL, HTTP y FTP tienen otros propósitos.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 8
+      }
     },
     {
       "id": "aso-asir-aso-050",
@@ -563,7 +857,13 @@
         "Árbol.",
         "Circular."
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "LDAP organiza las entradas en un árbol jerárquico. Los nodos tienen nombres que permiten identificar su posición dentro de esa jerarquía.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 10
+      }
     },
     {
       "id": "aso-asir-aso-051",
@@ -574,7 +874,13 @@
         "Tiene preferencia en la replicación de los cambios de contraseña",
         "Actualizar las referencias de objeto en su dominio que apuntan a un objeto en otro dominio"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "El maestro de infraestructura mantiene actualizadas las referencias a objetos de otros dominios. Actualizar el esquema y administrar los nombres de dominio son funciones de otros roles FSMO.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 16
+      }
     },
     {
       "id": "aso-asir-aso-052",
@@ -585,7 +891,13 @@
         "+",
         "&"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "Los filtros lógicos LDAP son AND (&), OR (|) y NOT (!). El símbolo + no corresponde a ninguno de esos operadores.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 28
+      }
     },
     {
       "id": "aso-asir-aso-053",
@@ -596,7 +908,13 @@
         "Search",
         "Bind"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "Bind permite establecer la identidad de una sesión LDAP, normalmente mediante autenticación. Search busca entradas, Add añade y Delete elimina.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 13
+      }
     },
     {
       "id": "aso-asir-aso-054",
@@ -607,7 +925,13 @@
         "Agrupar objetos relacionados, como usuarios y dispositivos",
         "Configurar los parámetros del servidor físico"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "Las OU agrupan objetos del dominio de forma lógica. Facilitan delegar su administración y gestionar configuraciones y permisos sobre grupos de objetos.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 18
+      }
     },
     {
       "id": "aso-asir-aso-055",
@@ -616,9 +940,15 @@
         "Un protocolo de comunicación específico.",
         "Un tipo de política de seguridad.",
         "Una única base de datos que almacena toda la configuración de red.",
-        "Un conjunto de árboles de dominio cuyos espacios de nombres no son contiguos."
+        "Una estructura que puede reunir varios árboles de dominio con espacios de nombres no contiguos."
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "Un bosque es la estructura superior de Active Directory: puede reunir varios árboles de dominios con espacios de nombres distintos, compartiendo un esquema y relaciones de confianza.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": "18–19"
+      }
     },
     {
       "id": "aso-asir-aso-056",
@@ -629,7 +959,13 @@
         "Almacenar todas las políticas de seguridad",
         "Controlar el acceso a internet"
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "El catálogo global conserva información sobre objetos de los dominios del bosque y permite encontrarlos sin conocer previamente el dominio al que pertenecen.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 19
+      }
     },
     {
       "id": "aso-asir-aso-057",
@@ -640,7 +976,13 @@
         "Gestionar las contraseñas de los usuarios",
         "Actualizar el esquema de los servicios de dominio"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "El maestro de esquema es el rol FSMO autorizado para modificar las definiciones de clases y atributos del directorio. Existe uno por bosque.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 16
+      }
     },
     {
       "id": "aso-asir-aso-058",
@@ -651,7 +993,13 @@
         "Nombre común.",
         "Identificador de usuario."
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "cn es la abreviatura de Common Name (nombre común). ou identifica una unidad organizativa, dc un componente de dominio y uid un identificador de usuario.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": "9–12"
+      }
     },
     {
       "id": "aso-asir-aso-059",
@@ -662,7 +1010,13 @@
         "Configurar la infraestructura de red",
         "Definir los permisos sobre los objetos del directorio"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "Una ACL establece qué usuarios o grupos tienen permisos sobre un objeto, por ejemplo de lectura o modificación. No es el inventario de usuarios.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 32
+      }
     },
     {
       "id": "aso-asir-aso-060",
@@ -673,7 +1027,13 @@
         "SSH",
         "DNS"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "SSH proporciona una consola remota segura para administrar dispositivos. HTTP, DHCP y DNS tienen funciones diferentes.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 191
+      }
     },
     {
       "id": "aso-asir-aso-061",
@@ -684,7 +1044,13 @@
         "iSCSI",
         "Samba"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "DFS permite presentar carpetas de distintos servidores mediante una ruta lógica común. Los usuarios no necesitan saber en qué servidor físico está cada recurso.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 213
+      }
     },
     {
       "id": "aso-asir-aso-062",
@@ -695,7 +1061,13 @@
         "Intercompatibilidad.",
         "Rendimiento."
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "El libro señala dificultades de compatibilidad, seguridad, rendimiento, experiencia de usuario, administración y escalabilidad. No incluye la velocidad de Internet como reto independiente en esa enumeración.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 187
+      }
     },
     {
       "id": "aso-asir-aso-063",
@@ -706,7 +1078,13 @@
         "SFTP",
         "HTTP"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "SFTP transfiere archivos a través de una conexión SSH. SMTP y POP3 son protocolos de correo y HTTP se utiliza para recursos web.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 191
+      }
     },
     {
       "id": "aso-asir-aso-064",
@@ -717,7 +1095,13 @@
         "Cloud Computing.",
         "Uso de estándares."
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "La virtualización y los contenedores permiten desplegar entornos de software de manera rápida y aprovechar una misma máquina física para alojar varios sistemas aislados.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 190
+      }
     },
     {
       "id": "aso-asir-aso-065",
@@ -725,10 +1109,16 @@
       "respuestas": [
         "Simplificar la configuración de hardware.",
         "Optimizar el rendimiento global de la red.",
-        "Proporcionar una interfaz de usuario única.",
+        "Implementar un punto de entrada único a la red.",
         "Garantizar la interoperabilidad de los sistemas."
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "El directorio único centraliza la autenticación y el acceso a los recursos de la red. El solucionario (pág. 271) confirma que el beneficio principal es contar con un punto de entrada único, no una interfaz gráfica común.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": "191, 271"
+      }
     },
     {
       "id": "aso-asir-aso-066",
@@ -739,7 +1129,13 @@
         "El nombre de anfitrión se obtiene a partir del servidor de nombres.",
         "A partir de una dirección IP se obtiene el nombre del anfitrión."
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "La resolución inversa parte de una IP y busca su nombre mediante registros PTR. La resolución directa hace lo contrario, normalmente con A o AAAA.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 195
+      }
     },
     {
       "id": "aso-asir-aso-067",
@@ -750,7 +1146,13 @@
         "no_root_check",
         "no_root_squash"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "rw autoriza operaciones de lectura y escritura sobre el recurso exportado. sync controla cuándo se confirman las escrituras y no_root_squash afecta al tratamiento de root.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 210
+      }
     },
     {
       "id": "aso-asir-aso-068",
@@ -761,7 +1163,13 @@
         "Cualquier carácter alfanumérico.",
         "Cualquier carácter excepto el de nueva línea."
       ],
-      "correcta": 3
+      "correcta": 3,
+      "explicacion": "En las expresiones regulares, el punto suele representar un carácter cualquiera salvo el salto de línea. ^ y $ representan posiciones de inicio y fin.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 241
+      }
     },
     {
       "id": "aso-asir-aso-069",
@@ -772,7 +1180,13 @@
         "CALL",
         "EXECUTE"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "CALL ejecuta otro archivo .bat o una etiqueta del mismo archivo y permite volver al punto desde el que se llamó.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 237
+      }
     },
     {
       "id": "aso-asir-aso-070",
@@ -783,7 +1197,13 @@
         "REM",
         "#"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "REM introduce un comentario en batch. El intérprete no ejecuta ese texto como una orden.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 237
+      }
     },
     {
       "id": "aso-asir-aso-071",
@@ -794,7 +1214,13 @@
         "Para modificar la política de ejecución",
         "Para definir variables de ejecución"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "Set-ExecutionPolicy modifica la política que determina las condiciones en las que PowerShell permite ejecutar scripts. RemoteSigned es un ejemplo de política.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 251
+      }
     },
     {
       "id": "aso-asir-aso-072",
@@ -805,7 +1231,13 @@
         "Eliminar un comando existente.",
         "Ejecutar un comando específico."
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "Get-Command descubre órdenes disponibles, incluidos cmdlets y funciones. Se pueden utilizar filtros para limitar la búsqueda.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 251
+      }
     },
     {
       "id": "aso-asir-aso-073",
@@ -816,7 +1248,13 @@
         "Muestra el valor de la variable fecha",
         "Compara la fecha actual con el valor de la variable"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "El prefijo $ expande el valor de la variable fecha, y echo lo muestra en la salida estándar. No asigna un valor nuevo a la variable.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": "243–244"
+      }
     },
     {
       "id": "aso-asir-aso-074",
@@ -827,7 +1265,13 @@
         ";",
         "//"
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "Colocar & al final de una orden permite iniciarla en segundo plano y seguir utilizando la terminal. | sirve para conectar dos órdenes.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 239
+      }
     },
     {
       "id": "aso-asir-aso-075",
@@ -838,7 +1282,13 @@
         "Read-host",
         "Input-read"
       ],
-      "correcta": 2
+      "correcta": 2,
+      "explicacion": "Read-Host solicita texto al usuario a través de la consola y devuelve el valor introducido. Write-Host realiza la operación de salida.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 252
+      }
     },
     {
       "id": "aso-asir-aso-076",
@@ -849,7 +1299,13 @@
         "Crear un enlace simbólico",
         "Comprimir el archivo"
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "chmod +x añade el permiso de ejecución del archivo. Esto permite ejecutar directamente un script que tenga indicado su intérprete.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 243
+      }
     },
     {
       "id": "aso-asir-aso-077",
@@ -860,7 +1316,13 @@
         "Ejecución en segundo plano",
         "Sustitución de órdenes"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "La tubería | conecta la salida estándar de una orden con la entrada estándar de otra. Permite encadenar herramientas, como ps y grep.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 238
+      }
     },
     {
       "id": "aso-asir-aso-078",
@@ -871,7 +1333,13 @@
         "Editar archivos de texto.",
         "Cambiar los permisos de un archivo."
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "grep selecciona las líneas que coinciden con el patrón indicado, incluidos patrones expresados mediante expresiones regulares.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 246
+      }
     },
     {
       "id": "aso-asir-aso-079",
@@ -882,51 +1350,85 @@
         ";",
         "#"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "En PowerShell, + también concatena cadenas: 'hola' + ' mundo' produce 'hola mundo'. Con números realiza una suma.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 253
+      }
     },
     {
       "id": "aso-asir-aso-080",
-      "pregunta": "¿Cuál es el resultado de ejecutar el script calculoEdad.sh 2?",
+      "pregunta": "¿Cuál es el resultado de ejecutar el script calculoEdad.sh 2? (Código de práctica reconstruido)",
       "respuestas": [
         "2 -le 18",
         "Eres menor de edad",
         "Eres mayor de edad",
         "No devuelve resultado"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "codigo": "#!/bin/bash\nif [ \"$1\" -lt 18 ]; then\n  echo \"Eres menor de edad\"\nelse\n  echo \"Eres mayor de edad\"\nfi",
+      "explicacion": "$1 recibe el primer argumento del script, que vale 2. Como 2 es menor que 18, la condición es verdadera y se imprime el mensaje de menor de edad.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": "245–248"
+      }
     },
     {
       "id": "aso-asir-aso-081",
-      "pregunta": "¿Cuál es el resultado que mostrará el \"echo\" del siguiente código, sabiendo que ciencias=7 y letras=8?",
+      "pregunta": "¿Qué mostrará echo si ciencias=7 y letras=8? (Código de práctica reconstruido)",
       "respuestas": [
         "El programa no se ejecuta, devuelve un error",
         "Nota media: 7,5",
         "Nota media: 8",
         "Nota media: 7"
       ],
-      "correcta": 3
+      "correcta": 3,
+      "codigo": "media=$(((ciencias + letras) / 2))\necho \"Nota media: $media\"",
+      "explicacion": "La expansión aritmética $((...)) de Bash opera con enteros. (7 + 8) / 2 da 7 porque la división descarta la parte fraccionaria.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 247
+      }
     },
     {
       "id": "aso-asir-aso-082",
-      "pregunta": "El siguiente código está alojado en un archivo de nombre parimpar.sh. \nAl ejecutar la línea ./parimpar.sh 7 ¿Qué resultado se obtendría?",
+      "pregunta": "Al ejecutar ./parimpar.sh 7, ¿qué resultado se obtiene? (Código de práctica reconstruido)",
       "respuestas": [
         "El resultado sería: Par",
         "El resultado sería: 3.5",
         "El resultado sería: Impar",
         "El programa no admite la inclusión de parámetros de entrada."
       ],
-      "correcta": 2
+      "correcta": 2,
+      "codigo": "#!/bin/bash\nif (( $1 % 2 == 0 )); then\n  echo \"Par\"\nelse\n  echo \"Impar\"\nfi",
+      "explicacion": "El operador % calcula el resto de una división. Al dividir 7 entre 2 queda resto 1, así que no se cumple la condición de paridad.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": "247–248"
+      }
     },
     {
       "id": "aso-asir-aso-083",
-      "pregunta": "¿Cuál es la función del siguiente código en bash?",
+      "pregunta": "¿Cuál es la función del siguiente código Bash? (Código de práctica reconstruido)",
       "respuestas": [
         "Crea un archivo nombre.txt con el contenido introducido para la variable Name.",
         "Crea un archivo Name.txt con el contenido \"Nombre\".",
         "Crea un archivo nombre.txt con el contenido \"Name\".",
         "Devuelve un error."
       ],
-      "correcta": 0
+      "correcta": 0,
+      "codigo": "read -p \"Nombre: \" Name\necho \"$Name\" > nombre.txt",
+      "explicacion": "read guarda el texto introducido en la variable Name. echo lo expande y > redirige la salida a nombre.txt, creando el archivo o sobrescribiendo su contenido anterior.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 246
+      }
     },
     {
       "id": "aso-asir-aso-084",
@@ -937,7 +1439,13 @@
         "Windows Server Upgrade Services",
         "Windows Server Unexpected Shutdown"
       ],
-      "correcta": 0
+      "correcta": 0,
+      "explicacion": "Windows Server Update Services es la herramienta de Microsoft para administrar actualizaciones de equipos Windows desde un servidor central.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 122
+      }
     },
     {
       "id": "aso-asir-aso-085",
@@ -948,7 +1456,13 @@
         "Centralized User Printing Server",
         "Common User Printing Server"
       ],
-      "correcta": 1
+      "correcta": 1,
+      "explicacion": "CUPS significa Common UNIX Printing System. Es un sistema de impresión que gestiona impresoras, colas y trabajos en sistemas tipo Unix.",
+      "referencia": {
+        "libro": "Administración de Sistemas Operativos",
+        "edicion": "3.ª ed. (marzo de 2026)",
+        "pagina": 162
+      }
     }
   ]
 };
