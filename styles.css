@@ -113,6 +113,8 @@ button.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shado
 .test-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; box-shadow: 0 1px 0 rgba(16,24,40,.02); }
 .test-card h3 { font-size: 1.25rem; margin-bottom: 9px; }
 .test-card p { color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
+.review-card { border-color: color-mix(in srgb, var(--accent) 32%, var(--line)); }
+.review-card p { margin-bottom: 0; }
 .test-title-row { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 9px; margin-bottom: 7px; }
 .test-title-row h3 { margin: 0; }
 .test-source-name { margin-bottom: 9px !important; color: var(--accent-dark) !important; font-size: .78rem; font-weight: 700; }
@@ -122,6 +124,7 @@ button.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shado
 .primary-button, .secondary-button { width: 100%; border-radius: 13px; padding: 12px 17px; cursor: pointer; font-weight: 700; border: 1px solid transparent; }
 .primary-button { background: var(--accent); color: white; box-shadow: 0 8px 20px rgba(91,76,240,.2); }
 .primary-button:hover { background: var(--accent-dark); }
+.primary-button:disabled { background: var(--surface-2); color: var(--muted); border-color: var(--line); cursor: default; box-shadow: none; }
 .secondary-button { background: var(--surface); border-color: var(--line); }
 .secondary-button:hover { border-color: var(--accent); }
 .best-score { margin-top: 10px; text-align: center; color: var(--muted); font-size: .78rem; }
@@ -191,8 +194,13 @@ button.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shado
 .answer-explanation p { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
 .book-reference { display: flex; align-items: baseline; gap: 8px; padding-top: 9px; margin-top: 3px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.45; }
 .book-reference strong { color: var(--ink); }
-.quiz-next { margin-top: 18px; display: flex; justify-content: flex-end; }
-.quiz-next .primary-button { width: auto; min-width: 145px; }
+.quiz-next { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.quiz-next button { width: auto; }
+.quiz-next .primary-button { min-width: 145px; }
+.review-notice { margin: 12px 0 0; color: var(--muted); font-size: .9rem; }
+.review-confirm { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+.review-confirm p { margin: 5px 0 0; color: var(--muted); }
+.review-confirm .quiz-next { margin-top: 12px; }
 
 .results-card { padding: clamp(26px, 6vw, 54px); text-align: center; }
 .result-ring { --score: 0; width: 155px; height: 155px; margin: 0 auto 26px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) calc(var(--score) * 1%), var(--line) 0); position: relative; }

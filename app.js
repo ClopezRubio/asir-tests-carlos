@@ -6,6 +6,7 @@
   const liveRegion = document.querySelector("#live-region");
   const themeButton = document.querySelector("#theme-toggle");
   const storageKey = "asir-test-lab-progress-v1";
+  const prefijoRepaso = "asir-test-lab-repaso-v1:";
   let sesion = null;
 
   const escapar = (texto = "") => String(texto)
@@ -62,6 +63,27 @@
     localStorage.setItem(storageKey, JSON.stringify(progreso));
   }
 
+  function claveRepaso(testId, preguntaId) {
+    return `${prefijoRepaso}${testId}:${preguntaId}`;
+  }
+
+  function obtenerTestRepaso(asignaturaId) {
+    const preguntas = [];
+    try {
+      for (const test of data.tests) {
+        if (test.asignaturaId !== asignaturaId) continue;
+        for (const pregunta of test.preguntas) {
+          if (localStorage.getItem(claveRepaso(test.id, pregunta.id))) {
+            preguntas.push({ ...pregunta, testOrigenId: test.id });
+          }
+        }
+      }
+    } catch {
+      return { titulo: "Repasar falladas", asignaturaId, preguntas: [], esRepaso: true, guardadoNoDisponible: true };
+    }
+    return { titulo: "Repasar falladas", asignaturaId, preguntas, esRepaso: true };
+  }
+
   function anunciar(mensaje) {
     liveRegion.textContent = "";
     window.setTimeout(() => { liveRegion.textContent = mensaje; }, 20);
@@ -116,6 +138,11 @@
     const tests = data.tests.filter((test) => test.asignaturaId === asignaturaId);
     const enlaces = (data.enlacesDaypo || []).filter((enlace) => enlace.asignaturaId === asignaturaId);
     const progreso = leerProgreso();
+    const repaso = obtenerTestRepaso(asignaturaId);
+    const pendientes = repaso.preguntas.length;
+    let textoRepaso = "Aquí aparecerán las preguntas que falles en esta asignatura.";
+    if (repaso.guardadoNoDisponible) textoRepaso = "No se puede acceder a las preguntas guardadas en este navegador.";
+    else if (pendientes) textoRepaso = `${pendientes} pregunta${pendientes === 1 ? " pendiente" : "s pendientes"} de repasar.`;
     document.title = `${asignatura.codigo} · ASIR Test Lab`;
 
     app.innerHTML = `
@@ -159,8 +186,18 @@
               </div>
             </article>`;
         }).join("") : '<div class="empty-state">Todavía no hay tests en esta asignatura.</div>'}
+        ${tests.length ? `
+          <article class="test-card review-card">
+            <div>
+              <h3>Repasar falladas</h3>
+              <p>${textoRepaso}</p>
+            </div>
+            <div class="test-actions">
+              <button class="primary-button" data-setup-review="${asignaturaId}" ${pendientes ? "" : "disabled"}>Preparar repaso</button>
+            </div>
+          </article>` : ""}
       </section>
-      ${tests.length ? '<p class="source-note">Cada tarjeta corresponde a un Daypo independiente; no se mezclan preguntas de fuentes distintas. Los bancos conservan las respuestas indicadas en su fuente y, cuando una pregunta no traía cuatro opciones, solo se han añadido distractores para mantener el formato.</p>' : ""}
+      ${tests.length ? '<p class="source-note">Cada banco de preguntas mantiene su enlace de origen y su relevancia. El test de repaso reúne las preguntas que has fallado en esta asignatura.</p>' : ""}
       ${enlaces.length ? `
         <div class="section-head catalog-heading">
           <div>
@@ -185,10 +222,10 @@
         </section>` : ""}`;
   }
 
-  function renderPreparacion(testId) {
-    const test = data.tests.find((item) => item.id === testId);
+  function renderPreparacion(test) {
     if (!test) return renderNoEncontrado();
     const asignatura = data.asignaturas.find((item) => item.id === test.asignaturaId);
+    if (!asignatura) return renderNoEncontrado();
     document.title = `Preparar ${test.titulo} · ASIR Test Lab`;
 
     app.innerHTML = `
@@ -198,7 +235,10 @@
       <section class="setup-card">
         <div class="eyebrow">${escapar(asignatura.codigo)} · Configuración</div>
         <h1>${escapar(test.titulo)}</h1>
-        <p>Selecciona cuántas preguntas quieres practicar. Las respuestas se corregirán en el momento y al final podrás repetir únicamente las que hayas fallado.</p>
+        ${test.esRepaso && !test.preguntas.length ? `
+          <p>${test.guardadoNoDisponible ? "No se puede acceder a las preguntas guardadas en este navegador." : "Ya no quedan preguntas pendientes de repasar en esta asignatura."}</p>
+          <div class="setup-buttons"><button class="secondary-button" data-subject="${asignatura.id}">Volver a la asignatura</button></div>` : `
+        <p>${test.esRepaso ? "Después de responder puedes quitar la pregunta del repaso si ya la tienes dominada." : "Selecciona cuántas preguntas quieres practicar. Al final podrás repetir las que hayas fallado."}</p>
         <div class="setup-options">
           <div class="setup-option">
             <label for="question-count">Número de preguntas</label>
@@ -218,9 +258,9 @@
           </div>
         </div>
         <div class="setup-buttons">
-          <button class="primary-button" data-start-test="${test.id}">Comenzar</button>
+          <button class="primary-button" ${test.esRepaso ? `data-start-review="${asignatura.id}"` : `data-start-test="${test.id}"`}>Comenzar</button>
           <button class="secondary-button" data-subject="${asignatura.id}">Cancelar</button>
-        </div>
+        </div>`}
       </section>`;
   }
 
@@ -233,32 +273,39 @@
     return aleatorio ? barajar(preparadas) : preparadas;
   }
 
-  function iniciarTest(testId, preguntasPersonalizadas = null) {
-    const test = data.tests.find((item) => item.id === testId);
+  function iniciarTest(test, preguntasPersonalizadas = null) {
+    if (!test) return renderNoEncontrado();
     const selectorCantidad = document.querySelector("#question-count");
     const selectorOrden = document.querySelector("#question-order");
     const aleatorio = preguntasPersonalizadas ? true : selectorOrden?.value !== "original";
     const cantidad = preguntasPersonalizadas
       ? preguntasPersonalizadas.length
       : selectorCantidad?.value === "all" ? test.preguntas.length : Number(selectorCantidad?.value || test.preguntas.length);
-    const base = preguntasPersonalizadas || test.preguntas;
+    const base = preguntasPersonalizadas || (test.esRepaso
+      ? test.preguntas
+      : test.preguntas.map((pregunta) => ({ ...pregunta, testOrigenId: test.id })));
+    if (!base.length) return renderPreparacion(test);
     const preguntas = prepararPreguntas(base, aleatorio).slice(0, cantidad);
 
     sesion = {
-      testId,
+      test,
       preguntas,
       indice: 0,
       aciertos: 0,
       fallos: 0,
       respondida: false,
       seleccionada: null,
+      confirmandoRetirada: false,
+      retirada: false,
+      avisoRepaso: "",
+      terminada: false,
       falladas: []
     };
     renderPregunta();
   }
 
   function renderPregunta() {
-    const test = data.tests.find((item) => item.id === sesion.testId);
+    const test = sesion.test;
     const pregunta = sesion.preguntas[sesion.indice];
     const numero = sesion.indice + 1;
     const progreso = Math.round((numero / sesion.preguntas.length) * 100);
@@ -309,14 +356,27 @@
               </div>
               ${sesion.seleccionada === pregunta.correcta ? "" : renderExplicacion(pregunta)}
             </div>
-            <div class="quiz-next"><button class="primary-button" data-next-question>${numero === sesion.preguntas.length ? "Ver resultado" : "Siguiente →"}</button></div>` : ""}
+            ${sesion.avisoRepaso ? `<p class="review-notice">${escapar(sesion.avisoRepaso)}</p>` : ""}
+            ${sesion.confirmandoRetirada ? `
+              <div class="review-confirm" role="group" aria-labelledby="review-confirm-title">
+                <strong id="review-confirm-title">¿Quitar esta pregunta del repaso?</strong>
+                <p>Si vuelves a fallarla, se guardará de nuevo.</p>
+                <div class="quiz-next">
+                  <button class="secondary-button" data-cancel-remove-review>Cancelar</button>
+                  <button class="primary-button" data-confirm-remove-review>Confirmar retirada</button>
+                </div>
+              </div>` : `
+              <div class="quiz-next">
+                ${test.esRepaso && !sesion.retirada ? '<button class="secondary-button" data-remove-review>Quitar del repaso</button>' : ""}
+                <button class="primary-button" data-next-question>${numero === sesion.preguntas.length ? "Ver resultado" : "Siguiente →"}</button>
+              </div>`}` : ""}
         </article>
       </section>`;
     app.focus({ preventScroll: true });
   }
 
   function responder(indice) {
-    if (!sesion || sesion.respondida) return;
+    if (!sesion || sesion.respondida || sesion.terminada) return;
     const pregunta = sesion.preguntas[sesion.indice];
     sesion.respondida = true;
     sesion.seleccionada = indice;
@@ -326,16 +386,44 @@
     } else {
       sesion.fallos += 1;
       sesion.falladas.push(pregunta);
-      anunciar(`Respuesta incorrecta. La correcta es ${pregunta.respuestas[pregunta.correcta]}`);
+      try {
+        const clave = claveRepaso(pregunta.testOrigenId, pregunta.id);
+        if (!localStorage.getItem(clave)) {
+          localStorage.setItem(clave, "1");
+          sesion.avisoRepaso = "Guardada en Repasar falladas.";
+        }
+      } catch {
+        sesion.avisoRepaso = "No se pudo guardar la pregunta para repasar.";
+      }
+      anunciar(`Respuesta incorrecta. La correcta es ${pregunta.respuestas[pregunta.correcta]}. ${sesion.avisoRepaso}`);
     }
     renderPregunta();
   }
 
+  function confirmarRetirada() {
+    if (!sesion?.confirmandoRetirada) return;
+    const pregunta = sesion.preguntas[sesion.indice];
+    try {
+      localStorage.removeItem(claveRepaso(pregunta.testOrigenId, pregunta.id));
+      sesion.retirada = true;
+      sesion.avisoRepaso = "Pregunta quitada del repaso.";
+    } catch {
+      sesion.avisoRepaso = "No se pudo quitar la pregunta del repaso.";
+    }
+    sesion.confirmandoRetirada = false;
+    renderPregunta();
+    anunciar(sesion.avisoRepaso);
+    document.querySelector(sesion.retirada ? "[data-next-question]" : "[data-remove-review]")?.focus();
+  }
+
   function siguientePregunta() {
+    if (!sesion?.respondida || sesion.terminada || sesion.confirmandoRetirada) return;
     if (sesion.indice < sesion.preguntas.length - 1) {
       sesion.indice += 1;
       sesion.respondida = false;
       sesion.seleccionada = null;
+      sesion.retirada = false;
+      sesion.avisoRepaso = "";
       renderPregunta();
     } else {
       renderResultado();
@@ -343,10 +431,11 @@
   }
 
   function renderResultado() {
-    const test = data.tests.find((item) => item.id === sesion.testId);
+    const test = sesion.test;
+    sesion.terminada = true;
     const total = sesion.preguntas.length;
     const porcentaje = Math.round((sesion.aciertos / total) * 100);
-    guardarResultado(sesion.testId, porcentaje);
+    if (!test.esRepaso) guardarResultado(test.id, porcentaje);
     document.title = `Resultado: ${porcentaje}% · ASIR Test Lab`;
     const mensaje = porcentaje >= 90 ? "Dominio excelente" : porcentaje >= 70 ? "Vas por muy buen camino" : porcentaje >= 50 ? "Buena base, toca afianzar" : "Ahora sabes qué debes repasar";
 
@@ -362,8 +451,8 @@
           <div class="result-stat"><strong>${total}</strong><span>Preguntas</span></div>
         </div>
         <div class="result-actions">
-          ${sesion.falladas.length ? '<button class="primary-button" data-retry-failed>Repetir falladas</button>' : ""}
-          <button class="secondary-button" data-repeat-test>Repetir test</button>
+          ${!test.esRepaso && sesion.falladas.length ? '<button class="primary-button" data-retry-failed>Repetir falladas</button>' : ""}
+          <button class="secondary-button" data-repeat-test>${test.esRepaso ? "Volver al repaso" : "Repetir test"}</button>
           <button class="secondary-button" data-subject="${test.asignaturaId}">Volver a la asignatura</button>
         </div>
       </section>`;
@@ -380,31 +469,43 @@
     sesion = null;
     if (!partes.length) return renderInicio();
     if (partes[0] === "asignatura" && partes[1]) return renderAsignatura(partes[1]);
-    if (partes[0] === "test" && partes[1]) return renderPreparacion(partes[1]);
+    if (partes[0] === "test" && partes[1]) return renderPreparacion(data.tests.find((test) => test.id === partes[1]));
+    if (partes[0] === "repaso" && partes[1]) return renderPreparacion(obtenerTestRepaso(partes[1]));
     return renderNoEncontrado();
   }
 
   document.addEventListener("click", (evento) => {
-    const objetivo = evento.target.closest("[data-action], [data-subject], [data-setup-test], [data-start-test], [data-answer], [data-next-question], [data-quit-test], [data-retry-failed], [data-repeat-test]");
+    const objetivo = evento.target.closest("[data-action], [data-subject], [data-setup-test], [data-start-test], [data-setup-review], [data-start-review], [data-answer], [data-next-question], [data-quit-test], [data-retry-failed], [data-repeat-test], [data-remove-review], [data-cancel-remove-review], [data-confirm-remove-review]");
     if (!objetivo) return;
     if (objetivo.dataset.action === "home") navegar("#/");
     else if (objetivo.dataset.subject) navegar(`#/asignatura/${objetivo.dataset.subject}`);
     else if (objetivo.dataset.setupTest) navegar(`#/test/${objetivo.dataset.setupTest}`);
-    else if (objetivo.dataset.startTest) iniciarTest(objetivo.dataset.startTest);
+    else if (objetivo.dataset.startTest) iniciarTest(data.tests.find((test) => test.id === objetivo.dataset.startTest));
+    else if (objetivo.dataset.setupReview) navegar(`#/repaso/${objetivo.dataset.setupReview}`);
+    else if (objetivo.dataset.startReview) iniciarTest(obtenerTestRepaso(objetivo.dataset.startReview));
     else if (objetivo.dataset.answer !== undefined) responder(Number(objetivo.dataset.answer));
     else if (objetivo.hasAttribute("data-next-question")) siguientePregunta();
     else if (objetivo.hasAttribute("data-quit-test")) {
-      const test = data.tests.find((item) => item.id === sesion?.testId);
-      navegar(`#/asignatura/${test?.asignaturaId || "iso"}`);
+      navegar(`#/asignatura/${sesion.test.asignaturaId}`);
+    } else if (objetivo.hasAttribute("data-retry-failed")) iniciarTest(sesion.test, sesion.falladas);
+    else if (objetivo.hasAttribute("data-repeat-test")) resolverRuta();
+    else if (objetivo.hasAttribute("data-remove-review") || objetivo.hasAttribute("data-cancel-remove-review")) {
+      sesion.confirmandoRetirada = objetivo.hasAttribute("data-remove-review");
+      renderPregunta();
+      document.querySelector(sesion.confirmandoRetirada ? "[data-cancel-remove-review]" : "[data-remove-review]")?.focus();
+    } else if (objetivo.hasAttribute("data-confirm-remove-review")) {
+      confirmarRetirada();
     }
-    else if (objetivo.hasAttribute("data-retry-failed")) iniciarTest(sesion.testId, sesion.falladas);
-    else if (objetivo.hasAttribute("data-repeat-test")) navegar(`#/test/${sesion.testId}`);
   });
 
   document.addEventListener("keydown", (evento) => {
-    if (!sesion) return;
+    if (!sesion || sesion.terminada) return;
+    if (sesion.confirmandoRetirada) {
+      if (evento.key === "Escape") document.querySelector("[data-cancel-remove-review]")?.click();
+      return;
+    }
     if (!sesion.respondida && ["1", "2", "3", "4"].includes(evento.key)) responder(Number(evento.key) - 1);
-    else if (sesion.respondida && evento.key === "Enter") siguientePregunta();
+    else if (sesion.respondida && evento.key === "Enter" && evento.target === app) siguientePregunta();
   });
 
   const temaGuardado = localStorage.getItem("asir-test-lab-theme");

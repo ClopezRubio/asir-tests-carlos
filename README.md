@@ -38,6 +38,7 @@ Los datos están en los archivos JavaScript de la raíz del repositorio. El arch
 - Orden original o aleatorio.
 - Corrección inmediata, puntuación y explicaciones en los ocho tests, con referencias a la edición y página del libro cuando están disponibles.
 - Repetición de preguntas falladas.
+- Repaso por asignatura con las preguntas falladas guardadas en el navegador. Cada pregunta se retira manualmente tras confirmar.
 - Mejor resultado guardado en `localStorage`.
 
 
