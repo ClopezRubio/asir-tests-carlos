@@ -67,6 +67,23 @@
     return `${prefijoRepaso}${testId}:${preguntaId}`;
   }
 
+  function preguntaGuardada(pregunta) {
+    try {
+      return localStorage.getItem(claveRepaso(pregunta.testOrigenId, pregunta.id)) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function guardarParaRepaso(pregunta) {
+    try {
+      localStorage.setItem(claveRepaso(pregunta.testOrigenId, pregunta.id), "1");
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   function obtenerTestRepaso(asignaturaId) {
     const preguntas = [];
     try {
@@ -79,9 +96,9 @@
         }
       }
     } catch {
-      return { titulo: "Repasar falladas", asignaturaId, preguntas: [], esRepaso: true, guardadoNoDisponible: true };
+      return { titulo: "Preguntas para repasar", asignaturaId, preguntas: [], esRepaso: true, guardadoNoDisponible: true };
     }
-    return { titulo: "Repasar falladas", asignaturaId, preguntas, esRepaso: true };
+    return { titulo: "Preguntas para repasar", asignaturaId, preguntas, esRepaso: true };
   }
 
   function anunciar(mensaje) {
@@ -140,7 +157,7 @@
     const progreso = leerProgreso();
     const repaso = obtenerTestRepaso(asignaturaId);
     const pendientes = repaso.preguntas.length;
-    let textoRepaso = "Aquí aparecerán las preguntas que falles en esta asignatura.";
+    let textoRepaso = "Aquí aparecerán las preguntas que falles o añadas al repaso.";
     if (repaso.guardadoNoDisponible) textoRepaso = "No se puede acceder a las preguntas guardadas en este navegador.";
     else if (pendientes) textoRepaso = `${pendientes} pregunta${pendientes === 1 ? " pendiente" : "s pendientes"} de repasar.`;
     document.title = `${asignatura.codigo} · ASIR Test Lab`;
@@ -189,7 +206,7 @@
         ${tests.length ? `
           <article class="test-card review-card">
             <div>
-              <h3>Repasar falladas</h3>
+              <h3>${repaso.titulo}</h3>
               <p>${textoRepaso}</p>
             </div>
             <div class="test-actions">
@@ -197,7 +214,7 @@
             </div>
           </article>` : ""}
       </section>
-      ${tests.length ? '<p class="source-note">Cada banco de preguntas mantiene su enlace de origen y su relevancia. El test de repaso reúne las preguntas que has fallado en esta asignatura.</p>' : ""}
+      ${tests.length ? '<p class="source-note">Cada banco de preguntas mantiene su enlace de origen y su relevancia. El repaso reúne las preguntas que falles y las que añadas desde cada test.</p>' : ""}
       ${enlaces.length ? `
         <div class="section-head catalog-heading">
           <div>
@@ -296,7 +313,6 @@
       respondida: false,
       seleccionada: null,
       confirmandoRetirada: false,
-      retirada: false,
       avisoRepaso: "",
       terminada: false,
       falladas: []
@@ -307,6 +323,7 @@
   function renderPregunta() {
     const test = sesion.test;
     const pregunta = sesion.preguntas[sesion.indice];
+    const guardada = preguntaGuardada(pregunta);
     const numero = sesion.indice + 1;
     const progreso = Math.round((numero / sesion.preguntas.length) * 100);
     document.title = `Pregunta ${numero} de ${sesion.preguntas.length} · ASIR Test Lab`;
@@ -325,7 +342,12 @@
           </div>
         </div>
         <article class="quiz-card">
-          <div class="question-kicker">Pregunta ${numero}</div>
+          <div class="question-header">
+            <div class="question-kicker">Pregunta ${numero}</div>
+            ${guardada
+              ? '<span class="review-saved" data-review-saved tabindex="-1"><span aria-hidden="true">✓</span> En el repaso</span>'
+              : '<button type="button" class="secondary-button review-add" data-add-review>Añadir al repaso</button>'}
+          </div>
           <h1 class="question-title">${escapar(pregunta.pregunta)}</h1>
           ${pregunta.codigo ? `<pre class="question-code"><code>${escapar(pregunta.codigo)}</code></pre>` : ""}
           ${pregunta.imagen ? `<figure class="question-media">
@@ -355,9 +377,9 @@
                 ${sesion.seleccionada === pregunta.correcta ? "" : `<span>Respuesta correcta: ${escapar(pregunta.respuestas[pregunta.correcta])}</span>`}
               </div>
               ${sesion.seleccionada === pregunta.correcta ? "" : renderExplicacion(pregunta)}
-            </div>
-            ${sesion.avisoRepaso ? `<p class="review-notice">${escapar(sesion.avisoRepaso)}</p>` : ""}
-            ${sesion.confirmandoRetirada ? `
+            </div>` : ""}
+          ${sesion.avisoRepaso ? `<p class="review-notice">${escapar(sesion.avisoRepaso)}</p>` : ""}
+          ${sesion.confirmandoRetirada ? `
               <div class="review-confirm" role="group" aria-labelledby="review-confirm-title">
                 <strong id="review-confirm-title">¿Quitar esta pregunta del repaso?</strong>
                 <p>Si vuelves a fallarla, se guardará de nuevo.</p>
@@ -365,11 +387,11 @@
                   <button class="secondary-button" data-cancel-remove-review>Cancelar</button>
                   <button class="primary-button" data-confirm-remove-review>Confirmar retirada</button>
                 </div>
-              </div>` : `
+              </div>` : sesion.respondida ? `
               <div class="quiz-next">
-                ${test.esRepaso && !sesion.retirada ? '<button class="secondary-button" data-remove-review>Quitar del repaso</button>' : ""}
+                ${test.esRepaso && guardada ? '<button class="secondary-button" data-remove-review>Quitar del repaso</button>' : ""}
                 <button class="primary-button" data-next-question>${numero === sesion.preguntas.length ? "Ver resultado" : "Siguiente →"}</button>
-              </div>`}` : ""}
+              </div>` : ""}
         </article>
       </section>`;
     app.focus({ preventScroll: true });
@@ -386,26 +408,33 @@
     } else {
       sesion.fallos += 1;
       sesion.falladas.push(pregunta);
-      try {
-        const clave = claveRepaso(pregunta.testOrigenId, pregunta.id);
-        if (!localStorage.getItem(clave)) {
-          localStorage.setItem(clave, "1");
-          sesion.avisoRepaso = "Guardada en Repasar falladas.";
-        }
-      } catch {
-        sesion.avisoRepaso = "No se pudo guardar la pregunta para repasar.";
+      if (!preguntaGuardada(pregunta)) {
+        sesion.avisoRepaso = guardarParaRepaso(pregunta)
+          ? "Pregunta guardada para repasar."
+          : "No se pudo guardar la pregunta para repasar.";
       }
       anunciar(`Respuesta incorrecta. La correcta es ${pregunta.respuestas[pregunta.correcta]}. ${sesion.avisoRepaso}`);
     }
     renderPregunta();
   }
 
+  function anadirAlRepaso() {
+    if (!sesion || sesion.terminada || sesion.confirmandoRetirada) return;
+    const pregunta = sesion.preguntas[sesion.indice];
+    const guardada = guardarParaRepaso(pregunta);
+    sesion.avisoRepaso = guardada ? "" : "No se pudo guardar la pregunta para repasar.";
+    renderPregunta();
+    anunciar(guardada ? "Pregunta añadida al repaso." : sesion.avisoRepaso);
+    document.querySelector(guardada ? "[data-review-saved]" : "[data-add-review]")?.focus({ preventScroll: true });
+  }
+
   function confirmarRetirada() {
     if (!sesion?.confirmandoRetirada) return;
     const pregunta = sesion.preguntas[sesion.indice];
+    let retirada = false;
     try {
       localStorage.removeItem(claveRepaso(pregunta.testOrigenId, pregunta.id));
-      sesion.retirada = true;
+      retirada = true;
       sesion.avisoRepaso = "Pregunta quitada del repaso.";
     } catch {
       sesion.avisoRepaso = "No se pudo quitar la pregunta del repaso.";
@@ -413,7 +442,7 @@
     sesion.confirmandoRetirada = false;
     renderPregunta();
     anunciar(sesion.avisoRepaso);
-    document.querySelector(sesion.retirada ? "[data-next-question]" : "[data-remove-review]")?.focus();
+    document.querySelector(retirada ? "[data-next-question]" : "[data-remove-review]")?.focus();
   }
 
   function siguientePregunta() {
@@ -422,7 +451,6 @@
       sesion.indice += 1;
       sesion.respondida = false;
       sesion.seleccionada = null;
-      sesion.retirada = false;
       sesion.avisoRepaso = "";
       renderPregunta();
     } else {
@@ -475,7 +503,7 @@
   }
 
   document.addEventListener("click", (evento) => {
-    const objetivo = evento.target.closest("[data-action], [data-subject], [data-setup-test], [data-start-test], [data-setup-review], [data-start-review], [data-answer], [data-next-question], [data-quit-test], [data-retry-failed], [data-repeat-test], [data-remove-review], [data-cancel-remove-review], [data-confirm-remove-review]");
+    const objetivo = evento.target.closest("[data-action], [data-subject], [data-setup-test], [data-start-test], [data-setup-review], [data-start-review], [data-answer], [data-next-question], [data-quit-test], [data-retry-failed], [data-repeat-test], [data-add-review], [data-remove-review], [data-cancel-remove-review], [data-confirm-remove-review]");
     if (!objetivo) return;
     if (objetivo.dataset.action === "home") navegar("#/");
     else if (objetivo.dataset.subject) navegar(`#/asignatura/${objetivo.dataset.subject}`);
@@ -489,6 +517,7 @@
       navegar(`#/asignatura/${sesion.test.asignaturaId}`);
     } else if (objetivo.hasAttribute("data-retry-failed")) iniciarTest(sesion.test, sesion.falladas);
     else if (objetivo.hasAttribute("data-repeat-test")) resolverRuta();
+    else if (objetivo.hasAttribute("data-add-review")) anadirAlRepaso();
     else if (objetivo.hasAttribute("data-remove-review") || objetivo.hasAttribute("data-cancel-remove-review")) {
       sesion.confirmandoRetirada = objetivo.hasAttribute("data-remove-review");
       renderPregunta();
