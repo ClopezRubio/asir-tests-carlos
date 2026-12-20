@@ -47,14 +47,20 @@
     "preguntas": [
       {
         "id": "fh-001",
-        "pregunta": "¿Cuál es la principal diferencia entre la arquitectura de Hardvard y la de von Neumann?",
+        "pregunta": "¿Cuál es la diferencia entre las arquitecturas Harvard y von Neumann respecto a la memoria?",
         "respuestas": [
           "La arquitectura de Hardvard utiliza memorias rápidas, y la de von Neumann, memorias caché",
           "La arquitectura von Neumann utiliza buses de datos y la de Hardvard no",
-          "La arquitectura de Hardvard usa memorias separadas para programa y datos",
+          "Harvard usa memorias separadas para programa y datos.",
           "La arquitectura von Neumann es Turing completa"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En Harvard, instrucciones y datos tienen memorias y vías de acceso separadas. En von Neumann comparten un espacio principal de memoria.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 9
+        }
       },
       {
         "id": "fh-002",
@@ -65,7 +71,13 @@
           "Depende exclusivamente del sistema operativo",
           "Solo es compatible con USB 3.2 en equipos portátiles"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Mini-B corresponde a generaciones anteriores de USB. La tabla del manual no lo enumera como conector de USB 3.2.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "26–27"
+        }
       },
       {
         "id": "fh-003",
@@ -76,18 +88,30 @@
           "Controlar la puesta en hora del reloj del sistema",
           "Poner en contacto a la CPU con el bus de direcciones"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La unidad de control busca e interpreta instrucciones y coordina las señales que permiten ejecutarlas. La ALU realiza las operaciones aritméticas y lógicas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "11–12"
+        }
       },
       {
         "id": "fh-004",
-        "pregunta": "la velocidad de reloj determina el ancho de banda del bus",
+        "pregunta": "Con el mismo ancho de bus y el mismo número de transferencias por ciclo, una frecuencia de reloj mayor aumenta el ancho de banda. ¿Verdadero o falso?",
         "respuestas": [
           "Verdadero",
           "Falso",
           "Solo determina la capacidad de almacenamiento",
           "Solo influye en el tamaño físico del bus"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "A igualdad de ancho y transferencias por ciclo, una frecuencia más alta aumenta la cantidad de datos que puede mover el bus por segundo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 19
+        }
       },
       {
         "id": "fh-005",
@@ -98,29 +122,47 @@
           "Tres líneas de 12, 5 y 3,3 voltamperios.",
           "Puede variar en función de la marca y el modelo."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El ATX convencional del temario proporciona las líneas de +12 V, −12 V, +5 V y +3,3 V. Los componentes reciben la tensión que requieren.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "38–39"
+        }
       },
       {
         "id": "fh-006",
-        "pregunta": "¿Cuántos pines tienen los conectores molex de\nlas placas base modernas?",
+        "pregunta": "¿Cuántos pines tiene el conector principal de alimentación ATX de una placa base moderna?",
         "respuestas": [
           "24 pines",
           "6 pines",
           "8 pines",
           "16 pines"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El conector de alimentación principal ATX tiene 24 contactos en las placas del ejemplo. También existen cables con una sección 20+4.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 39
+        }
       },
       {
         "id": "fh-007",
-        "pregunta": "En un módulo de memoria\nRAM, latencia es:",
+        "pregunta": "¿Cómo se calcula en unidades de tiempo la latencia CAS de un módulo de RAM?",
         "respuestas": [
           "El valor de CL proporcionado\npor el fabricante de la\nmemoria.",
           "La latencia de columna\nmultiplicada por la duración\ndel ciclo de reloj.",
           "Igual a la suma del tRAS\ny el tRP.",
           "Ninguna es correcta."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La cifra CL mide ciclos de espera de columna. Para obtener el tiempo correspondiente se multiplica esa cantidad de ciclos por la duración de cada ciclo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "50–51"
+        }
       },
       {
         "id": "fh-008",
@@ -131,18 +173,30 @@
           "Distribuir la alimentación hacia el procesador o bien hacia los buses",
           "Alimentar constantemente al CPUo a la GPU"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El VRM convierte y regula la energía de la fuente para entregar tensiones estables y adecuadas a componentes como la CPU.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "44, 51"
+        }
       },
       {
         "id": "fh-009",
-        "pregunta": "Bash es:",
+        "pregunta": "¿Qué es Bash?",
         "respuestas": [
           "Una GUI para Linux",
-          "El CLI que se utiliza habitualmente en Linux",
+          "Un intérprete de comandos habitual en Linux.",
           "Una evolución de la interfaz de línea de instrucciones Zhs",
           "Un kernel o núcleo del sistema"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Bash es un intérprete de comandos que permite trabajar desde una interfaz de texto y ejecutar scripts.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "72–73"
+        }
       },
       {
         "id": "fh-010",
@@ -153,7 +207,13 @@
           "El que libera su código permitiendo su mejora por parte de la comunidad",
           "Aquel que no tiene ningún tipo de restricción de acceso y uso"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El software libre garantiza ejecutar el programa, estudiar su funcionamiento, redistribuirlo y distribuir versiones modificadas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "76–77"
+        }
       },
       {
         "id": "fh-011",
@@ -164,7 +224,13 @@
           "El esquema de particiones EFI",
           "La partición de sistema EFI donde se ubica el cargador de arranque"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La ESP es la partición de sistema EFI. Guarda archivos de inicio que el firmware UEFI puede cargar.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 119
+        }
       },
       {
         "id": "fh-012",
@@ -175,7 +241,13 @@
           "Ampliar hasta 246 el número de particiones primarias posibles",
           "Todas las respuestas son correcrtas"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El MBR ofrece cuatro entradas principales. Una puede describir una partición extendida que agrupa varias particiones lógicas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 119
+        }
       },
       {
         "id": "fh-013",
@@ -186,18 +258,30 @@
           "PXE",
           "SFDK"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "DRBL proporciona un entorno de arranque remoto para clientes Linux sin disco local. Se combina, por ejemplo, con Clonezilla Server Edition.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 128
+        }
       },
       {
         "id": "fh-014",
-        "pregunta": "En relación a la clonación de discos, indica cuál de las siguientes afirmaciones es correcta:",
+        "pregunta": "¿Qué condición describe el manual para clonar un disco a otro de distinto tamaño?",
         "respuestas": [
           "Es posible clonar un disco en otro de mayor tamaño y viceversa siempre que el espacio requerido por los datos de origen no supere el espacio disponible en el destino",
           "Es posible clonar un disco en otro de mayor tamaño y viceversa siempre que tengan el mismo número de particiones",
-          "Para clonar un disco en otro de menor capacidad, es necesario ajustar previamente el tamaño de las particiones del disco de origen al disco de destino",
+          "El disco de destino debe tener siempre el mismo modelo que el original.",
           "Las clonaciones deben realizarse en discos de igual capacidad"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Se pueden clonar discos de distintos tamaños si el método es compatible y los datos y la estructura de destino caben. Al reducir tamaño puede ser necesario adaptar las particiones.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 133
+        }
       },
       {
         "id": "fh-015",
@@ -208,7 +292,13 @@
           "RAID 6",
           "RAID 01"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "RAID 6 usa doble paridad distribuida. Por eso puede reconstruir los datos aunque fallen dos discos a la vez.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "144–145"
+        }
       },
       {
         "id": "fh-016",
@@ -219,7 +309,13 @@
           "En línea",
           "En fuera de línea"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "En un SAI fuera de línea normalmente la carga recibe corriente de la red. Si el suministro falla, el SAI conmuta a su batería.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 145
+        }
       },
       {
         "id": "fh-017",
@@ -230,7 +326,13 @@
           "Cuidarlos y conservarlos",
           "Informar de daños o anomalías en el EPI"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Comprobar el marcado CE y suministrar el equipo adecuado corresponde a la empresa. El trabajador tiene obligaciones de uso, cuidado y comunicación de defectos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "162–163"
+        }
       },
       {
         "id": "fh-018",
@@ -241,7 +343,13 @@
           "Un método para reducir el consumo de energía del procesador.",
           "La práctica de aumentar la velocidad de reloj de un componente para mejorar su rendimiento."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El overclocking eleva la frecuencia por encima de la especificación nominal. Puede aumentar el rendimiento, el consumo y el calor.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "63–64"
+        }
       },
       {
         "id": "fh-019",
@@ -252,7 +360,13 @@
           "No, ya que los componentes conectados en caliente son más propensos a fallos.",
           "No, ya que los componentes conectados en caliente consumen más energía."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La conexión en caliente permite intervenir en componentes compatibles con el equipo funcionando. Eso reduce interrupciones durante mantenimiento y sustituciones.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "142, 144"
+        }
       },
       {
         "id": "fh-020",
@@ -263,7 +377,13 @@
           "El bus de control",
           "El reloj"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El reloj genera pulsos de referencia que sincronizan las operaciones de los circuitos y ayudan a coordinar las etapas de ejecución.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "12, 16–19"
+        }
       },
       {
         "id": "fh-021",
@@ -271,10 +391,16 @@
         "respuestas": [
           "Un tipo de memoria volátil",
           "Un tipo de memoria RAM",
-          "Un tipo de memoria que utiliza el disco duro como extensión de la memoria RAM",
+          "Un mecanismo que proporciona un espacio de direcciones virtual y puede usar el disco como respaldo.",
           "Un tipo de memoria ROM"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La memoria virtual da a los procesos un espacio de direcciones que el sistema traduce a memoria física. La paginación puede usar almacenamiento secundario como respaldo.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "20, 190–191"
+        }
       },
       {
         "id": "fh-022",
@@ -285,7 +411,13 @@
           "Consejerías de trabajo de las comunidades autónomas",
           "La Organización Internacional del Trabajo."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La Organización Internacional del Trabajo adopta convenios laborales internacionales, que resultan vinculantes para los Estados que los ratifican.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "164–165"
+        }
       },
       {
         "id": "fh-023",
@@ -296,7 +428,13 @@
           "Una memória no volatil",
           "Una memória con alta laténcia"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La caché es una memoria intermedia rápida que conserva copias de datos o instrucciones usados con frecuencia para reducir la espera de la CPU.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 47
+        }
       },
       {
         "id": "fh-024",
@@ -307,18 +445,30 @@
           "La ley de prevención de riesgos laborales",
           "La ley de igualdad efectiva entre hombres y mujeres"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La Ley 31/1995 regula la prevención de riesgos laborales en España y establece derechos y obligaciones en materia de seguridad y salud.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 153
+        }
       },
       {
         "id": "fh-025",
-        "pregunta": "¿Qué podemos encontrar en un CPD?",
+        "pregunta": "¿Qué componente de alimentación ayuda a mantener disponibles los equipos de un CPD si falla una fuente?",
         "respuestas": [
           "Equipos de usuario final",
           "Fuentes de alimentación redundantes",
           "Manuales de hardware de la empresa",
           "Folios de proyectos por desarrollar"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Las fuentes redundantes mantienen disponible el suministro del equipo si una fuente falla. Son típicas en hardware de centros de datos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "140–145"
+        }
       },
       {
         "id": "fh-026",
@@ -329,7 +479,13 @@
           "Solo los datos de la unidad anfitriona",
           "Tanto los datos de la máquina virtual como los de la unidad anfitriona"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Una instantánea registra el estado de la máquina virtual y permite volver a él. El disco y los demás datos del anfitrión requieren protección por separado.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "130, 173"
+        }
       },
       {
         "id": "fh-027",
@@ -340,84 +496,127 @@
           "Un conjunto de programas que procesan datos para obtener un resultado determinado",
           "Un programa que se utiliza para realizar pruebas de integración"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El sistema operativo administra CPU, memoria y dispositivos. También ofrece servicios e interfaces para ejecutar las aplicaciones.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "71–72"
+        }
       },
       {
         "id": "fh-028",
-        "pregunta": "¿Qué tipo de bus de datos podemos ver en la imagen?",
+        "pregunta": "¿Qué conector USB clásico tiene forma casi cuadrada, con dos esquinas biseladas, y se usa a menudo en impresoras?",
         "respuestas": [
           "Firewire",
           "USB-B",
           "USB-A",
           "USB-C"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "USB tipo B es el conector clásico del lado de impresoras y otros periféricos. Su forma es aproximadamente cuadrada, con dos esquinas superiores biseladas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 26
+        }
       },
       {
         "id": "fh-029",
-        "pregunta": "¿Qué tipo de cable es el que se ve en la imagen?",
+        "pregunta": "En Ethernet, ¿cómo se llama el cable con la misma asignación T568B en los dos extremos?",
         "respuestas": [
           "Cable de ethernet cruzado",
-          "Cable de ethernet estandar",
+          "Cable Ethernet directo",
           "Cable de ethernet trenzado",
           "Cable Lan"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un cable Ethernet directo tiene el mismo orden de hilos en ambos extremos, por ejemplo T568B en los dos. Un cable cruzado combina esquemas diferentes.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 67
+        }
       },
       {
         "id": "fh-030",
-        "pregunta": "¿Qué tipo de Bus podemos ver en la imagen?",
+        "pregunta": "¿Qué conector USB clásico es rectangular, no reversible y habitual en los ordenadores?",
         "respuestas": [
           "USB-C",
           "USB-B",
           "USB-A",
           "MiniUSB"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "USB tipo A tiene el conector rectangular clásico que suele encontrarse en ordenadores y concentradores. Su forma no es reversible.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 26
+        }
       },
       {
         "id": "fh-031",
-        "pregunta": "¿Qué tipo de conexión es la que se ve en la imagen?",
+        "pregunta": "¿Qué variante de DVI transmite solo vídeo digital y carece de los cuatro contactos analógicos junto a la lámina plana?",
         "respuestas": [
           "DVI-D",
           "VGA",
           "HDMI",
           "DVI-I"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "DVI-D transporta vídeo digital y carece de los cuatro contactos analógicos que rodean la lámina plana en DVI-I."
       },
       {
         "id": "fh-032",
-        "pregunta": "¿Qué tipo de ranura de expansión son la primera y la útlima (visto desde arriba), que aparece en la placa base?",
+        "pregunta": "¿Qué par de ranuras corresponde, en este orden, a un enlace serie moderno para tarjetas gráficas y a un bus paralelo de expansión anterior?",
         "respuestas": [
           "PCIe y PCI",
           "RAM y PCI",
           "PCIe y Socket",
           "PCI y Nvme"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "PCI Express utiliza enlaces serie punto a punto y es habitual para tarjetas gráficas. PCI convencional es un bus paralelo de expansión más antiguo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "22–24"
+        }
       },
       {
         "id": "fh-033",
-        "pregunta": "¿Qué tipo de bus de datos podemos ver en la imagen?",
+        "pregunta": "¿Qué conector USB pequeño y simétrico se puede insertar en ambas orientaciones?",
         "respuestas": [
           "USB-B",
           "USB-C",
           "USB-A",
           "HDMI"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "USB tipo C tiene un conector pequeño, ovalado y simétrico que puede insertarse en las dos orientaciones. La forma no identifica por sí sola la velocidad.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 26
+        }
       },
       {
         "id": "fh-034",
-        "pregunta": "¿que tipo de cable es el que se ve en la imagen?",
+        "pregunta": "¿Cómo se llama el cable Ethernet que sigue el esquema T568A en un extremo y T568B en el otro?",
         "respuestas": [
           "Cable ethernet Estandar",
-          "Cable ethernet Cruzado",
+          "Cable Ethernet cruzado",
           "Cable de cobre de red",
           "Cable Lan"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "En el ejemplo de cable cruzado, un extremo sigue T568A y el otro T568B. Así se cruzan los pares utilizados por ciertas conexiones Ethernet.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 67
+        }
       },
       {
         "id": "fh-035",
@@ -428,18 +627,30 @@
           "Un dispositivo de almacenamiento de datos portátil",
           "Un software de gestión de bases de datos"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un mainframe está pensado para procesar grandes volúmenes de transacciones y atender muchas operaciones concurrentes con alta fiabilidad.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 137
+        }
       },
       {
         "id": "fh-036",
-        "pregunta": "¿Qué tipo de adaptador de red se incluye en la memoria de los equipos informáticos de escritorio?",
+        "pregunta": "Según el ejemplo del manual, ¿qué adaptador Ethernet de 1000 Mb/s puede venir integrado en un ordenador de sobremesa?",
         "respuestas": [
           "Adaptador 4G",
           "Adaptador Bluetooth",
           "Adaptador Gigabit Ethernet a 1000Mbps",
           "Adaptador Wifi e802 y Bluetooth 5.1"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Gigabit Ethernet ofrece una velocidad nominal de 1000 Mb/s. El adaptador Ethernet puede estar integrado en la placa base.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "66–67"
+        }
       },
       {
         "id": "fh-037",
@@ -450,29 +661,37 @@
           "Indirecto",
           "Directo"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "En direccionamiento inmediato el valor del operando forma parte de la instrucción y no hay que leerlo de una dirección de datos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 15
+        }
       },
       {
         "id": "fh-038",
-        "pregunta": "¿Qué es el modo de direccionamiento indirecto?",
+        "pregunta": "En el direccionamiento indirecto por registro, ¿dónde se encuentra el puntero al operando?",
         "respuestas": [
-          "Un modo de direccionamiento en el que la dirección del operando se encuentra en un registro y en la memoria RAM",
-          "Un modo de direccionamiento en el que la dirección del operando se encuentra en la memoria RAM",
-          "Un modo de direccionamiento en el que la dirección del oprando se encuentra en un registro y en la memoria caché",
-          "Un modo de direccionamiento en el que la dirección del operando se encuentra en un registro"
+          "En el registro y en la RAM al mismo tiempo.",
+          "En una celda de RAM que actúa como puntero.",
+          "En un registro dedicado a la configuración de caché.",
+          "En un registro de la CPU."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "En el direccionamiento indirecto por registro, el registro contiene la dirección efectiva del operando. El procesador usa esa dirección para acceder a la memoria."
       },
       {
         "id": "fh-039",
-        "pregunta": "¿que tipo de conexion es el que se ve en la imagen?",
+        "pregunta": "¿Qué variante de DVI combina vídeo digital y analógico y tiene cuatro contactos junto a la lámina plana?",
         "respuestas": [
           "HDMI",
           "VGA",
           "DVI-I",
           "DVI-D"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La I de DVI-I indica señal integrada digital y analógica. Los cuatro contactos alrededor de la lámina plana identifican la parte analógica."
       },
       {
         "id": "fh-040",
@@ -483,7 +702,13 @@
           "Real Decreto 773/1997, de 30 de mayo",
           "Código de Conducta de Seguridad en el Trabajo"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El Real Decreto 773/1997 establece disposiciones mínimas de seguridad y salud relativas al uso de EPI en el trabajo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 161
+        }
       },
       {
         "id": "fh-041",
@@ -494,7 +719,13 @@
           "Sumas, restas y operaciones lógicas",
           "Funciones exclusivamente trigonométricas"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La propuesta asignaba a la unidad aritmética cinco operaciones básicas y resolvía otros cálculos mediante tablas e interpolación.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 8
+        }
       },
       {
         "id": "fh-042",
@@ -505,7 +736,13 @@
           "Parcial",
           "Específico"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Un EPI de protección parcial protege una zona concreta, como ojos o manos. Es el grupo de protección que destaca el manual para este ámbito.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 163
+        }
       },
       {
         "id": "fh-043",
@@ -516,7 +753,13 @@
           "Un programa que se utiliza para realizar pruebas de integración",
           "Un software que permite la gestión del hardware y las tareas de un ordenador"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un IDE reúne las herramientas de desarrollo en una interfaz, como editor, depurador y acceso al compilador o intérprete.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 89
+        }
       },
       {
         "id": "fh-044",
@@ -527,7 +770,13 @@
           "NFS",
           "APACHE"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "DRBL permite iniciar clientes por red sin un disco con un sistema instalado localmente.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 128
+        }
       },
       {
         "id": "fh-045",
@@ -538,7 +787,13 @@
           "Utiliza memorias separadas para programas y datos",
           "Permite el uso de programas almacenados en la misma RAM que los datos"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El modelo de von Neumann comparte la memoria para datos e instrucciones. Los programas se pueden cargar y cambiar como parte de su contenido.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 9
+        }
       },
       {
         "id": "fh-046",
@@ -549,7 +804,13 @@
           "Un sistema de protección contra malware.",
           "Un sistema de almacenamiento que utiliza múltiples discos duros para mejorar la velocidad y la redundancia"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "RAID agrupa unidades para mejorar rendimiento, redundancia o ambos, según el nivel elegido. RAID 0 y RAID 1 persiguen objetivos diferentes.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "144–145"
+        }
       },
       {
         "id": "fh-047",
@@ -560,7 +821,13 @@
           "Un tipo de hardware que controla el hardware de un dispositivo",
           "Un tipo de hardware que controla el software de un dispositivo"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El firmware contiene instrucciones de bajo nivel que controlan un dispositivo. BIOS y UEFI son ejemplos de firmware de placa base.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 61
+        }
       },
       {
         "id": "fh-048",
@@ -571,7 +838,13 @@
           "Un conjunto de chips que se encargan de la gestión de la energía",
           "Un conjunto de chips que se encargan de almacenar datos de forma permanente en el sistema"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El chipset coordina conexiones entre el procesador y otros componentes. En equipos modernos parte de esas funciones está integrada en la CPU.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "20–23"
+        }
       },
       {
         "id": "fh-049",
@@ -582,7 +855,13 @@
           "El proceso de crear una copia exacta de los datos del disco duro en otro dispositivo",
           "El proceso de borrar todos los archivos del disco para mejorar el rendimiento"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Desfragmentar un disco mecánico reúne fragmentos dispersos en zonas contiguas. Así reduce los movimientos necesarios del cabezal.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "111–114"
+        }
       },
       {
         "id": "fh-050",
@@ -593,7 +872,13 @@
           "Un bus de expansión utilizado en los dispositivos móviles",
           "Un bus de expansión utilizado en los servidores"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "ISA fue un bus paralelo de expansión de los primeros PC. Luego aparecieron buses como PCI y PCI Express.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "19–20, 27"
+        }
       },
       {
         "id": "fh-051",
@@ -604,7 +889,13 @@
           "Las consejerías de trabajo de las comunidades autónomas.",
           "La Organización Internacional del Trabajo."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La OIT elabora convenios internacionales sobre condiciones de trabajo, seguridad, salud y otros derechos laborales.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "164–165"
+        }
       },
       {
         "id": "fh-052",
@@ -615,7 +906,13 @@
           "Un formato de archivos de grandes capacidades de Linux",
           "Un formato de archivos de MacOS"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "NTFS se usa en Windows y admite archivos grandes, permisos y recuperación basada en un registro de cambios.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 97
+        }
       },
       {
         "id": "fh-053",
@@ -626,18 +923,30 @@
           "Fuera de línea",
           "En modo interactivo"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El SAI fuera de línea cambia al suministro de batería cuando la corriente de red se interrumpe.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 145
+        }
       },
       {
         "id": "fh-054",
-        "pregunta": "¿Qué es un puerto en un ordenador?",
+        "pregunta": "¿Qué es un puerto lógico en una conexión de red?",
         "respuestas": [
           "Un dispositivo de almacenamiento de datos",
           "Un dispositivo de entrada y salida de datos",
-          "Un canal por donde circula la información que comparten dos programas",
+          "Un número que identifica un servicio o aplicación en un protocolo de transporte.",
           "Un componente que controla la velocidad del procesador"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En redes, un puerto lógico es un número que permite al transporte identificar el servicio o aplicación al que van los datos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "67–68"
+        }
       },
       {
         "id": "fh-055",
@@ -648,7 +957,13 @@
           "Un proceso para crear una maquina virtual que simula un sistema informático completo",
           "El proceso de realizar copias de seguridad de los datos en servidores remotos."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La virtualización presenta hardware virtual a un sistema invitado. Permite ejecutar sistemas aislados sobre un mismo equipo físico.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 79
+        }
       },
       {
         "id": "fh-056",
@@ -659,7 +974,13 @@
           "Aspiradoras y robots de limpieza",
           "Lavadoras y secadoras"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Los frigoríficos y congeladores se incluyen en la categoría de aparatos que intercambian temperatura y suelen contener un circuito refrigerante.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 169
+        }
       },
       {
         "id": "fh-057",
@@ -670,7 +991,13 @@
           "TIA-942",
           "PCI-DSS"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "TIA-942 clasifica infraestructuras de centros de datos por niveles de redundancia y capacidad de mantener el servicio.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 144
+        }
       },
       {
         "id": "fh-058",
@@ -679,9 +1006,15 @@
           "Clientes para Android únicamente",
           "Clientes para Windows únicamente",
           "Clientes para Linux únicamente",
-          "Clientes para diversos sistemas, como Windows, Linux o Android, y que cumpla con todos los estándares de seguridad y provacidad recogidos en la RGPD"
+          "Clientes para los distintos sistemas utilizados y con controles de seguridad adecuados."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Un cliente multiplataforma facilita dar soporte a equipos distintos. También conviene comprobar sus controles de acceso, protección de datos y cifrado.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 146
+        }
       },
       {
         "id": "fh-059",
@@ -692,7 +1025,13 @@
           "La partición de sistema EFI donde se ubica el cargador de arranque.",
           "El cargador de arranque de Windows Vista en adelante."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La EFI System Partition contiene los archivos de arranque que lee el firmware en equipos UEFI.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 119
+        }
       },
       {
         "id": "fh-060",
@@ -703,7 +1042,13 @@
           "Inspección de trabajo y seguridad social",
           "La Seguridad Social"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La Inspección de Trabajo y Seguridad Social vigila el cumplimiento de la normativa laboral y de prevención de riesgos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 165
+        }
       },
       {
         "id": "fh-061",
@@ -714,7 +1059,13 @@
           "El tamaño de las particiones es inamovible, no se puede aumentar ni reducir.",
           "En el esquema MBR podemos reemplazar una partición primaria por una extendida."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "En MBR, una partición extendida ocupa una de las cuatro entradas y puede contener múltiples particiones lógicas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 119
+        }
       },
       {
         "id": "fh-062",
@@ -725,7 +1076,13 @@
           "Un sistema de almacenamiento distribuido sin servidores",
           "Un conjunto de ordenadores unidos en red que se presentan y actúan como una única máquina"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Un clúster reúne nodos que cooperan y se presentan como un servicio común. Puede mejorar la disponibilidad o repartir el trabajo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "141–144"
+        }
       },
       {
         "id": "fh-063",
@@ -736,29 +1093,47 @@
           "Un archivo que contiene únicamente los programas instalados",
           "Una copia de seguridad solo de los archivos personales del usuario"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La imagen del sistema captura las particiones necesarias para recuperar el entorno instalado, incluidas las de arranque o recuperación si corresponden.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 122
+        }
       },
       {
         "id": "fh-064",
-        "pregunta": "¿Cuál es la principal causa de los accidentes laborales?",
+        "pregunta": "¿Cuál de estos riesgos se reduce implantando protecciones y procedimientos seguros en el puesto de trabajo?",
         "respuestas": [
-          "La falta de medidas de seguridad en el lugar de trabajo",
-          "La falta de supervisión de los jefes",
-          "La falta de interés de los trabajadores por su seguridad",
-          "La falta de formación de los Trabajadores"
+          "Los accidentes derivados de condiciones inseguras.",
+          "La pérdida de acceso a un correo personal.",
+          "El vencimiento de licencias de software.",
+          "La lentitud de una consulta de base de datos."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Las protecciones y procedimientos seguros reducen la exposición a riesgos del puesto, como caídas, contactos eléctricos o golpes.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "154–156"
+        }
       },
       {
         "id": "fh-065",
-        "pregunta": "Definicion de rack",
+        "pregunta": "¿Qué es un rack en un centro de procesamiento de datos?",
         "respuestas": [
-          "Armarios metálicos con bastidores denominados racks.",
+          "Un bastidor normalizado para instalar servidores y equipos de red.",
           "Un software de gestión de servidores.",
           "Un dispositivo de almacenamiento en la nube.",
           "Un tipo de computadora portátil de alto rendimiento."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Un rack es un bastidor que permite montar de forma ordenada servidores, equipos de red y otros dispositivos compatibles.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 143
+        }
       },
       {
         "id": "fh-066",
@@ -769,7 +1144,13 @@
           "Administra el almacenamiento externo del sistema",
           "Dirige la ejecución de las instrucciones"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La UC interpreta las instrucciones y envía señales para coordinar su ejecución. Los cálculos de datos los realiza la ALU.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "11–12"
+        }
       },
       {
         "id": "fh-067",
@@ -780,18 +1161,25 @@
           "VGA y S-Video",
           "HDMI y Display Port"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "HDMI y DisplayPort son salidas digitales habituales de tarjetas gráficas. La disponibilidad concreta depende de la tarjeta y del monitor."
       },
       {
         "id": "fh-068",
         "pregunta": "¿Cuál es la definición correcta de enfermedad profesional?",
         "respuestas": [
           "Una enfermedad que es hereditaria y no está relacionada con el trabajo.",
-          "Una enfermedad que se produce por causas relacionadas con el trabajo",
+          "Una enfermedad causada por el trabajo y reconocida como tal según el cuadro aplicable.",
           "Una enfermedad que se transmite exclusivamente por contacto con personas infectadas.",
           "Una enfermedad que afecta a los trabajadores solo durante las horas laborales."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La enfermedad profesional se origina por una exposición o condición laboral y, para su reconocimiento legal en España, debe ajustarse al cuadro aplicable.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 155
+        }
       },
       {
         "id": "fh-069",
@@ -802,7 +1190,13 @@
           "Un tipo de conector USB de alta velocidad",
           "Una interfaz paralela para conectar discos duros y unidades ópticas"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "PATA es una interfaz paralela usada para discos duros y unidades ópticas de generaciones anteriores. SATA la sustituyó progresivamente.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "27–29"
+        }
       },
       {
         "id": "fh-070",
@@ -813,7 +1207,13 @@
           "Servidor de escritorio remoto y virtualización y servidor de proxy.",
           "Servidor de base de datos y servidor de archivos."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Un proxy intermedia en las peticiones y puede registrar o filtrar tráfico. Un servidor de escritorio remoto o virtualización proporciona el entorno remoto a los empleados.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 136
+        }
       },
       {
         "id": "fh-071",
@@ -824,7 +1224,13 @@
           "El desarrollo del sistema operativo UNIX",
           "La arquitectura de Steve Jobs propuesta en 1980"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El manual relaciona la máquina abstracta de Turing con la evolución de las primeras arquitecturas de cómputo y con los trabajos de von Neumann.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "8–9"
+        }
       },
       {
         "id": "fh-072",
@@ -835,7 +1241,13 @@
           "Para conectar impresoras al puerto paralelo",
           "Para conectar dispositivos USB al sistema"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "PATA surgió como interfaz de almacenamiento para PC y se vinculó al bus ISA en sus primeros diseños. Su transmisión es paralela.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "27–28"
+        }
       },
       {
         "id": "fh-073",
@@ -846,7 +1258,13 @@
           "Conectar dispositivos por red local (LAN)",
           "Conectar monitores a tarjetas gráficas"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "SATA transmite en serie y ofrece una conexión individual para unidades de almacenamiento, incluidas unidades de disco y ópticas compatibles.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "29–30"
+        }
       },
       {
         "id": "fh-074",
@@ -857,7 +1275,13 @@
           "Conectar discos duros y otros periféricos de alto rendimiento",
           "Sustituir la conexión HDMI para salida de video"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "SCSI es una interfaz para conectar almacenamiento y otros periféricos. Se utilizó especialmente en equipos profesionales y servidores.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "30–31"
+        }
       },
       {
         "id": "fh-075",
@@ -868,7 +1292,13 @@
           "Control Processor Unit",
           "Control Parental Único"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "CPU son las siglas de Central Processing Unit, o unidad central de procesamiento.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 11
+        }
       },
       {
         "id": "fh-076",
@@ -879,7 +1309,13 @@
           "Un centro de programación de datos.",
           "Un centro de protección de datos."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "CPD significa centro de procesamiento de datos. Ahí se agrupan servidores y la infraestructura de red, alimentación y climatización que los sostiene.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 138
+        }
       },
       {
         "id": "fh-077",
@@ -890,40 +1326,64 @@
           "Un formato que permite configurar la etiqueta del volumen y la compresión de los datos.",
           "Un formato que permite configurar el tamaño de la unidad de asignación."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un formato rápido inicializa la estructura del sistema de archivos. No realiza por sí solo un borrado seguro del contenido anterior.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 121
+        }
       },
       {
         "id": "fh-078",
         "pregunta": "¿Qué es el esquema de particiones GPT?",
         "respuestas": [
           "Un esquema de particiones obsoleto.",
-          "Un esquema de particiones que permite crear hasta 128 particiones.",
+          "Un esquema de particionado con tabla GUID que, en Windows, permite hasta 128 particiones.",
           "Un esquema de particiones que solo permite crear una partición.",
           "Un esquema de particiones que permite crear hasta 4 particiones primarias."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "GPT guarda la información de particiones en una tabla GUID. En el esquema Windows descrito por el temario, se contemplan hasta 128 entradas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 119
+        }
       },
       {
         "id": "fh-079",
-        "pregunta": "¿Cuál es el nivel de disponibilidad mínimo en un CPD que cumple la normativa TIA 942?",
+        "pregunta": "Según la tabla del manual de ILERNA, ¿qué disponibilidad corresponde al nivel I de un CPD?",
         "respuestas": [
           "99,56%",
           "99,74%",
           "99,67%",
           "99,98%"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La tabla de la edición consultada indica 99,67 % para el nivel I. Es el valor que pide el ejercicio del temario, un dato orientativo para este ejemplo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 144
+        }
       },
       {
         "id": "fh-080",
-        "pregunta": "¿Qué es la BIOS?",
+        "pregunta": "¿Qué es el BIOS de un ordenador?",
         "respuestas": [
-          "Un sistema operativo.",
-          "Un programa que se encarga de la gestión de arranque del sistema",
-          "Un programa que se encarga de la gestión de los recursos del sistema.",
-          "Un programa que se encarga de la gestión de la energía."
+          "Firmware que inicializa el hardware y pone en marcha el arranque.",
+          "Un editor de texto incluido en Windows.",
+          "Un controlador de red instalado en el sistema operativo.",
+          "Una memoria dedicada a la tarjeta gráfica."
         ],
-        "correcta": 1
+        "correcta": 0,
+        "explicacion": "BIOS es firmware de placa base. Inicializa el hardware y localiza el dispositivo desde el que se inicia el sistema.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 61
+        }
       },
       {
         "id": "fh-081",
@@ -934,7 +1394,13 @@
           "Unidad aritmético-lógica (ALU)",
           "Unidad de control"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La ALU efectúa cálculos y operaciones lógicas, como sumas, comparaciones y operaciones sobre bits.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "13–14"
+        }
       },
       {
         "id": "fh-082",
@@ -945,18 +1411,30 @@
           "Un sistema de archivos utilizado por los sistemas operativos de Microsoft.",
           "Un sistema de archivos utilizado por los sistemas operativos de Apple."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "APFS significa Apple File System. Es el sistema de archivos moderno de Apple para sus plataformas compatibles.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 97
+        }
       },
       {
         "id": "fh-083",
-        "pregunta": "¿Qué opciones de formato de sistema de archivos ofrece el asistente para nuevo volumen simple?",
+        "pregunta": "¿Qué sistemas de archivos ofrece el asistente de Nuevo volumen simple en el ejemplo del manual?",
         "respuestas": [
           "NTFS y exFAT.",
           "FAT32 y exFAT.",
           "NTFS, FAT32 y exFAT.",
           "NTFS y FAT32."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "En el ejemplo del libro, el asistente ofrece NTFS o exFAT. La lista real puede variar según la versión de Windows y el tamaño del volumen.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 121
+        }
       },
       {
         "id": "fh-084",
@@ -967,29 +1445,47 @@
           "La posibilidad de crear una copia de seguridad de una máquina virtual.",
           "La posibilidad de actualizar una máquina virtual a una versión más reciente."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Exportar empaqueta la máquina virtual para guardarla o trasladarla. Importar permite volver a registrarla en un hipervisor compatible.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 130
+        }
       },
       {
         "id": "fh-085",
-        "pregunta": "¿Qué temperatura es ideal para una sala con racks?",
+        "pregunta": "Según el manual de ILERNA, ¿qué intervalo de temperatura se utiliza como referencia para una sala con racks?",
         "respuestas": [
           "23-25 grados",
           "21-23 grados",
           "17-19 grados",
           "19-21 grados"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El manual describe una sala de equipos refrigerada aproximadamente entre 21 y 23 °C. La climatización real debe ajustarse a las condiciones de la instalación.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "139–140"
+        }
       },
       {
         "id": "fh-086",
         "pregunta": "¿Cuál es la diferencia entre una partición primaria y una partición extendida?",
         "respuestas": [
-          "Una partición primaria es una sección del disco duro que puede contener un sistema operativo o datos, y una partición extendida es una sección del disco duro que solo puede contener datos.",
+          "La primaria describe una región del disco y la extendida sirve de contenedor para particiones lógicas.",
           "Una partición primaria es una sección del disco duro que puede contener un sistema operativo, mientras que una partición extendida es una sección del disco duro que solo puede contener datos.",
           "Una partición primaria es una sección del disco duro que solo puede contener datos, mientras que una partición extendida es una sección del disco duro que puede contener un sistema operativo.",
           "Una partición primaria es una sección del disco duro que solo puede contener un sistema operativo, mientras que una partición extendida es una sección del disco duro que puede contener un sistema operativo o datos."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Una partición primaria tiene una entrada propia en MBR. La extendida ocupa una de esas entradas y actúa como contenedor de particiones lógicas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 119
+        }
       },
       {
         "id": "fh-087",
@@ -1000,7 +1496,13 @@
           "Una copia de respaldo que incluye todos los archivos contenidos en la ubicación que se desea respaldar.",
           "Una copia de respaldo que incluye solo los archivos eliminados desde la última copia de respaldo completa o incremental."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La incremental guarda lo que cambió desde el último respaldo. La diferencial recoge los cambios desde la última copia completa.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 123
+        }
       },
       {
         "id": "fh-088",
@@ -1011,7 +1513,13 @@
           "El que se distribuye de forma gratuita.",
           "Aquel que garantiza las libertades de uso, estudio, distribución y mejora."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Las libertades del software libre cubren el uso, estudio, modificación y redistribución, con acceso al código fuente para ejercer las que lo necesitan.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "76–77"
+        }
       },
       {
         "id": "fh-089",
@@ -1022,7 +1530,13 @@
           "5",
           "6"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "RAID 5 necesita al menos tres unidades para repartir datos y paridad. La paridad permite recuperar el conjunto tras el fallo de una unidad.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "144–145"
+        }
       },
       {
         "id": "fh-090",
@@ -1033,7 +1547,13 @@
           "Una copia exacta de un sistema operativo y sus aplicaciones.",
           "Una copia de seguridad de un sistema operativo y sus aplicaciones."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Una imagen de software captura un entorno instalado, con el sistema y las aplicaciones, para poder restaurarlo o desplegarlo de nuevo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "122, 126–127"
+        }
       },
       {
         "id": "fh-091",
@@ -1044,7 +1564,13 @@
           "De carácter personal e intransferible.",
           "De carácter subsidiario y público."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La clasificación del manual distingue la obligación subsidiaria de usar el equipo proporcionado y las obligaciones propias de cuidarlo y comunicar defectos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 162
+        }
       },
       {
         "id": "fh-092",
@@ -1055,7 +1581,13 @@
           "AHCI o nativo",
           "RAID"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "AHCI es el modo nativo de las controladoras SATA que habilita funciones como la cola de comandos y la conexión en caliente cuando el equipo la admite.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 62
+        }
       },
       {
         "id": "fh-093",
@@ -1066,7 +1598,13 @@
           "Un protocolo de transferencia de archivos que permite la descarga de archivos desde un servidor remoto.",
           "Un protocolo de red que permite a los dispositivos obtener una dirección IP estáticamente."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "DHCP automatiza la asignación de IP y puede entregar también máscara, puerta de enlace y servidores DNS.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "119–123"
+        }
       },
       {
         "id": "fh-094",
@@ -1077,7 +1615,13 @@
           "Es una copia del completa de los datos de la máquina anfitrión y de la máquina virtual.",
           "Es una copia del estado de la máquina virtual en el momento de su creación."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Una instantánea guarda el estado de la máquina virtual en un momento determinado para poder volver a él después.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 130
+        }
       },
       {
         "id": "fh-095",
@@ -1088,7 +1632,13 @@
           "La memoria utilizada por el sistema operativo.",
           "La memoria RAM utilizada por la tarjeta gráfica."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La VRAM es memoria que utiliza la GPU para almacenar imágenes, texturas y otros datos necesarios para el procesamiento gráfico.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "53–55"
+        }
       },
       {
         "id": "fh-096",
@@ -1099,29 +1649,47 @@
           "El núcleo del sistema operativo.",
           "Un programa que se encarga de la gestión de los recursos del sistema."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El kernel es el núcleo del sistema operativo. Gestiona recursos y media entre aplicaciones y hardware.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "71–72"
+        }
       },
       {
         "id": "fh-097",
-        "pregunta": "¿Qué no ofrecen los software de virtualización?",
+        "pregunta": "¿Qué opción no se incluye como método de respaldo de máquinas virtuales en el apartado del manual?",
         "respuestas": [
-          "Gestión Remota",
+          "Gestión remota",
           "Exportación",
           "Copias de seguridad",
           "Instantaneas"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El apartado del libro enumera instantáneas, copias de seguridad y exportación o importación como métodos de respaldo de máquinas virtuales.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 130
+        }
       },
       {
         "id": "fh-098",
-        "pregunta": "¿Cuál es el mínimo de memoria VRAM recomendado para manejar gráficos a 1080p?",
+        "pregunta": "¿Qué cantidad de VRAM indica el manual de ILERNA como referencia mínima para gráficos a 1080p?",
         "respuestas": [
           "100MB",
           "4GB",
           "2GB",
           "1GB"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El libro usa 4 GB como referencia para gráficos a 1080p. El consumo real de VRAM depende de la aplicación y sus ajustes.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 55
+        }
       },
       {
         "id": "fh-099",
@@ -1132,18 +1700,30 @@
           "El convenio 155 se refiere únicamente a salarios",
           "El convenio 155 no trata el entorno laboral"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El Convenio 155 de la OIT aborda la seguridad y salud de los trabajadores y las condiciones del entorno de trabajo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 164
+        }
       },
       {
         "id": "fh-100",
-        "pregunta": "¿Cuál es la principal causa de los accidentes laborales?",
+        "pregunta": "¿Qué carencia deja sin controlar los riesgos que ya se han identificado en un puesto de trabajo?",
         "respuestas": [
-          "La falta de supervisión por parte de los jefes.",
-          "La falta de medidas de seguridad en el centro de trabajo.",
-          "La falta de interés de los trabajadores por su seguridad.",
-          "Falta de formación de los trabajadadores."
+          "La ausencia de un inventario de software.",
+          "La falta de medidas de seguridad adecuadas.",
+          "La ausencia de una guía para archivar facturas.",
+          "La falta de una lista de licencias de programas."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Una carencia de medidas preventivas eleva el riesgo de accidente. El análisis del puesto debe identificar condiciones concretas que se puedan eliminar o controlar.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "154–156"
+        }
       },
       {
         "id": "fh-101",
@@ -1154,7 +1734,13 @@
           "Mejorar el comportamiento medioambiental de todos los actores implicados",
           "Todas son correctas"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La directiva de RAEE promueve la producción y el consumo sostenibles, el uso eficiente de recursos y la responsabilidad ambiental de los actores implicados.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 168
+        }
       },
       {
         "id": "fh-102",
@@ -1165,7 +1751,13 @@
           "Intercambiar información y experiencias entre todos los interesados en la promoción de la salud en el trabajo",
           "El análisis y el estudio de las condiciones de seguridad y salud en el trabajo, así como la promoción y el apoyo para su mejora."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Entre los objetivos recogidos está contribuir a la producción y al consumo sostenibles, por ejemplo previniendo residuos y favoreciendo su reutilización.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 168
+        }
       },
       {
         "id": "fh-103",
@@ -1176,7 +1768,13 @@
           "No admite particiones lógicas",
           "Permite hasta 128 particiones"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "MBR permite sustituir una de sus entradas primarias por una partición extendida para crear particiones lógicas en su interior.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 119
+        }
       },
       {
         "id": "fh-104",
@@ -1187,7 +1785,13 @@
           "Servidor de archivos",
           "Servidor proxy"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El servidor de directorio centraliza identidades y grupos. Esa información se utiliza para autenticar usuarios y asignarles acceso a recursos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 136
+        }
       },
       {
         "id": "fh-105",
@@ -1198,18 +1802,25 @@
           "Unidades U",
           "Centímetros"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Una U es una unidad de altura de bastidor que equivale a 44,45 mm. Los equipos se suelen describir como 1U, 2U u otros múltiplos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 143
+        }
       },
       {
         "id": "fh-106",
-        "pregunta": "¿Qué es e lmodo de direccionamiento indirecto?",
+        "pregunta": "En el direccionamiento indirecto por registro, ¿dónde se guarda la dirección del operando?",
         "respuestas": [
-          "Un modo de direccionamiento en el que la dirección del operando se encuentra en la memoria RAM",
-          "Un modo de direccionamiento en el que la dirección del operando se encuentra en un registro y en la memoria RAM",
-          "Un modo de direccionamiento en el que la dirección del operando se encuentra en un registro",
-          "Un modo de direccionamiento en el que la dirección del operando se encuentra en un registro y en la memoria caché"
+          "La instrucción contiene el dato directamente.",
+          "La instrucción contiene la dirección efectiva sin usar un puntero.",
+          "El dato está en la propia memoria caché.",
+          "Un registro de la CPU contiene la dirección efectiva del operando."
         ],
-        "correcta": 2
+        "correcta": 3,
+        "explicacion": "En el direccionamiento indirecto por registro, el registro contiene la dirección efectiva del operando. El procesador usa esa dirección para acceder a la memoria."
       },
       {
         "id": "fh-107",
@@ -1220,7 +1831,13 @@
           "Uso de líneas de datos compartidas",
           "Baja velocidad de transferencia"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "PCIe conecta el dispositivo con un enlace serie punto a punto formado por uno o varios carriles, a diferencia del bus paralelo PCI.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "23–24"
+        }
       },
       {
         "id": "fh-108",
@@ -1231,7 +1848,13 @@
           "Una interfaz gráfica de Windows",
           "Un intérprete de línea de comandos en Linux"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Bash interpreta comandos y ejecuta scripts de shell. Es una de las interfaces de línea de comandos habituales en Linux.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "72–73"
+        }
       },
       {
         "id": "fh-109",
@@ -1242,7 +1865,13 @@
           "Copiando archivos manualmente",
           "Usando el registro del sistema"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Los gestores de paquetes descargan programas y dependencias de repositorios configurados. Luego pueden instalar sus actualizaciones desde la misma fuente.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "78, 81"
+        }
       },
       {
         "id": "fh-110",
@@ -1253,7 +1882,13 @@
           "Incremental",
           "Diferencial"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Una copia completa incluye todos los elementos seleccionados. Las diferenciales o incrementales solo copian lo que cambió según su criterio.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 123
+        }
       },
       {
         "id": "fh-111",
@@ -1264,7 +1899,13 @@
           "Migración P2V",
           "Exportación"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La instantánea permite regresar al estado capturado de la máquina virtual. El hipervisor puede guardar también memoria y configuración según el caso.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 130
+        }
       },
       {
         "id": "fh-112",
@@ -1275,7 +1916,13 @@
           "Bash",
           "UFW"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Clonezilla permite crear y restaurar imágenes de particiones o discos. Puede trabajar con soportes locales o con recursos de red.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "127–128"
+        }
       },
       {
         "id": "fh-113",
@@ -1286,7 +1933,13 @@
           "Una copia exacta de las particiones del sistema",
           "Una copia incremental de datos"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Una imagen del sistema representa las particiones necesarias para restaurar el equipo con su instalación operativa.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 122
+        }
       },
       {
         "id": "fh-114",
@@ -1297,7 +1950,13 @@
           "Servidor web",
           "Servidor de archivos"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un servidor de directorio facilita la administración centralizada de cuentas, credenciales y permisos de red.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 136
+        }
       },
       {
         "id": "fh-115",
@@ -1308,7 +1967,13 @@
           "SAI",
           "Grupo electrógeno"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Un SAI proporciona energía temporal cuando falla el suministro eléctrico y puede dar tiempo para apagar o conmutar el equipo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 145
+        }
       },
       {
         "id": "fh-116",
@@ -1319,7 +1984,13 @@
           "La interfaz gráfica",
           "El kernel"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El kernel se ejecuta en modo privilegiado para gestionar directamente recursos y atender las peticiones que hacen las aplicaciones mediante llamadas al sistema.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "13–16"
+        }
       },
       {
         "id": "fh-117",
@@ -1330,7 +2001,13 @@
           "Mayor complejidad de gestión",
           "Alta disponibilidad del servicio"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Un clúster de alta disponibilidad usa varios nodos para que otro pueda asumir un servicio cuando uno se avería o se retira para mantenimiento.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "141–144"
+        }
       }
     ]
   },
@@ -1354,18 +2031,25 @@
           "Set-Priority",
           "Nice"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "renice cambia el valor nice de un proceso que ya está en ejecución. nice permite indicar un ajuste al iniciar un comando. La orden se documenta en el manual renice(1) de util-linux."
       },
       {
         "id": "iso-002",
-        "pregunta": "¿Qué comando en Linux se usa para gestionar volúmenes lógicos en LVM?",
+        "pregunta": "¿Qué comando de LVM crea un volumen lógico en Linux?",
         "respuestas": [
           "mount.",
-          "lvcreate.",
+          "lvcreate",
           "vgcreate",
           "pvdisplay"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "lvcreate crea un volumen lógico dentro de un grupo de volúmenes existente. vgcreate crea el grupo y pvdisplay muestra los volúmenes físicos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "40–41"
+        }
       },
       {
         "id": "iso-003",
@@ -1376,7 +2060,13 @@
           "Se restablecen las contraseñas a valores por defecto",
           "Los registros de inicio de sesión se desactivan"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Tras alcanzar el número configurado de fallos consecutivos, Windows bloquea la cuenta durante el tiempo previsto o hasta su desbloqueo.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 117
+        }
       },
       {
         "id": "iso-004",
@@ -1387,7 +2077,13 @@
           "Panel de Control > Administrador de dispositivos",
           "Inicio > Configuración > Dispositivos"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El Administrador de dispositivos permite ver el hardware que reconoce Windows y gestionar sus controladores. También se puede abrir mediante devmgmt.msc.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "101–105"
+        }
       },
       {
         "id": "iso-005",
@@ -1398,7 +2094,13 @@
           "Licencia OEM",
           "Licencia GPL"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La GPL permite usar, modificar y redistribuir el software. Si se distribuye una obra derivada cubierta por la GPL, se conservan las condiciones de la licencia aplicable.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "30–31"
+        }
       },
       {
         "id": "iso-006",
@@ -1409,7 +2111,13 @@
           "ls",
           "ps -e"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "ps -e muestra los procesos del sistema, incluidos los que no dependen de la terminal actual.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "95–96"
+        }
       },
       {
         "id": "iso-007",
@@ -1420,7 +2128,13 @@
           "exit PID",
           "terminate PID"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "kill -9 envía SIGKILL al PID indicado. Esa señal termina el proceso sin darle oportunidad de hacer una salida ordenada.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 97
+        }
       },
       {
         "id": "iso-008",
@@ -1431,7 +2145,13 @@
           "Un dominio que forma parte de otro dominio principal, permitiendo una mejor organización",
           "Un dominio que está desconectado de la red principal"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Un subdominio es una rama del espacio de nombres del dominio padre. Por ejemplo, norte.empresa.local está debajo de empresa.local.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "77, 81"
+        }
       },
       {
         "id": "iso-009",
@@ -1442,7 +2162,13 @@
           "El dominio tiene un control de acceso centralizado, mientras que en un grupo de trabajo no hay control central",
           "Un grupo de trabajo es más seguro que un dominio"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El dominio centraliza autenticación y políticas mediante controladores de dominio. En un grupo de trabajo cada equipo administra sus cuentas y recursos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "73–74"
+        }
       },
       {
         "id": "iso-010",
@@ -1453,7 +2179,13 @@
           "HTTP",
           "LDAP"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "LDAP es un protocolo para consultar y modificar entradas de un servicio de directorio. Active Directory lo admite.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "75–76"
+        }
       },
       {
         "id": "iso-011",
@@ -1464,18 +2196,30 @@
           "Panel de Control de Windows",
           "Centro de Administración de Active Directory"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "dsa.msc abre Usuarios y equipos de Active Directory, donde se pueden encontrar, mover y modificar cuentas de equipo.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 127
+        }
       },
       {
         "id": "iso-012",
-        "pregunta": "¿Cuál de las siguientes opciones NO es una herramienta para asegurar un sistema operativo?",
+        "pregunta": "¿Qué herramienta le permite al administrador examinar sucesos de seguridad que ya se han producido?",
         "respuestas": [
           "Herramientas de configuración segura",
           "Herramientas de antivirus",
           "Herramientas de control de acceso",
           "Herramientas de auditoría de seguridad"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La auditoría registra y permite examinar sucesos de seguridad. Ayuda a detectar y revisar actividad, aunque por sí sola no bloquea el acceso.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "210–211"
+        }
       },
       {
         "id": "iso-013",
@@ -1486,7 +2230,13 @@
           "Ejecutar aplicaciones de usuario",
           "Comprobar la velocidad de conexión"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El arranque localiza el cargador y pone en memoria el núcleo y otros componentes necesarios. Después les transfiere el control.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "65–66"
+        }
       },
       {
         "id": "iso-014",
@@ -1497,7 +2247,13 @@
           "grub.cfg",
           "BCD (Boot Configuration Data)"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "BCD guarda parámetros de inicio y entradas de sistemas operativos. El gestor de arranque de Windows lo consulta para saber qué cargar.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "57, 66"
+        }
       },
       {
         "id": "iso-015",
@@ -1508,29 +2264,47 @@
           "services.exe",
           "processhost.exe"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "svchost.exe es un anfitrión para servicios de Windows. Es normal que se ejecuten varias instancias simultáneamente.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 93
+        }
       },
       {
         "id": "iso-016",
-        "pregunta": "¿Qué tipo de proceso crea un servicio en segundo plano en Linux?",
+        "pregunta": "¿Cómo se denomina a un proceso que presta un servicio de forma habitual en segundo plano en Linux?",
         "respuestas": [
           "Container",
           "Process",
           "Daemon",
           "Thread"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Un demonio se ejecuta en segundo plano para prestar un servicio sin depender de una sesión interactiva.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "97–98"
+        }
       },
       {
         "id": "iso-017",
-        "pregunta": "En Linux, ¿qué comando se utiliza para obtener la información sobre el hardware conectado?",
+        "pregunta": "¿Qué comando permite enumerar los dispositivos PCI y PCI Express en Linux?",
         "respuestas": [
           "lspci",
           "dmesg",
           "uname",
           "hwinfo"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "lspci enumera dispositivos conectados al bus PCI y PCI Express, como tarjetas de red, gráficos y controladoras.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 105
+        }
       },
       {
         "id": "iso-018",
@@ -1541,7 +2315,8 @@
           "nice",
           "set-priority"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "renice modifica el ajuste de un proceso existente. Los valores nice más altos suelen corresponder a una prioridad de CPU menor. La orden se documenta en el manual renice(1) de util-linux."
       },
       {
         "id": "iso-019",
@@ -1552,18 +2327,30 @@
           "Optimización de configuraciones del sistema operativo.",
           "Implementación de copias de seguridad."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Las copias de seguridad permiten recuperar una versión anterior si un error de software, borrado o corrupción daña los datos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "48–50"
+        }
       },
       {
         "id": "iso-020",
-        "pregunta": "¿Qué comando en Linux se usa para gestionar volúmenes lógicos en LVM?",
+        "pregunta": "Una vez creado el grupo de volúmenes LVM, ¿qué comando crea un volumen lógico?",
         "respuestas": [
           "lvcreate",
           "pvdisplay",
           "mount",
           "vgcreate"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "lvcreate es la orden de LVM para crear un volumen lógico. mount se usa más tarde para montar el sistema de archivos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "40–41"
+        }
       },
       {
         "id": "iso-021",
@@ -1574,7 +2361,13 @@
           "Las OU son contenedores que solo pueden contener usuarios",
           "Las OU permiten organizar objetos y aplicar políticas de grupo a múltiples usuarios y recursos"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Las OU organizan objetos del dominio y sirven como ámbito para aplicar directivas vinculadas y delegar tareas administrativas.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "93–96"
+        }
       },
       {
         "id": "iso-022",
@@ -1585,7 +2378,13 @@
           "Acceso remoto a otras redes",
           "Transferencia de archivos"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "LDAP define cómo acceder a las entradas del directorio y permite autenticar una sesión mediante una operación Bind.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "75–76"
+        }
       },
       {
         "id": "iso-023",
@@ -1596,7 +2395,13 @@
           "Ambos son iguales en administración",
           "El dominio tiene un control de acceso centralizado, mientras que en un grupo de trabajo no hay control central"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "En un grupo de trabajo no hay un directorio central de cuentas. En un dominio las identidades se validan y administran de forma centralizada.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "73–74"
+        }
       },
       {
         "id": "iso-024",
@@ -1607,7 +2412,13 @@
           "En la Unidad Organizativa especificada",
           "En la papelera de reciclaje"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "De forma predeterminada, los equipos unidos al dominio aparecen en el contenedor Computers. Puede configurarse una ubicación diferente.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "94, 127"
+        }
       },
       {
         "id": "iso-025",
@@ -1618,7 +2429,13 @@
           "El Panel de Control",
           "La Consola de Administración Remota"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El asistente de delegación de control se abre desde el menú contextual de un contenedor o una OU en Usuarios y equipos de Active Directory.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "96, 134"
+        }
       },
       {
         "id": "iso-026",
@@ -1629,18 +2446,30 @@
           "Registro de eventos críticos",
           "Valor mínimo aceptable para funciones"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Un umbral indica qué valor activa una acción. Por ejemplo, se puede generar un aviso si el uso de CPU supera durante cierto tiempo el límite elegido.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "178, 206–207"
+        }
       },
       {
         "id": "iso-027",
         "pregunta": "¿Qué función tiene el Visor de eventos en Windows?",
         "respuestas": [
-          "Registrar y visualizar sucesos del sistema",
+          "Consultar y visualizar los sucesos registrados en Windows.",
           "Gestionar usuarios y grupos",
           "Actualizar controladores de dispositivos",
           "Administrar recursos de hardware"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El Visor de eventos permite consultar, filtrar y exportar los registros de sucesos que generan Windows, sus servicios y aplicaciones.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "88–89"
+        }
       },
       {
         "id": "iso-028",
@@ -1651,18 +2480,30 @@
           "Monitorización continuada",
           "Monitorización de eventos"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La monitorización continuada recoge datos a lo largo del tiempo. Así se pueden estudiar tendencias y comparar distintos periodos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "177–178"
+        }
       },
       {
         "id": "iso-029",
-        "pregunta": "¿Cuál de los siguientes eventos se monitoriza para gestionar la disponibilidad de recursos en tiempo real?",
+        "pregunta": "¿Qué aspecto se monitoriza para evaluar en tiempo real la disponibilidad de CPU, memoria y disco?",
         "respuestas": [
           "Instalaciones de software",
           "Accesos no autorizados",
           "Rendimiento del equipo",
           "Errores aplicativos"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Las métricas de rendimiento, como CPU, memoria y disco, permiten saber en tiempo real si el equipo tiene recursos suficientes.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "179–185"
+        }
       },
       {
         "id": "iso-030",
@@ -1673,7 +2514,13 @@
           "Ejecutar aplicaciones automáticamente",
           "Proteger contra amenazas externas"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El Registro es una base jerárquica de configuraciones de Windows, del hardware y de las aplicaciones.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "78–79"
+        }
       },
       {
         "id": "iso-031",
@@ -1684,18 +2531,25 @@
           "Estáticas y dinámicas",
           "Primarias y secundarias"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El temario distingue OU dedicadas a cuentas y OU dedicadas a recursos. Ambas sirven para organizar objetos y delegar tareas.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 93
+        }
       },
       {
         "id": "iso-032",
-        "pregunta": "¿Cuál de las siguientes opciones es un software válido para crear instalaciones desatendidas en Ubuntu?",
+        "pregunta": "¿Qué método permite automatizar la instalación de una distribución como Red Hat Enterprise Linux?",
         "respuestas": [
           "Gimp",
           "Kickstart",
           "VLC Media Player",
           "Brasero"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Kickstart automatiza la instalación en distribuciones como RHEL mediante un archivo de respuestas. Las versiones actuales de Ubuntu Server ofrecen Autoinstall. Canonical documenta Autoinstall en el manual de instalación de Ubuntu."
       },
       {
         "id": "iso-033",
@@ -1706,29 +2560,47 @@
           "ACE de auditoría del sistema (SACL).",
           "ACE de acceso denegado (DACL)."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Una ACE de denegación en la DACL rechaza los derechos concretos para la identidad a la que se refiere si la comprobación llega a esa entrada.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "132–133"
+        }
       },
       {
         "id": "iso-034",
         "pregunta": "¿Cuál es una unidad organizativa en el active directory?",
         "respuestas": [
           "Una dirección de red que sirve de conexión a un equipo para salir a otra red.",
-          "Un contenedor lógico usado para organizar y gestionar relaciones en un dominio.",
+          "Un contenedor lógico para organizar y administrar objetos dentro del dominio.",
           "Conjuntos de reglas y configuraciones para garantizar la seguridad en la red",
           "Un contenedor físico"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Una OU es un contenedor del directorio que agrupa cuentas, grupos, equipos u otras OU.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 93
+        }
       },
       {
         "id": "iso-035",
-        "pregunta": "Que significan las siglas WSDD en Linux?",
+        "pregunta": "¿Qué significan las siglas WS-Discovery del protocolo que implementa wsdd?",
         "respuestas": [
           "Web System Data Distributor",
           "Windows Service Domain Deployment",
           "Web Services Dynamic Discovery",
           "World Services Domain Deployment"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "WS-Discovery significa Web Services Dynamic Discovery. wsdd es el demonio que lo implementa para anunciar equipos y recursos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 200
+        }
       },
       {
         "id": "iso-036",
@@ -1739,7 +2611,13 @@
           "El archivo donde se guardan los programas de terceros.",
           "La variable que representa el directorio de instalación de Windows."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "%windir% se expande a la ruta del directorio donde reside Windows, normalmente C:/Windows.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 124
+        }
       },
       {
         "id": "iso-037",
@@ -1750,7 +2628,13 @@
           "Control Processing United",
           "Control Processing Unit"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "CPU significa Central Processing Unit, o unidad central de procesamiento. Interpreta y ejecuta instrucciones.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 11
+        }
       },
       {
         "id": "iso-038",
@@ -1761,18 +2645,30 @@
           "secpol.msc",
           "msconfig"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "secpol.msc abre Directiva de seguridad local. Allí se configuran opciones de seguridad del equipo, como directivas de cuenta o auditoría.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 242
+        }
       },
       {
         "id": "iso-039",
         "pregunta": "¿Qué es un token de acceso en Windows?",
         "respuestas": [
-          "Un mecanismo de autenticación que contiene permisos y privilegios de un usuario.",
+          "Un objeto de seguridad con la identidad, los grupos y los privilegios de una sesión o un proceso.",
           "Un servicio de respaldo de datos en Windows.",
           "Un identificador único para cada usuario en el sistema.",
           "Una politica de gestión de contraseñas donde se impone un límite mínimo de caracteres para la resolución de contraseñas"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El token de acceso es un objeto de seguridad asociado a una sesión o un proceso. Contiene identificadores de usuario y grupos, además de privilegios.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "67, 131"
+        }
       },
       {
         "id": "iso-040",
@@ -1783,7 +2679,13 @@
           "smbdiscovery",
           "wsddiscovery"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "wsdd permite a los exploradores de red compatibles con WS-Discovery detectar el servidor Samba. El acceso a los archivos sigue utilizando SMB.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 200
+        }
       },
       {
         "id": "iso-041",
@@ -1794,18 +2696,30 @@
           "Group profile options",
           "General protocol output"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "GPO significa Group Policy Object. Un GPO agrupa configuraciones aplicables a usuarios o equipos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 223
+        }
       },
       {
         "id": "iso-042",
-        "pregunta": "¿Qué comando se utiliza para montar un recurso compartido en una unidad en Windows desde el símbolo del sistema (CMD)?",
+        "pregunta": "¿Qué comando de Windows permite montar desde CMD un recurso NFS con acceso anónimo?",
         "respuestas": [
           "mount -o anon",
           "ping",
           "ssh -i",
           "mount | grep nfs"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El cliente NFS de Windows usa mount para asignar el recurso a una unidad. La opción -o anon solicita una conexión NFS anónima.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "190–191"
+        }
       },
       {
         "id": "iso-043",
@@ -1816,18 +2730,30 @@
           "/etc/nsswitch.conf",
           "/etc/hostname"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La entrada hosts de /etc/nsswitch.conf indica qué fuentes se consultan y en qué orden. /etc/resolv.conf puede definir los servidores DNS utilizados.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 125
+        }
       },
       {
         "id": "iso-044",
-        "pregunta": "Que significan las siglas WSDD en Linux?",
+        "pregunta": "¿Qué protocolo utiliza el demonio wsdd para anunciar dispositivos en la red local?",
         "respuestas": [
-          "Windows Service Domain Deployment",
-          "Web Services Dynamic Discovery",
-            "Windows Service Device Directory",
-          "Web System Data Distributor"
+          "SMTP",
+          "WS-Discovery",
+          "NTP",
+          "DHCP"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "wsdd permite a clientes compatibles descubrir el equipo mediante WS-Discovery. Es un mecanismo de localización, separado del protocolo SMB que transmite los archivos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 200
+        }
       },
       {
         "id": "iso-045",
@@ -1838,7 +2764,13 @@
           "sudo smbadd -u usuario",
           "sudo adduser usuario"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "smbpasswd -a agrega una cuenta al registro de Samba y solicita su contraseña para SMB. El usuario correspondiente debe existir en el sistema.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "194–195"
+        }
       },
       {
         "id": "iso-046",
@@ -1846,10 +2778,16 @@
         "respuestas": [
           "Un servicio de respaldo de datos en Windows",
           "Un identificador único para cada usuario en el sistema",
-          "Un mecanismo de autenticación que contiene permisos y privilegios de un usuario",
+          "Un objeto de seguridad con identificadores de usuario y grupos, además de privilegios.",
           "Un agente que monitoriza en tiempo real donde hace click el usuario"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El token contiene la identidad y los privilegios de la sesión. Windows lo compara con la información de seguridad del recurso solicitado.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "67, 131"
+        }
       },
       {
         "id": "iso-047",
@@ -1860,18 +2798,30 @@
           "Nombres de grupos de trabajo",
           "Configuraciones de red"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Una ACL se compone de entradas ACE. Cada entrada identifica a quién se aplica y los derechos que permite, deniega o audita.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "131–132"
+        }
       },
       {
         "id": "iso-048",
         "pregunta": "¿Cuál es el orden en el cual se realiza la resolución de nombres en Windows?",
         "respuestas": [
-          "Consultar la cache de nombres y el archivo hosts, en segundo lugar el servidor DNS y si ambos fracasan, pasa a probar con la resolución de nombres NetBIOS",
-          "Consultar primero el servidor DNS, luego la resolución de nombres NetBIOS y por último lugar la caché de nombres",
-          "Consulta primero el archivo hosts, luego el servidor DNS y si falla, la resolución de nombres NetBIOS",
-          "Consultar primero el servidor DNS, luego la caché de nombres y el archivo host y si ambos fallan, consultar la resolución de nombres NetBIOS"
+          "Comprobar la caché y el archivo hosts y, después, consultar al servidor DNS.",
+          "Consultar DNS antes que cualquier información local.",
+          "Consultar NetBIOS y, después, el archivo hosts.",
+          "Consultar primero el servidor DHCP y después DNS."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Para nombres de host se comprueban primero la caché y las entradas de hosts, y después DNS. NetBIOS puede intervenir cuando está habilitado.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 125
+        }
       },
       {
         "id": "iso-049",
@@ -1882,18 +2832,30 @@
           "C:\\Windows\\System32\\hostinger",
           "C:\\Windows\\System32\\drivers\\etc"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El archivo hosts se encuentra en System32/drivers/etc dentro del directorio de Windows. Asocia manualmente nombres con direcciones IP.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 125
+        }
       },
       {
         "id": "iso-050",
         "pregunta": "¿Cuál de las siguientes afirmaciones sobre el testigo o token de acceso en Windows es verdadera?",
         "respuestas": [
           "Se crea al iniciar el sistema operativo",
-          "Se replica en cada proceso que ejecuta un usuario",
+          "Los procesos que inicia el usuario reciben un token asociado a su contexto de seguridad.",
           "Contiene información sobre todos los usuarios del dominio",
           "Contiene información sobre el sistema operativo"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un proceso que el usuario inicia recibe un token que representa el contexto de seguridad bajo el cual se ejecuta.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "67, 131"
+        }
       },
       {
         "id": "iso-051",
@@ -1904,7 +2866,13 @@
           "Sistemas operativos de estaciones de trabajo",
           "Aplicaciones de procesamiento de texto"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un gestor comercial de bases de datos puede exigir una licencia de servidor según su edición y modelo de licencia.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "29–31"
+        }
       },
       {
         "id": "iso-052",
@@ -1915,7 +2883,13 @@
           "Anillo 3",
           "Anillo 0"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El anillo 3 es el modo usuario. El núcleo y otros componentes privilegiados se ejecutan en el anillo 0.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 13
+        }
       },
       {
         "id": "iso-053",
@@ -1926,7 +2900,13 @@
           "Dos: MSR y una de tipo primario",
           "Cuatro: WinRe, EFI, MSR y Windows"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El ejemplo UEFI del manual crea cuatro particiones para recuperación WinRE, arranque EFI, reserva de Microsoft y la instalación de Windows.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "158–159"
+        }
       },
       {
         "id": "iso-054",
@@ -1937,7 +2917,13 @@
           "Gestionar permisos de archivos y carpetas de los usuarios locales",
           "Permitir el inicio de sesión interactivo"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La cuenta de equipo permite al dispositivo autenticarse en el dominio y establecer el vínculo con sus controladores.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "127–128"
+        }
       },
       {
         "id": "iso-055",
@@ -1948,7 +2934,8 @@
           "Un lenguaje de programación orientado a la gestión de versiones",
           "Un sistema de control de versiones distribuido, similar a Git"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Mercurial es un sistema distribuido de control de versiones. Cada copia local del repositorio puede conservar su historial."
       },
       {
         "id": "iso-056",
@@ -1959,7 +2946,13 @@
           "Modificar el registro de Windows para crear un recurso compartido manualmente",
           "Usar únicamente la línea de comandos sin acceder a las propiedades de la carpeta"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "En Windows se puede compartir una carpeta mediante su pestaña Compartir. Se deben configurar también los permisos de acceso apropiados.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "193, 196–197"
+        }
       },
       {
         "id": "iso-057",
@@ -1970,7 +2963,8 @@
           "Que el servicio de impresión de Windows esté habilitado",
           "Una cuenta de dominio con permisos de administrador local en todos los clientes"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "WSUS utiliza IIS para publicar los servicios web con los que se comunican sus clientes. Durante la instalación del rol se añaden los componentes necesarios."
       },
       {
         "id": "iso-058",
@@ -1981,7 +2975,13 @@
           "Se almacena el perfil únicamente en el equipo local y no en el servidor",
           "El sistema solicita al usuario seleccionar qué carpetas sincronizar con el servidor"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Tras configurar una ruta de perfil móvil y dar los permisos necesarios, el primer inicio crea el perfil si todavía no existe.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "113–114"
+        }
       },
       {
         "id": "iso-059",
@@ -1992,7 +2992,13 @@
           "Solo se puede anidar OUs si pertenecen a distintos dominios",
           "Sí, pero esto crea automáticamente un bucle que impide aplicar políticas de grupo"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Una OU puede contener otras OU. Esta jerarquía permite organizar objetos y decidir el alcance de las directivas y de la delegación.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "93–95"
+        }
       },
       {
         "id": "iso-060",
@@ -2003,7 +3009,13 @@
           "Almacenar los binarios ejecutables del sistema",
           "Contener los dispositivos montados y los puntos de montaje"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "/etc contiene la configuración general de Linux y de muchos servicios. La configuración personal suele estar en la carpeta del usuario.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 18
+        }
       },
       {
         "id": "iso-061",
@@ -2014,18 +3026,30 @@
           "Usuario registrado",
           "Invitado"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Los scripts de inicio y apagado del equipo se ejecutan con la cuenta Sistema local. Los de inicio y cierre de sesión usan el contexto del usuario.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "121–123"
+        }
       },
       {
         "id": "iso-062",
         "pregunta": "Una CAL de usuario (Client Access License) permite:",
         "respuestas": [
-          "Que un usuario acceda a todos los equipos de la red",
+          "Que una persona acceda a los servicios cubiertos desde distintos dispositivos.",
           "Que un equipo acceda a cualquier servidor de la red",
           "Acceder únicamente al servidor donde se compró la CAL",
           "Administrar cuentas de usuario del dominio"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Una CAL de usuario licencia a una persona para acceder a los servicios cubiertos desde distintos dispositivos. Es habitual cuando el usuario utiliza varios equipos.",
+        "referencia": {
+          "libro": "Administración de Sistemas Operativos",
+          "edicion": "3.ª ed. (marzo de 2026)",
+          "pagina": 139
+        }
       },
       {
         "id": "iso-063",
@@ -2036,7 +3060,13 @@
           "La ruta temporal de descargas de Internet",
           "La ubicación de los archivos de registro del sistema"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "%windir% identifica el directorio de instalación de Windows y evita escribir una ruta fija en scripts y configuraciones.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 124
+        }
       },
       {
         "id": "iso-064",
@@ -2047,7 +3077,13 @@
           "Directorios temporales",
           "Carpetas de solo lectura para invitados"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Un nombre de recurso compartido que termina en $ queda oculto en la exploración habitual. El acceso directo sigue sujeto a permisos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 199
+        }
       },
       {
         "id": "iso-065",
@@ -2058,40 +3094,64 @@
           "Inicio de sesión, cierre de sesión, suspensión y hibernación",
           "Encendido, reinicio, bloqueo de pantalla y cierre de sesión"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Las directivas permiten asociar scripts al inicio o apagado del equipo y al inicio o cierre de la sesión del usuario.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "121–123"
+        }
       },
       {
         "id": "iso-066",
-        "pregunta": "En Active Directory, normalizar un DN (Distinguished Name) consiste en:",
+        "pregunta": "¿Cómo se escriben los separadores entre componentes en el DN normalizado del ejemplo del temario?",
         "respuestas": [
           "Eliminar espacios después de una coma",
           "Cambiar el nombre de dominio principal",
           "Convertir el DN a mayúsculas",
           "Eliminar usuarios duplicados del directorio"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El manual presenta el DN normalizado con sus componentes separados por comas sin los espacios de separación del ejemplo legible.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 76
+        }
       },
       {
         "id": "iso-067",
-        "pregunta": "En Windows Server, los protocolos que se pueden usar para replicar datos son:",
+        "pregunta": "¿Qué protocolo utiliza Active Directory normalmente para replicar entre controladores dentro de un mismo sitio?",
         "respuestas": [
-          "RCP y SMTP",
+          "RPC sobre IP",
           "FTP y HTTP",
-          "TCP/IP",
-          "BOB y POP"
+          "SMTP",
+          "POP e IMAP"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Dentro de un sitio, Active Directory usa RPC sobre IP para la replicación. El manual también cita SMTP como opción histórica y limitada entre sitios.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "89–90"
+        }
       },
       {
         "id": "iso-068",
-        "pregunta": "Para restringir los horarios de inicio de sesión en un dominio, se utiliza:",
+        "pregunta": "En la consola gráfica de Active Directory, ¿dónde se configura el horario de inicio de sesión de un usuario?",
         "respuestas": [
-          "El Editor de directivas de grupo (GPO)",
+          "La opción Horas de inicio de sesión de la cuenta en Usuarios y equipos de Active Directory.",
           "El Administrador de tareas de Windows",
           "El Panel de control de usuarios locales",
           "La línea de comandos"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Los horarios se configuran en las propiedades de la cuenta en Active Directory, en Cuenta y Horas de inicio de sesión.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "107, 119"
+        }
       },
       {
         "id": "iso-069",
@@ -2102,7 +3162,13 @@
           "erase",
           "rm del"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "rmdir elimina directorios vacíos. En Windows y Linux hay otras opciones u órdenes si se necesita eliminar contenido.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "11–12"
+        }
       },
       {
         "id": "iso-070",
@@ -2113,18 +3179,30 @@
           "Controlar la base de datos de usuarios locales",
           "Sincronizar la hora del sistema con servidores NTP"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "smbd es el servicio Samba que atiende las conexiones SMB para compartir archivos e impresoras.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "186–187"
+        }
       },
       {
         "id": "iso-071",
         "pregunta": "Una licencia ML por usuario permite:",
         "respuestas": [
-          "Que un usuario acceda a cualquier OS desde cualquier dispositivo",
+          "Que una persona administre los entornos de sistema operativo cubiertos desde distintos dispositivos.",
           "Que un dispositivo acceda a un único servidor",
           "Que un usuario acceda solo desde un equipo específico",
           "Que un dispositivo acceda a varios servidores sin límite de usuarios"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La ML por usuario vincula la licencia de administración a una persona y cubre los entornos de sistema operativo según las condiciones del producto.",
+        "referencia": {
+          "libro": "Administración de Sistemas Operativos",
+          "edicion": "3.ª ed. (marzo de 2026)",
+          "pagina": 140
+        }
       },
       {
         "id": "iso-072",
@@ -2135,7 +3213,13 @@
           "%temp%",
           "%userprofile%"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "%windir%, %appdata% y %userprofile% son ejemplos de variables conocidas. Windows no define %userdata% como una variable estándar.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "124–125"
+        }
       },
       {
         "id": "iso-073",
@@ -2146,7 +3230,8 @@
           "Git",
           "Todas son correctas"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Git, Mercurial y Monotone son sistemas distribuidos de control de versiones. Permiten conservar y consultar un historial de cambios."
       },
       {
         "id": "iso-074",
@@ -2157,7 +3242,13 @@
           "Ejecutar automáticamente programas al iniciar sesión",
           "Registrar eventos del sistema en el visor de eventos"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Las variables de entorno dan nombres reutilizables a rutas y parámetros. Los programas y scripts pueden expandir esos nombres cuando necesitan los valores.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 124
+        }
       },
       {
         "id": "iso-075",
@@ -2168,7 +3259,13 @@
           "Instalar solo programas de terceros",
           "Actualizar Windows automáticamente sin reiniciar"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Un archivo de respuestas automatiza decisiones repetitivas de instalación. Se ahorra tiempo y se obtiene una configuración más uniforme.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "154–156"
+        }
       },
       {
         "id": "iso-076",
@@ -2179,7 +3276,13 @@
           "Requerir controladores de dominio para funcionar",
           "Permitir iniciar sesión solo con cuentas de administrador"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "En un grupo de trabajo las cuentas y permisos se administran localmente en cada máquina.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "73–74"
+        }
       },
       {
         "id": "iso-077",
@@ -2190,7 +3293,13 @@
           "Requerir controladores de dominio para funcionar",
           "No puede aplicar políticas de seguridad a los equipos"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "En un dominio los controladores centralizan la autenticación y facilitan la administración de identidades y políticas.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "73–75"
+        }
       },
       {
         "id": "iso-078",
@@ -2201,7 +3310,13 @@
           "En el equipo denominado controlador",
           "Solo en servidores con Windows Server"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El componente VNC Server se instala en el equipo que ofrece su escritorio para acceso remoto.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 179
+        }
       },
       {
         "id": "iso-079",
@@ -2212,7 +3327,13 @@
           "Solo en servidores con Windows Server",
           "En cualquier dispositivo con Linux"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El componente VNC Viewer es el cliente que se ejecuta en el equipo desde el que se controla el escritorio remoto.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 179
+        }
       },
       {
         "id": "iso-080",
@@ -2223,7 +3344,13 @@
           "Sincronizar la hora con servidores NTP",
           "Controlar el firewall y puertos abiertos"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "wsdd anuncia el equipo mediante WS-Discovery y ayuda a que los clientes compatibles lo encuentren en la vista de red.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 200
+        }
       },
       {
         "id": "iso-081",
@@ -2234,7 +3361,13 @@
           "Requiere un mínimo de tres discos para su funcionamiento.",
           "Reduce tanto el rendimiento como la capacidad de almacenamiento."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "RAID 0 reparte bloques entre los discos para ganar rendimiento y capacidad. Al no haber espejo ni paridad, el fallo de un disco compromete el conjunto.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "135–136"
+        }
       },
       {
         "id": "iso-082",
@@ -2245,7 +3378,13 @@
           "Crear cuentas de usuario locales",
           "Realizar copias de seguridad de los datos"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un controlador de dominio valida credenciales y proporciona servicios de directorio para cuentas, equipos y recursos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "73–75"
+        }
       },
       {
         "id": "iso-083",
@@ -2256,18 +3395,30 @@
           "Gestor de Dispositivos",
           "Usuarios y Equipos de Active Directory (dsa.msc)"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Usuarios y equipos de Active Directory permite administrar las cuentas de los ordenadores unidos al dominio. Se abre con dsa.msc.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 127
+        }
       },
       {
         "id": "iso-084",
         "pregunta": "¿Qué implica la clasificación de licencias de acceso al cliente (CAL)?",
         "respuestas": [
           "Define los derechos de copia de un software",
-          "Permite el acceso de un usuario o dispositivo a un servidor específico",
+          "Concede a un usuario o dispositivo el acceso a los servicios cubiertos por la licencia.",
           "Es un modelo de licenciamiento de software libre",
           "Esquemas de seguridad para los usuarios conectados"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Una CAL asigna un derecho de acceso a los servicios cubiertos por la licencia a un usuario o dispositivo, según el modelo que se elija.",
+        "referencia": {
+          "libro": "Administración de Sistemas Operativos",
+          "edicion": "3.ª ed. (marzo de 2026)",
+          "pagina": 139
+        }
       },
       {
         "id": "iso-085",
@@ -2278,18 +3429,30 @@
           "Distribuir actualizaciones a los equipos de la red.",
           "Realizar copias de seguridad de datos."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "WSUS permite aprobar y distribuir actualizaciones de Microsoft de forma centralizada a los equipos gestionados.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "80–81"
+        }
       },
       {
         "id": "iso-086",
-        "pregunta": "¿Cuál es el archivo que se utiliza en Linux para mostrar la lista de usuarios y grupos del sistema?",
+        "pregunta": "¿Qué archivo de Linux contiene las cuentas de usuario y el GID principal de cada una?",
         "respuestas": [
           "/etc/shadow",
           "/etc/login.defs",
           "/etc/group",
           "/etc/passwd"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "/etc/passwd contiene las cuentas de usuario, con su UID y GID principal. /etc/group contiene las definiciones de los grupos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 109
+        }
       },
       {
         "id": "iso-087",
@@ -2300,7 +3463,13 @@
           "taskmgr",
           "cmd"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "services.msc abre la consola de servicios. Permite consultar su estado y cambiar, entre otras opciones, el tipo de inicio.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 94
+        }
       },
       {
         "id": "iso-088",
@@ -2311,7 +3480,13 @@
           "Las cuentas se eliminan automáticamente",
           "Se restablecen las contraseñas a valores por defecto"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El umbral de bloqueo define cuántos intentos fallidos se admiten antes de bloquear temporalmente la cuenta.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 117
+        }
       },
       {
         "id": "iso-089",
@@ -2322,18 +3497,30 @@
           "Proteger los equipos contra virus",
           "Crear cuentas de usuario locales"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El DC es la máquina que presta el servicio de directorio y valida las identidades empleadas para acceder a recursos del dominio.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "73–75"
+        }
       },
       {
         "id": "iso-090",
-        "pregunta": "En un proceso de monitorización, ¿qué tipo de evento indica la necesidad de una intervención inmediata?",
+        "pregunta": "Según la clasificación del temario, ¿qué tipo de suceso indica un fallo que requiere atención inmediata?",
         "respuestas": [
           "Información",
           "Resumen",
           "Excepción",
-          "Alerta"
+          "Advertencia"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Una excepción representa una condición grave o un fallo que requiere atención. Una advertencia avisa de una desviación que puede anticipar problemas.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "177–178"
+        }
       },
       {
         "id": "iso-091",
@@ -2344,7 +3531,13 @@
           "Samba",
           "NFS"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Samba implementa SMB en Linux y se integra con los clientes de archivos e impresoras que usan Windows.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "185–186"
+        }
       },
       {
         "id": "iso-092",
@@ -2355,7 +3548,13 @@
           "Reduce el costo en comparación con RAID 0.",
           "Mejora el rendimiento a través de la escritura paralela."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Con RAID 1, otro miembro del espejo conserva una copia de los datos si falla un disco. Se puede reconstruir el espejo al sustituirlo.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 136
+        }
       },
       {
         "id": "iso-093",
@@ -2366,7 +3565,13 @@
           "Formatear el volumen con un nuevo sistema de archivos.",
           "Redimensionar el sistema de archivos del volumen lógico."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Cambiar el tamaño de un volumen lógico modifica el espacio disponible. resize2fs permite ajustar el tamaño de un sistema de archivos ext compatible dentro del volumen.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 41
+        }
       },
       {
         "id": "iso-094",
@@ -2377,51 +3582,76 @@
           "Gestión de contraseñas de los usuarios",
           "Eliminar usuarios del sistema"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El maestro de esquema es el rol de Active Directory que autoriza cambios de clases y atributos del directorio. Existe uno por bosque.",
+        "referencia": {
+          "libro": "Administración de Sistemas Operativos",
+          "edicion": "3.ª ed. (marzo de 2026)",
+          "pagina": 16
+        }
       },
       {
         "id": "iso-095",
-        "pregunta": "¿Cuál es el resultado de aplicar una ACE de acceso denegado en la DACL?",
+        "pregunta": "Si una DACL tiene dos ACE explícitas para el mismo usuario y derecho y una lo deniega, ¿qué resultado tiene la comprobación?",
         "respuestas": [
-          "Invalida cualquier ACE de permiso conflictiva para el mismo usuario",
+          "Se deniega ese derecho.",
           "Deshabilita la cuenta de usuario temporalmente",
           "Permite acceso total a los derechos de usuario",
           "Incrementa el nivel de acceso del usuario"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "En el orden canónico de una DACL, una denegación explícita va antes de un permiso explícito que afecte al mismo derecho. Las ACE explícitas también preceden a las heredadas.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "132–133"
+        }
       },
       {
         "id": "iso-096",
-        "pregunta": "¿Qué ventaja tiene NFS en comparación con Samba en un entorno Linux completo?",
+        "pregunta": "Según el temario, ¿con qué característica del sistema de archivos suele ofrecer NFS mejor compatibilidad en un entorno Unix o Linux?",
         "respuestas": [
           "Mayor facilidad de implementación.",
           "Compatibilidad con Windows.",
           "Soporte para enlaces simbólicos.",
           "Mejor rendimiento con operaciones cortas de lectura."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En un entorno Unix o Linux, NFS suele conservar de forma natural la semántica de los enlaces simbólicos al compartir archivos.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – B",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 185
+        }
       },
       {
         "id": "iso-097",
-        "pregunta": "¿Cómo se llama el proceso que el sistema operativo asigna al procesador para su ejecución?",
+        "pregunta": "¿Qué unidad de ejecución asigna el planificador al procesador?",
         "respuestas": [
           "Hilo",
           "Proceso",
           "Programa",
           "Tarea"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El hilo es la unidad de ejecución que el sistema planifica en la CPU. Dentro de un proceso puede haber uno o varios.",
+        "referencia": {
+          "libro": "Administración de Sistemas Operativos",
+          "edicion": "3.ª ed. (marzo de 2026)",
+          "pagina": 41
+        }
       },
       {
         "id": "iso-098",
-        "pregunta": "¿Cuál es el servicio que genera una base de datos?",
+        "pregunta": "¿Qué servicio permite actualizar automáticamente los registros de nombres cuando cambia la dirección IP de un equipo?",
         "respuestas": [
           "DNS Dinámico",
           "DNS Estático",
           "TCP/IP",
           "DHCP"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El DNS dinámico permite que un registro DNS se cree o actualice cuando cambia la dirección del equipo que lo utiliza."
       }
     ]
   },
@@ -2445,7 +3675,13 @@
           "Elimina las filas de la tabla empleados donde el salario es mayor o igual a 30000.",
           "Elimina las filas de la tabla empleados donde el salario es menor a 30000."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "WHERE selecciona las filas cuyo salario es inferior a 30000. DELETE elimina esas filas y conserva las demás.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 209
+        }
       },
       {
         "id": "gbd-002",
@@ -2456,7 +3692,13 @@
           "Cuando el grado de una relación es de 1",
           "Está condicionada a la existencia de otra, con la que está relacionada"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Una entidad débil depende de otra para existir. Si también depende de ella para identificarse, la clave de la entidad fuerte forma parte de su identificación.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "49–50"
+        }
       },
       {
         "id": "gbd-003",
@@ -2467,7 +3709,13 @@
           "SET",
           "BIGINT"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "INSERT añade filas a una tabla. La cláusula VALUES permite proporcionar los valores de la fila que se añade.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "201–204"
+        }
       },
       {
         "id": "gbd-004",
@@ -2478,7 +3726,13 @@
           "Permite recuperar su funcionalidad en el más corto periodo de tiempo posible",
           "Es más avanzado y utiliza un sistema de seguridad multinivel, que da a cada usuario y objeto un nivel de seguridad"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El control obligatorio clasifica usuarios y objetos en niveles de seguridad. Las reglas del sistema deciden el acceso a partir de esas clasificaciones.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 277
+        }
       },
       {
         "id": "gbd-005",
@@ -2489,7 +3743,13 @@
           "Una restricción de integridad.",
           "Una representación lógica de datos almacenados en una o más tablas."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Una vista representa el resultado de una consulta sobre una o más tablas. Una vista ordinaria guarda la definición de la consulta.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "222–224"
+        }
       },
       {
         "id": "gbd-006",
@@ -2500,18 +3760,30 @@
           "Guarda temporalmente los cambios realizados en la base de datos",
           "Guarda permanentemente los cambios en los centros de respaldo"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "COMMIT confirma la transacción y hace permanentes los cambios que contenía. ROLLBACK descarta los cambios que todavía no se han confirmado.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "212–215"
+        }
       },
       {
         "id": "gbd-007",
-        "pregunta": "¿Que hace el lenguaje de control de datos (DCL)?",
+        "pregunta": "¿Qué función cumple el lenguaje de control de datos (DCL)?",
         "respuestas": [
-          "Se usa para otorgar y revocar permisos con los operadores GRANT, REVOKE, COMMIT y ROLLBACK",
+          "Conceder y revocar privilegios mediante GRANT y REVOKE.",
           "Se usa para modificar, eliminar, cambiar los datos",
           "Se usa para realizar operaciones transaccionales con los operadores BEGIN, COMMIT, ROLLBACK y SAVEPOINT",
           "Se usa para modificar el estado de la base de datos con los operadores INSERT, SELECT, UPDATE y DELETE"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "DCL gestiona los permisos con GRANT y REVOKE. COMMIT y ROLLBACK son instrucciones de control de transacciones.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "16–17"
+        }
       },
       {
         "id": "gbd-008",
@@ -2522,7 +3794,13 @@
           "Un programa para diseñar gráficos",
           "Una colección de archivos temporales en memoria RAM"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Una base de datos reúne información relacionada y organizada que permanece en un medio de almacenamiento persistente.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 11
+        }
       },
       {
         "id": "gbd-009",
@@ -2533,7 +3811,13 @@
           "Redundancia",
           "Obsolescencia"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El diseño busca consistencia, recuperación y un nivel de redundancia controlado. La obsolescencia representa la pérdida de utilidad o vigencia de los datos.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "11–13"
+        }
       },
       {
         "id": "gbd-010",
@@ -2544,7 +3828,13 @@
           "Data Distribution Logic",
           "Discovery Dynamo Lunar"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "DDL significa Data Definition Language. Sus órdenes permiten definir o cambiar estructuras como tablas y restricciones.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 16
+        }
       },
       {
         "id": "gbd-011",
@@ -2555,7 +3845,13 @@
           "DCL",
           "DRS"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "TCL significa Transaction Control Language. Sus órdenes controlan el inicio, la confirmación y la reversión de transacciones.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 212
+        }
       },
       {
         "id": "gbd-012",
@@ -2566,7 +3862,13 @@
           "No interviene en el uso dinámico de los datos",
           "Incorpora la definición de datos directamente en el programa"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El diccionario off-line documenta las definiciones de los datos fuera del flujo de trabajo que los utiliza o actualiza.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 20
+        }
       },
       {
         "id": "gbd-013",
@@ -2577,7 +3879,13 @@
           "Implementar la base de datos en un sevridor físico",
           "Generar automáticamente consultas SQL para acceder a los datos"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El diseño lógico transforma el modelo conceptual en el esquema relacional. La normalización revisa las dependencias y corrige problemas en las tablas obtenidas.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 36
+        }
       },
       {
         "id": "gbd-014",
@@ -2588,7 +3896,13 @@
           "Obligatorio",
           "Derivado"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un atributo multivaluado puede asociar varios valores a una misma instancia. Por ejemplo, una persona puede tener varios números de teléfono.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "38–40"
+        }
       },
       {
         "id": "gbd-015",
@@ -2599,7 +3913,13 @@
           "Que los valores en una columna sigan una regla predefinida.",
           "Que las claves foráneas coincidan con claves primarias en otra tabla"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "UNIQUE impide que se repita un mismo valor no nulo entre las filas. El tratamiento de NULL depende del gestor y de la definición concreta de la restricción.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "145–146"
+        }
       },
       {
         "id": "gbd-016",
@@ -2610,7 +3930,13 @@
           "PgAdmin",
           "Oracle GUI"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "pgAdmin ofrece una interfaz gráfica para administrar PostgreSQL y ejecutar SQL. psql es el cliente de línea de comandos.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 104
+        }
       },
       {
         "id": "gbd-017",
@@ -2621,7 +3947,13 @@
           "Actualiza los valores de las columnas dni y nombre en la tabla persona.",
           "Elimina el registro donde dni = '12345678X' y nombre = 'Donald D. Chamberlin'."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "INSERT asigna cada expresión de VALUES a la columna indicada en la misma posición. Aquí crea una fila con el DNI y el nombre del enunciado.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "201–204"
+        }
       },
       {
         "id": "gbd-018",
@@ -2632,7 +3964,13 @@
           "Muestra los registros de la tabla persona que tienen coincidencias con las tablas entrevista y oferta, pero sin incluir los valores nulos.",
           "Realiza un cruce entre persona y entrevista con un INNER JOIN y entre entrevista y oferta con un LEFT JOIN"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "FULL OUTER JOIN conserva las coincidencias y también las filas que solo aparecen en uno de los lados. Las columnas del lado sin coincidencia quedan en NULL.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 181
+        }
       },
       {
         "id": "gbd-019",
@@ -2643,7 +3981,13 @@
           "Durabilidad",
           "Aislamiento"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La atomicidad hace que una transacción se ejecute como una unidad completa. Si no puede confirmarse, sus efectos se revierten.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 211
+        }
       },
       {
         "id": "gbd-020",
@@ -2654,7 +3998,13 @@
           "Redondea un número a la cantidad de decimales que se indique.",
           "DRecorta el número a la cantidad de decimales que se indique."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "ROUND redondea una cantidad. Cuando se indica el número de decimales, se usa esa precisión, como en ROUND(43.276, 2).",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 251
+        }
       },
       {
         "id": "gbd-021",
@@ -2665,18 +4015,30 @@
           "Los parámetros y las variables locales.",
           "El nombre y el tipo de retorno."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La cabecera declara el nombre, los parámetros y el tipo de retorno. El cuerpo contiene el código y, cuando hacen falta, las declaraciones locales.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "254–255"
+        }
       },
       {
         "id": "gbd-022",
-        "pregunta": "¿Qué significa la excepción NO_DATA_FOUND en una sentencia SQL SELECT?",
+        "pregunta": "En PL/pgSQL, ¿qué indica NO_DATA_FOUND tras ejecutar SELECT INTO STRICT?",
         "respuestas": [
           "La consulta devolvió más de una fila cuando solo se esperaba una.",
           "La consulta encontró varias filas que coinciden con el criterio de búsqueda.",
           "La consulta fue exitosa, pero con un error en los valores retornados.",
           "La consulta no ha encontrado datos porque no existen filas que cumplan el criterio dado."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "En PL/pgSQL, SELECT INTO STRICT lanza NO_DATA_FOUND si la consulta no encuentra ninguna fila. Un SELECT ordinario puede devolver un resultado vacío sin error.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "261–263"
+        }
       },
       {
         "id": "gbd-023",
@@ -2684,10 +4046,16 @@
         "respuestas": [
           "Permite registrar solo un valor en el",
           "Es un atributo simple",
-          "Permite registrar más de un valor en el",
+          "Permite registrar varios valores para el mismo atributo de una entidad.",
           "Es un atributo compuesto"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Un atributo es multivaluado cuando una instancia puede tener varios valores para esa propiedad, como varios correos de contacto.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "38–40"
+        }
       },
       {
         "id": "gbd-024",
@@ -2696,9 +4064,15 @@
           "Se usa para otorgar y revocar permisos con los operadores GRANT, REVOKE, COMMIT y ROLLBACK",
           "Se usa para realizar operaciones transaccionales con los operadores BEGIN, COMMIT, ROLLBACK y SAVEPOINT",
           "Se usa para aumentar la seguridad",
-          "Se usa para modificar el estado de la base de datos con los operadores INSERT, SELECT, UPDATE y DELETE"
+          "Consultar y manipular datos con sentencias como SELECT, INSERT, UPDATE y DELETE."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "En la clasificación del temario, DML reúne operaciones de consulta y edición. SELECT recupera filas e INSERT, UPDATE y DELETE las modifican.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "16–17"
+        }
       },
       {
         "id": "gbd-025",
@@ -2709,7 +4083,13 @@
           "Se usa para realizar operaciones transaccionales con los operadores BEGIN, COMMIT, ROLLBACK y SAVEPOINT",
           "Se usa para modificar el estado de la base de datos con los operadores INSERT, SELECT, UPDATE y DELETE"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "BEGIN inicia una transacción, COMMIT la confirma, ROLLBACK revierte cambios y SAVEPOINT marca un punto de retorno dentro de ella.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "212–215"
+        }
       },
       {
         "id": "gbd-026",
@@ -2720,29 +4100,47 @@
           "No interviene en el uso dinámico de los datos",
           "Incorpora la definición de datos directamente en el programa"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El diccionario on-line participa en los procesos que usan los datos y aporta las definiciones de forma que el programa pueda consultar los metadatos existentes.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 20
+        }
       },
       {
         "id": "gbd-027",
         "pregunta": "¿Qué característica es común entre las amenazas intencionadas?",
         "respuestas": [
-          "Sus responsables suelen ser expertos en tecnología y con intención de causar daño.",
+          "Se originan en una acción deliberada, como un fraude o un acceso indebido.",
           "Son causadas por errores humanos, fallos técnicos o errores en el sistema.",
           "Ocurren de manera accidental y no tienen consecuencias graves.",
           "Solo afectan a la disponibilidad de los datos."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Una amenaza intencionada parte de una acción deliberada, como un acceso indebido o un fraude. El grado de conocimientos de quien la realiza puede variar.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 279
+        }
       },
       {
         "id": "gbd-028",
         "pregunta": "¿Qué significa el concepto de seguridad en el contexto de bases de datos?",
         "respuestas": [
           "Proteger la base de datos contra ataques externos.",
-          "Evitar la pérdida de datos, independientemente del tipo de ataque o situación.",
+          "Proteger la confidencialidad, la integridad y la disponibilidad de los datos.",
           "Asegurar que solo los usuarios autorizados puedan acceder a la base de datos.",
           "Realizar copias de seguridad periódicas de la base de datos."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La seguridad busca mantener la información disponible, íntegra y accesible solo a quien tiene autorización. Cada medida cubre alguno de estos objetivos.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "275–277"
+        }
       },
       {
         "id": "gbd-029",
@@ -2753,7 +4151,13 @@
           "Son de grado 1, es decir, únicamente participa en la relación una entidad",
           "Son de grado 2, es decir, participa en mas de una relación"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En una relación reflexiva, una entidad se relaciona consigo misma con roles distintos, como empleado y supervisor dentro de la entidad Empleado.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 54
+        }
       },
       {
         "id": "gbd-030",
@@ -2764,18 +4168,30 @@
           "BIGINT",
           "FLOAT"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "SET indica las columnas que se cambian y el nuevo valor o expresión. WHERE identifica qué filas se actualizan.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "205–206"
+        }
       },
       {
         "id": "gbd-031",
-        "pregunta": "¿Desde qué año entra en vigor el Reglamento General de Protección de Datos (RGPD)?",
+        "pregunta": "¿Desde qué año es aplicable el Reglamento General de Protección de Datos (RGPD)?",
         "respuestas": [
           "2016",
           "2018",
           "2012",
           "1999"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El RGPD se publicó en 2016 y empezó a aplicarse el 25 de mayo de 2018, según el artículo 99.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "279–280"
+        }
       },
       {
         "id": "gbd-032",
@@ -2786,7 +4202,13 @@
           "Resultado del proceso de reunir las entidades y los recursos en un almacén de datos",
           "Resultado del proceso de reunir las tablas y los atributos en un almacén de datos"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El manual llama datos consolidados al resultado de reunir y organizar entidades y atributos dentro de un almacén de datos.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 11
+        }
       },
       {
         "id": "gbd-033",
@@ -2797,7 +4219,13 @@
           "Modelo relacional",
           "Primera forma normal"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El mínimo expresa si la participación es opcional u obligatoria y el máximo cuántas veces puede participar una instancia de esa entidad.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "42–44"
+        }
       },
       {
         "id": "gbd-034",
@@ -2808,7 +4236,13 @@
           "!=",
           ";"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "En PL/pgSQL, := asigna un valor a una variable, como total := 0. Es habitual verlo en el cuerpo de una función.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 260
+        }
       },
       {
         "id": "gbd-035",
@@ -2819,7 +4253,13 @@
           "Se usa para generar automáticamente números pares e impares",
           "Se usa para generar automáticamente números aleatorios"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Una secuencia puede generar números siguiendo un incremento configurable. Es habitual usarla para generar identificadores, aunque puede haber saltos.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "219–221"
+        }
       },
       {
         "id": "gbd-036",
@@ -2827,10 +4267,16 @@
         "respuestas": [
           "Ejecuta la consulta y llena el cursor con las filas del resultado",
           "Garantiza que el acceso a los datos y a las comunicaciones está protegido ante personas no autorizadas",
-          "Una clave foránea debe existir siempre como clave primaria en la tabla a la que hace referencia",
+          "Cada valor no nulo de una clave foránea debe corresponder a una clave válida en la tabla referenciada.",
           "Valida las reglas de negocio del modelo relacional"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Toda clave foránea con valor debe corresponder a una clave única válida en la tabla referenciada. Puede apuntar, por ejemplo, a su clave primaria.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "68, 147"
+        }
       },
       {
         "id": "gbd-037",
@@ -2841,7 +4287,13 @@
           "Resultado del proceso de reunir las entidades y los atributos en un almacen de datos",
           "Datos que se replican en diferentes sitios."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Consolidar los datos implica reunir entidades y atributos relacionados y almacenarlos de forma organizada.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 11
+        }
       },
       {
         "id": "gbd-038",
@@ -2852,7 +4304,13 @@
           "Control, Integridad, Acceso",
           "Confidencialidad, Integridad, Disponibilidad"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La tríada CIA reúne confidencialidad, integridad y disponibilidad, los tres objetivos básicos de protección de la información.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "275–277"
+        }
       },
       {
         "id": "gbd-039",
@@ -2863,7 +4321,13 @@
           "Es la lista de instrucciones que PSQL necesita comprobar",
           "Es la lista de instrucciones que debe comprobar SQL antes de iniciar una transacción"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El plan de ejecución describe cómo el motor obtendrá el resultado, por ejemplo qué índices, filtros y operaciones de unión utilizará. EXPLAIN permite consultarlo.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "231–233"
+        }
       },
       {
         "id": "gbd-040",
@@ -2874,18 +4338,30 @@
           "Acceso global, Acceso discrecional y Acceso obligado",
           "Acceso global, Acceso discrecional y Acceso restringido"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El manual distingue entre control global, discrecional y obligatorio. Cada categoría controla el acceso desde un punto de vista diferente.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 277
+        }
       },
       {
         "id": "gbd-041",
-        "pregunta": "¿Cuál es la normativa actual sobre protección de datos?",
+        "pregunta": "¿Desde qué fecha es aplicable el Reglamento General de Protección de Datos (RGPD)?",
         "respuestas": [
-          "Reglamento General de Protección de Datos (RGPD), en vigor desde el 9 de mayo de 2018.",
-          "Reglamento General de Protección de Datos (RGPD), en vigor desde el 25 de mayo de 2018.",
-          "Reglamento General de Protección de Datos (RGPD), en vigor desde el 7 de mayo de 2019.",
-          "Reglamento General de Protección de Datos (RGPD), en vigor desde el 25 de mayo de 1999"
+          "Desde el 9 de mayo de 2018.",
+          "Desde el 25 de mayo de 2018.",
+          "Desde el 7 de mayo de 2019.",
+          "Desde el 25 de mayo de 1999."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El Reglamento General de Protección de Datos es aplicable desde el 25 de mayo de 2018. El texto se había publicado dos años antes.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "279–280"
+        }
       },
       {
         "id": "gbd-042",
@@ -2896,7 +4372,13 @@
           "Órdenes de administración que comienzan con \"\\\" y órdenes SQL que terminan en \";\".",
           "Órdenes de servidor que terminan en \";\" y órdenes propias de cliente que comienzan con \"\\\"."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "psql interpreta las órdenes que empiezan por barra invertida. Las sentencias SQL se envían al servidor y normalmente se cierran con punto y coma.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 104
+        }
       },
       {
         "id": "gbd-043",
@@ -2907,7 +4389,13 @@
           "El modelo Relacional",
           "El modelo jerárquico"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En la tercera fase se transforma el modelo conceptual en un esquema lógico formado por relaciones, con sus claves y restricciones.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "35–36"
+        }
       },
       {
         "id": "gbd-044",
@@ -2918,7 +4406,13 @@
           "Garantiza que solo se inicia lo que se puede acabar.",
           "Asegura que la operación se ha realizado o no y ante un fallo del sistema no puede quedar a medias"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "UPDATE cambia los valores de las filas existentes. Si se omite WHERE, quedan afectadas todas las filas que pueda actualizar la sentencia.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "205–207"
+        }
       },
       {
         "id": "gbd-045",
@@ -2929,7 +4423,13 @@
           "Son actuaciones que pueden perjudicar la estabilidad y la integridad de la base de datos por alguna falta de precaución, por algún error humano involuntario o por algún fallo técnico",
           "Son actuaciones que pueden perjudicar la estabilidad y la integridad de la base de datos por algún ladrón de datos"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Una amenaza accidental surge sin intención de causar daño, por ejemplo por un error de operación o por un fallo técnico.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 278
+        }
       },
       {
         "id": "gbd-046",
@@ -2940,7 +4440,13 @@
           "REAL y DOUBLE PRECISION",
           "DATE"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "INTEGER almacena números enteros. Los tipos de texto y los tipos de fecha representan valores de otras categorías.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 137
+        }
       },
       {
         "id": "gbd-047",
@@ -2951,7 +4457,13 @@
           "CURSOR",
           "MOD"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "WHILE comprueba la condición antes de cada vuelta y sigue ejecutando el bloque mientras sea verdadera.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 269
+        }
       },
       {
         "id": "gbd-048",
@@ -2962,7 +4474,13 @@
           "BOOLEAN",
           "VARCHAR"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "VARCHAR guarda cadenas de longitud variable. Con VARCHAR(n) se indica una longitud máxima, sin rellenar todas las cadenas hasta n.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "137–138"
+        }
       },
       {
         "id": "gbd-049",
@@ -2973,7 +4491,13 @@
           "Un proceso para eliminar tablas en una base de datos",
           "Un proceso para eliminar redundancias y anomalías en una base de datos."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La normalización organiza los atributos según sus dependencias. Así reduce repeticiones y evita incoherencias al insertar, modificar o borrar datos.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "82–84"
+        }
       },
       {
         "id": "gbd-050",
@@ -2984,7 +4508,13 @@
           "Control de acceso obligatorio",
           "Control de acceso global"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "En la clasificación del temario el control global abarca la gestión de usuarios y la supervisión de lo que pueden hacer dentro del sistema.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 277
+        }
       },
       {
         "id": "gbd-051",
@@ -2995,7 +4525,13 @@
           "WHERE",
           "INTEGER"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En UPDATE, WHERE selecciona las filas que cumplen la condición y SET define cómo se modifican.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "205–207"
+        }
       },
       {
         "id": "gbd-052",
@@ -3006,7 +4542,13 @@
           "No existe ningún atributo con más de un valor",
           "No existe ningún atributo nulo"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La primera forma normal exige que cada celda contenga un valor del dominio de su atributo, sin listas ni grupos repetidos.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 84
+        }
       },
       {
         "id": "gbd-053",
@@ -3017,7 +4559,13 @@
           "SET",
           "BIGINT"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "SELECT DISTINCT devuelve una sola copia de cada combinación de valores de las columnas escogidas.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "162–163"
+        }
       },
       {
         "id": "gbd-054",
@@ -3028,18 +4576,30 @@
           "p_",
           "_v"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El temario utiliza el prefijo v_ para reconocer variables locales en los ejemplos. Es una convención de nombres del manual.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "259–260"
+        }
       },
       {
         "id": "gbd-055",
-        "pregunta": "¿Que derecho protege a los ciudadanos para asegurar que sus datos no están siendo utilizados?",
+        "pregunta": "¿Qué derecho permite saber si se están tratando nuestros datos personales y consultar esa información?",
         "respuestas": [
           "Derecho de acceso",
           "Derecho de limitación",
           "Derecho de oposición",
           "Derecho de eliminación"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El derecho de acceso permite saber si se están tratando datos personales y obtener información sobre ellos. Solicitar su supresión es un derecho diferente.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 280
+        }
       },
       {
         "id": "gbd-056",
@@ -3050,7 +4610,13 @@
           "Para realizar cambios en la transacción",
           "Para volver al inicio del trabajo"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "ROLLBACK deshace los cambios no confirmados. Con un punto de guardado se puede revertir solo la parte posterior a ese punto.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "212–215"
+        }
       },
       {
         "id": "gbd-057",
@@ -3061,7 +4627,13 @@
           "Integridad semántica",
           "Integridad de entidades"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La integridad de entidad exige que la clave primaria identifique una fila y que ninguno de sus componentes sea NULL.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 277
+        }
       },
       {
         "id": "gbd-058",
@@ -3072,18 +4644,30 @@
           "Control de acceso real",
           "Control de acceso obligado"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El manual llama control de acceso global al que administra usuarios y vigila las actividades autorizadas dentro del sistema.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 277
+        }
       },
       {
         "id": "gbd-059",
         "pregunta": "¿Cuál es el propósito de la cláusula INNER JOIN en SQL?",
         "respuestas": [
           "Filtrar filas en una consulta SELECT.",
-          "Combinar datos de dos o más tablas en una consulta.",
+          "Combinar las filas de las tablas que cumplen la condición de unión.",
           "Agrupar filas en función de una columna.",
           "Ordenar filas en función de una columna."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "INNER JOIN devuelve combinaciones de filas que satisfacen la condición ON. Las filas sin pareja quedan fuera del resultado.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "174–176"
+        }
       },
       {
         "id": "gbd-060",
@@ -3094,7 +4678,13 @@
           "v_",
           "q_"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "En los ejemplos del libro, p_ identifica los parámetros de las funciones y ayuda a distinguirlos de las variables locales.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "259–260"
+        }
       },
       {
         "id": "gbd-061",
@@ -3105,7 +4695,13 @@
           "Que haya una independencia física y lógica entre los datos",
           "Que el conjunto de datos sean únicos y integrados con los mismos datos"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Las restricciones semánticas traducen reglas del dominio a condiciones verificables. Una restricción puede impedir registrar un producto con peso negativo.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 11
+        }
       },
       {
         "id": "gbd-062",
@@ -3116,7 +4712,13 @@
           "UPDATE",
           "WHERE"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "FROM indica de qué tablas, vistas o resultados intermedios provienen las filas de la consulta.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "157–159"
+        }
       },
       {
         "id": "gbd-063",
@@ -3127,7 +4729,13 @@
           "Describe los resultados de una consulta en función de una o varias columnas",
           "Se utiliza para filtrar el valor de un campo que se encuentra en un rango de valores"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "ORDER BY indica las expresiones por las que ordenar las filas del resultado y permite elegir orden ascendente o descendente.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "160–161"
+        }
       },
       {
         "id": "gbd-064",
@@ -3138,7 +4746,13 @@
           "BIGINT",
           "UNIQUE"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "EXCEPT produce la diferencia entre conjuntos. Devuelve las filas de la primera consulta que no aparecen en la segunda.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 199
+        }
       },
       {
         "id": "gbd-065",
@@ -3149,7 +4763,13 @@
           "La documentación completa se almacena junto con los datos",
           "Los datos se almacenan en ficheros separados de su descripción"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El gestor mantiene la descripción de los datos en su catálogo o diccionario. Las aplicaciones pueden consultar esos metadatos de forma estructurada.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "12, 20"
+        }
       },
       {
         "id": "gbd-066",
@@ -3160,7 +4780,13 @@
           "Recopilación de requisitos",
           "Diseño físico"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La recopilación de requisitos identifica qué información necesita la organización y qué operaciones deberá soportar el sistema.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 35
+        }
       },
       {
         "id": "gbd-067",
@@ -3171,7 +4797,13 @@
           "Modelo jerárquico",
           "Modelo relacional"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En una jerarquía estricta cada nodo tiene un solo padre. Un cliente vinculado a varias sucursales obligaría a duplicar información o a añadir mecanismos de referencia.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "26–28"
+        }
       },
       {
         "id": "gbd-068",
@@ -3182,7 +4814,13 @@
           "Modelo relacional",
           "Modelo de red"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El modelo relacional se basa en el concepto matemático de relación. En la práctica representa sus tuplas como filas y sus atributos como columnas.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "28–29"
+        }
       },
       {
         "id": "gbd-069",
@@ -3193,7 +4831,13 @@
           "La cantidad de entidades involucradas en la relación",
           "El nombre de la relación entre las entidades"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El grado indica cuántas entidades participan. Por ejemplo, una relación binaria conecta dos entidades y una ternaria conecta tres.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 54
+        }
       },
       {
         "id": "gbd-070",
@@ -3204,18 +4848,25 @@
           "Para garantizar la unicidad de cada fila",
           "Para permitir valores nulos en la columna"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Una clave primaria asegura que cada fila pueda identificarse de forma única. Conviene elegir atributos estables para que las referencias duren.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "67–68"
+        }
       },
       {
         "id": "gbd-071",
         "pregunta": "¿Cuál es el propósito principal de las pruebas de integración en el contexto de una base de datos?",
         "respuestas": [
           "Optimizar el rendimiento del sistema",
-          "Verificar que los componentes de la base de datos funiconen juntos correctamente",
+          "Verificar que los componentes de la base de datos funcionen juntos correctamente",
           "Evaluar la velocidad de respuesta de las consultas",
           "Probar cada función individualmente para verificar su funcionamiento"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Una prueba de integración verifica el funcionamiento conjunto de componentes. Puede comprobar, por ejemplo, que una aplicación guarde datos y los recupere correctamente."
       },
       {
         "id": "gbd-072",
@@ -3226,7 +4877,13 @@
           "TRUNCATE es una operación de tipo DML, mientras que DELETE es una operación de tipo DDL.",
           "TRUNCATE permite eliminar solo las filas que cumplen con ciertos criterios, como en la instrucción DELETE."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "TRUNCATE vacía todas las filas de una tabla sin admitir un filtro WHERE. DELETE es apropiado si se quiere eliminar solo un subconjunto.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 151
+        }
       },
       {
         "id": "gbd-073",
@@ -3237,18 +4894,30 @@
           "Las palabras reservadas tienen un significado especial en el lenguaje y se recomienda escribirlas en mayúsculas.",
           "Las palabras reservadas deben escribirse en minúsculas para evitar confusión con otros comandos."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Las palabras reservadas tienen una función en la sintaxis. Escribir SELECT o FROM en mayúsculas es un estilo de lectura habitual en SQL.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 157
+        }
       },
       {
         "id": "gbd-074",
-        "pregunta": "¿Cuál de las siguientes afirmaciones describe correctamente una ventaja de utilizar una subconsulta en lugar de un JOIN en SQL?",
+        "pregunta": "¿Qué permite una subconsulta en una cláusula WHERE?",
         "respuestas": [
-          "Las subconsultas siempre son más fáciles de escribir y entender que los JOINs.",
-          "Las subconsultas pueden proporcionar resultados más rápidos al procesar grandes volúmenes de datos.",
-          "Las subconsultas son más eficientes en términos de rendimiento que los JOINs.",
-          "Las subconsultas pueden ser utilizadas en cualquier parte de una consulta SQL, mientras que los JOINs tienen restricciones."
+          "Eliminar todas las filas de una tabla sin condición.",
+          "Ordenar por varias columnas simultáneamente.",
+          "Modificar la definición de una clave primaria.",
+          "Filtrar filas usando el resultado de otra consulta."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Una consulta anidada puede servir como filtro, expresión o fuente de filas, según su forma. Por ejemplo, WHERE puede usar el resultado de una subconsulta como condición.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "191–195"
+        }
       },
       {
         "id": "gbd-075",
@@ -3259,7 +4928,13 @@
           "Función de consulta de datos",
           "Función de control de transacciones de datos"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El control transaccional aplica reglas de aislamiento para gestionar operaciones concurrentes que leen o modifican datos.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "211–212"
+        }
       },
       {
         "id": "gbd-076",
@@ -3270,7 +4945,13 @@
           "Función de control de datos",
           "Función de manipulación de datos"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La consulta de datos permite pedir campos, combinar tablas y aplicar filtros mediante criterios específicos.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "156–157"
+        }
       },
       {
         "id": "gbd-077",
@@ -3281,7 +4962,13 @@
           "DELETE COLUMN",
           "ALTER TABLE DROP COLUMN"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "ALTER TABLE modifica una tabla existente y DROP COLUMN elimina la columna indicada junto con sus datos.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 136
+        }
       },
       {
         "id": "gbd-078",
@@ -3292,7 +4979,13 @@
           "Consultas y procedimientos almacenados",
           "Archivos y directorios"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El nivel físico se refiere a cómo se guardan los datos en el equipo, por ejemplo en archivos y directorios. La tabla describe una estructura lógica.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "21–23"
+        }
       },
       {
         "id": "gbd-079",
@@ -3303,7 +4996,13 @@
           "SELECT c.nombre\n\nFROM clientes c\n\nJOIN pedidos p ON c.id_cliente = p.id_cliente\n\nWHERE p.id_pedido IS NULL;",
           "SELECT c.nombre\n\nFROM clientes c\n\nINNER JOIN pedidos p ON c.id_cliente = p.id_cliente\n\nWHERE p.id_pedido IS NULL;"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "LEFT JOIN conserva clientes aunque no exista una fila de pedidos. El filtro por p.id_pedido IS NULL se queda con los clientes que no tienen coincidencias.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "178–181"
+        }
       },
       {
         "id": "gbd-080",
@@ -3314,7 +5013,13 @@
           "Condifencialidad, integridad y disponibilidad",
           "Modularidad, confidencialidad y aplicabilidad"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La confidencialidad restringe el acceso. La integridad protege la exactitud y la disponibilidad mantiene los datos accesibles cuando se necesitan.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "275–277"
+        }
       },
       {
         "id": "gbd-081",
@@ -3325,18 +5030,30 @@
           "SELECT c.nombre\nFROM clientes c\nJOIN pedidos p ON c.id_cliente = p.id_cliente\nWHERE p.id_pedido IS NULL;",
           "SELECT c.nombre\nFROM clientes c\nINNER JOIN pedidos p ON c.id_cliente = p.id_cliente\nWHERE p.id_pedido IS NULL;"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Al no existir un pedido, LEFT JOIN rellena las columnas del lado de pedidos con NULL. Filtrar por el identificador de pedido nulo detecta esa falta de coincidencia.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "178–181"
+        }
       },
       {
         "id": "gbd-082",
-        "pregunta": "¿Cuál es la función principal del comando RETURN en una función PL/pgSQL?",
+        "pregunta": "¿Qué hace RETURN seguido de una expresión en una función escalar PL/pgSQL?",
         "respuestas": [
           "Definir el tipo de dato de retorno de la función",
           "Finalizar la ejecución de la función sin devolver ningún valor",
           "Terminar la ejecución de la función y devolver un valor especificado",
           "Iniciar la ejecución de la función"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En una función escalar, RETURN seguido de una expresión termina la ejecución y entrega el valor evaluado al código que llamó a la función.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "254–259"
+        }
       },
       {
         "id": "gbd-083",
@@ -3347,7 +5064,13 @@
           "Convierte una subcadena en mayúsculas o minúsculas.",
           "Reemplaza una subcadena dentro de la cadena principal."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "SUBSTR permite extraer parte de una cadena indicando la posición inicial y, si se quiere, el número de caracteres.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "251–252"
+        }
       },
       {
         "id": "gbd-084",
@@ -3358,7 +5081,13 @@
           "La zona de declaración de variables locales DECLARE en el cuerpo de una función es opcional y se utiliza solo si hay variables locales.",
           "La cabecera de una función consiste únicamente en el nombre y los parámetros."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "DECLARE se usa para declarar variables locales. Si el bloque no necesita declaraciones, puede empezar directamente con BEGIN.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "254–257"
+        }
       },
       {
         "id": "gbd-085",
@@ -3369,7 +5098,13 @@
           "Incremental",
           "Diferencial"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La copia diferencial reúne lo modificado desde la última copia completa. Para restaurarla se necesita esa copia completa y la diferencial correspondiente.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 288
+        }
       },
       {
         "id": "gbd-086",
@@ -3380,7 +5115,8 @@
           "La compatibilidad con SQL; se deben convertir las consultas SQL del servidor de origen a un formato universal.",
           "La cantidad de datos; se debe limitar la transferencia de datos a pequeños lotes para evitar pérdidas."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La migración requiere traducir tipos incompatibles entre motores. Conviene comprobar que el tipo de destino conserva longitud, rango y precisión de los valores."
       },
       {
         "id": "gbd-087",
@@ -3391,29 +5127,47 @@
           "Convertir el archivo CSV en un archivo de texto plano con columnas fijas.",
           "Usar comillas dobles para encapsular los campos de texto que contienen comas."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "En un CSV separado por comas, las comillas dobles agrupan el contenido de un campo. Así, una coma dentro del texto no crea una columna adicional.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "295–297"
+        }
       },
       {
         "id": "gbd-088",
         "pregunta": "En la creación de una función en PL/pgSQL, ¿qué significa la declaración RETURNS VOID?",
         "respuestas": [
           "La función devuelve un valor de tipo \"void\" si se encuentra un error.",
-          "La función devuelve un valor de tipo \"void\".",
+          "La función devuelve una cadena literal llamada void.",
           "La función devuelve un valor nulo.",
           "La función no devuelve ningún valor."
         ],
-        "correcta": 0
+        "correcta": 3,
+        "explicacion": "RETURNS VOID indica que la función no entrega un valor de resultado. Puede ejecutar acciones y terminar con RETURN sin expresión, o llegar al final del bloque.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 255
+        }
       },
       {
         "id": "gbd-089",
-        "pregunta": "¿Cuál es la función principal del comando RETURN en una función PL/pgSQL?",
+        "pregunta": "En una función escalar de PL/pgSQL, ¿qué hace RETURN con una expresión?",
         "respuestas": [
           "Definir el tipo de dato de retorno de la función.",
           "Finalizar la ejecución de la función sin devolver ningún valor.",
           "Iniciar la ejecución de la función.",
           "Terminar la ejecución de la función y devolver un valor especificado."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "RETURN con una expresión devuelve su valor al llamador y finaliza la función escalar. Las funciones que devuelven conjuntos tienen otras formas de retorno.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "254–259"
+        }
       },
       {
         "id": "gbd-090",
@@ -3424,7 +5178,13 @@
           "Ninguna de las anteriores.",
           "Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y Garantía de los Derechos Digitales."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El RGPD es el Reglamento (UE) 2016/679 y se aplica directamente en los Estados miembros. En España la LOPDGDD lo complementa.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "279–280"
+        }
       },
       {
         "id": "gbd-091",
@@ -3435,7 +5195,13 @@
           "save database nombre_de_bd to 'archivo.sql'",
           "BACKUP DATABASE nombre_de_bd TO 'archivo.sql'"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "pg_dump exporta una base de datos concreta. Con la redirección de la consola se puede guardar su salida SQL en un archivo.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "292–293"
+        }
       },
       {
         "id": "gbd-092",
@@ -3444,9 +5210,15 @@
           "En base de datos relacionales, se usa para relacionar dos cadenas de números",
           "En base de datos relacionales, se usa para relacionar dos tablas",
           "En base de datos relacionales, se usa para relacionar dos claves",
-            "En base de datos relacionales, se usa para ordenar los registros de una tabla"
+          "En base de datos relacionales, se usa para ordenar los registros de una tabla"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Una clave ajena referencia una clave candidata en otra tabla o en la misma tabla. El gestor puede comprobar así que la referencia sea válida.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": 147
+        }
       },
       {
         "id": "gbd-093",
@@ -3457,7 +5229,13 @@
           "INTEGER",
           "WHERE"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "WHERE pone la condición que deben cumplir las filas antes de que UPDATE aplique los valores de SET.",
+        "referencia": {
+          "libro": "Gestión de Bases de Datos",
+          "edicion": "ed. (septiembre de 2021)",
+          "pagina": "205–207"
+        }
       }
     ]
   },
@@ -3481,7 +5259,13 @@
           "General",
           "Especifico"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un EPI de protección parcial protege una zona concreta, como ojos o manos. Es el grupo de protección que destaca el manual para este ámbito.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 163
+        }
       },
       {
         "id": "fh19-002",
@@ -3492,7 +5276,13 @@
           "Un sistema de refrigeración avanzado para computadoras.",
           "Un software para optimizar el sistema operativo"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El overclocking eleva la frecuencia por encima de la especificación nominal. Puede aumentar el rendimiento, el consumo y el calor.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "63–64"
+        }
       },
       {
         "id": "fh19-003",
@@ -3503,18 +5293,30 @@
           "PCI-DSS",
           "GDPR"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "TIA-942 clasifica infraestructuras de centros de datos por niveles de redundancia y capacidad de mantener el servicio.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 144
+        }
       },
       {
         "id": "fh19-004",
-        "pregunta": "Bash es. EXAM",
+        "pregunta": "¿Qué es Bash?",
         "respuestas": [
-          "El CLI que se utiliza habitualmente en Linux.",
+          "Un intérprete de comandos habitual en Linux.",
           "Un tipo de hardware especializado en redes.",
           "Un software antivirus de código abierto.",
           "Un lenguaje de programación orientado a objetos."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Bash es un intérprete de comandos que permite trabajar desde una interfaz de texto y ejecutar scripts.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "72–73"
+        }
       },
       {
         "id": "fh19-005",
@@ -3525,7 +5327,13 @@
           "DRBL",
           "Apache"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "DRBL proporciona un entorno de arranque remoto para clientes Linux sin disco local. Se combina, por ejemplo, con Clonezilla Server Edition.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 128
+        }
       },
       {
         "id": "fh19-006",
@@ -3536,7 +5344,13 @@
           "Ninguna de las otras son correctas",
           "RAID 5"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "RAID 6 usa doble paridad distribuida. Por eso puede reconstruir los datos aunque fallen dos discos a la vez.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "144–145"
+        }
       },
       {
         "id": "fh19-007",
@@ -3547,18 +5361,30 @@
           "En línea",
           "Con doble conversión."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "En un SAI fuera de línea normalmente la carga recibe corriente de la red. Si el suministro falla, el SAI conmuta a su batería.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 145
+        }
       },
       {
         "id": "fh19-008",
-        "pregunta": "El EPI que se usa en informática y telecomunicaciones es:  EXAM",
+        "pregunta": "Respecto a los EPI, ¿qué obligación corresponde a la empresa y no al trabajador?",
         "respuestas": [
           "Asegurarse de que los EPI cuentan con el distintivo CE.",
           "Usar los EPI correctamente según las instrucciones recibidas.",
           "Devolver los EPI después de su uso cuando sea necesario.",
           "Informar de cualquier defecto o daño en los EPI."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Comprobar el marcado CE y suministrar el equipo adecuado corresponde a la empresa. El trabajador tiene obligaciones de uso, cuidado y comunicación de defectos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "162–163"
+        }
       },
       {
         "id": "fh19-009",
@@ -3569,29 +5395,47 @@
           "La Organización de las Naciones Unidas (ONU)",
           "El Fondo Monetario Internacional (FMI)"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La Organización Internacional del Trabajo adopta convenios laborales internacionales, que resultan vinculantes para los Estados que los ratifican.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "164–165"
+        }
       },
       {
         "id": "fh19-010",
-        "pregunta": "¿Qué tipo de adaptador de red se incluye en la memoria de los equipos informáticos de escritorio? EXAM",
+        "pregunta": "Según el ejemplo del manual, ¿qué adaptador Ethernet de 1000 Mb/s puede venir integrado en un ordenador de sobremesa?",
         "respuestas": [
           "Adaptador Wi-Fi",
           "Adaptador Gigabit Ethernet a 1000 Mbps",
           "Adaptador Bluetooth",
           "Adaptador 4G"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Gigabit Ethernet ofrece una velocidad nominal de 1000 Mb/s. El adaptador Ethernet puede estar integrado en la placa base.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "66–67"
+        }
       },
       {
         "id": "fh19-011",
-        "pregunta": "¿Cuál es la ley de prevención de riesgos laborales? EXAM",
+        "pregunta": "¿Qué finalidad tiene la Ley española de Prevención de Riesgos Laborales?",
         "respuestas": [
           "Seguridad en el Empleo",
           "Una ley que promueve la seguridad y salud de los trabajadores",
           "Seguridad en el Trabajo",
           "Condiciones Laborales"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La Ley 31/1995 regula la prevención de riesgos laborales en España y establece derechos y obligaciones en materia de seguridad y salud.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 153
+        }
       },
       {
         "id": "fh19-012",
@@ -3602,18 +5446,30 @@
           "El proceso de ejecutar un sistema operativo en hardware físico sin ninguna capa adicional.",
           "El proceso de realizar copias de seguridad de los datos en servidores remotos."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La virtualización presenta hardware virtual a un sistema invitado. Permite ejecutar sistemas aislados sobre un mismo equipo físico.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 79
+        }
       },
       {
         "id": "fh19-013",
         "pregunta": "¿Cuál es la definición correcta de enfermedad profesional? EXAM",
         "respuestas": [
-          "Una enfermedad que se produce por causas relacionadas con el trabajo",
+          "Una enfermedad causada por el trabajo y reconocida como tal según el cuadro aplicable.",
           "Una enfermedad que se transmite exclusivamente por contacto con personas infectadas.",
           "Una enfermedad que es hereditaria y no está relacionada con el trabajo.",
           "Una enfermedad que afecta a los trabajadores solo durante las horas laborales."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La enfermedad profesional se origina por una exposición o condición laboral y, para su reconocimiento legal en España, debe ajustarse al cuadro aplicable.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 155
+        }
       },
       {
         "id": "fh19-014",
@@ -3624,7 +5480,13 @@
           "Un proceso para organizar los archivos en el disco duro para mejorar el rendimiento",
           "El proceso de convertir un disco duro mecánico en un disco duro sólido"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Desfragmentar un disco mecánico reúne fragmentos dispersos en zonas contiguas. Así reduce los movimientos necesarios del cabezal.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "111–114"
+        }
       },
       {
         "id": "fh19-015",
@@ -3635,7 +5497,8 @@
           "VGA y S-Video",
           "HDMI y Display Port"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "HDMI y DisplayPort son salidas digitales habituales de tarjetas gráficas. La disponibilidad concreta depende de la tarjeta y del monitor."
       },
       {
         "id": "fh19-016",
@@ -3646,7 +5509,13 @@
           "Inspección de trabajo y seguridad social",
           "La Dirección General de la Policía"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La Inspección de Trabajo y Seguridad Social vigila el cumplimiento de la normativa laboral y de prevención de riesgos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 165
+        }
       },
       {
         "id": "fh19-017",
@@ -3657,7 +5526,13 @@
           "Un tipo de memoria RAM de alta velocidad.",
           "Un sistema de protección contra malware."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "RAID agrupa unidades para mejorar rendimiento, redundancia o ambos, según el nivel elegido. RAID 0 y RAID 1 persiguen objetivos diferentes.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "144–145"
+        }
       },
       {
         "id": "fh19-018",
@@ -3668,29 +5543,47 @@
           "Un dispositivo de almacenamiento de datos portátil.",
           "Un software de gestión de bases de datos."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un mainframe está pensado para procesar grandes volúmenes de transacciones y atender muchas operaciones concurrentes con alta fiabilidad.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 137
+        }
       },
       {
         "id": "fh19-019",
-        "pregunta": "¿Cuál es la principal causa de los accidentes laborales?  EXAM",
+        "pregunta": "¿Qué deficiencia permite que una tarea recurra a prácticas inseguras pese a que sus riesgos ya estén identificados?",
         "respuestas": [
-          "La falta de formación de los Trabajadores",
-          "La falta de supervisión de los jefes",
-          "La falta de medidas de seguridad en el lugar de trabajo",
-          "La falta de interés de los trabajadores por su seguridad"
+          "La falta de un catálogo de aplicaciones.",
+          "La falta de un inventario de licencias.",
+          "La falta de medidas de seguridad para controlar esos riesgos.",
+          "La falta de un registro de horas de soporte."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Las condiciones inseguras pueden ocasionar accidentes. Identificar y reducir los riesgos, junto con formación y supervisión, forma parte de la prevención.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "154–156"
+        }
       },
       {
         "id": "fh19-020",
-        "pregunta": "Definicion de rack EXAM",
+        "pregunta": "¿Qué es un rack en un centro de procesamiento de datos?",
         "respuestas": [
           "Un tipo de computadora portátil de alto rendimiento.",
           "Un dispositivo de almacenamiento en la nube.",
-          "Armarios metálicos con bastidores denominados racks.",
+          "Un bastidor normalizado para instalar servidores y equipos de red.",
           "Un software de gestión de servidores."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Un rack es un bastidor que permite montar de forma ordenada servidores, equipos de red y otros dispositivos compatibles.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 143
+        }
       },
       {
         "id": "fh19-021",
@@ -3701,84 +5594,132 @@
           "Sí, ya que permiten la sustitución o adición de componentes sin apagar el sistema, lo que mejora la disponibilidad y facilita el mantenimiento.",
           "No, ya que los componentes conectados en caliente consumen más energía."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La conexión en caliente permite intervenir en componentes compatibles con el equipo funcionando. Eso reduce interrupciones durante mantenimiento y sustituciones.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "142, 144"
+        }
       },
       {
         "id": "fh19-022",
-        "pregunta": "¿Qué no permite hacer la Virtualización?  EXAM",
+        "pregunta": "¿Cuál de estas funciones no se incluye como método de respaldo de máquinas virtuales en el apartado del manual?",
         "respuestas": [
           "Exportar/importar",
           "Copias de seguridad",
           "Asistencia Remota",
           "Instantánea"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El apartado del libro enumera instantáneas, copias de seguridad y exportación o importación como métodos de respaldo de máquinas virtuales.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 130
+        }
       },
       {
         "id": "fh19-023",
-        "pregunta": "¿Qué tipo de bus de datos podemos ver en la imagen?  EXAM",
+        "pregunta": "¿Qué conector USB clásico tiene forma casi cuadrada, con dos esquinas biseladas, y se usa a menudo en impresoras?",
         "respuestas": [
           "USB-Z",
           "USB-B",
           "USB-A",
           "Firewire"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "USB tipo B es el conector clásico del lado de impresoras y otros periféricos. Su forma es aproximadamente cuadrada, con dos esquinas superiores biseladas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 26
+        }
       },
       {
         "id": "fh19-024",
-        "pregunta": "¿Qué tipo de ranura de expansión es la utlima (cuarta), visto desde arriba, que aparece en la placa base? EXAM",
+        "pregunta": "¿Qué ranura de expansión tradicional usa un bus paralelo y fue sustituida en muchos equipos por PCI Express?",
         "respuestas": [
           "Socket del procesador",
           "PCIe",
           "PCI",
           "Memoria RAM"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "PCI Express utiliza enlaces serie punto a punto y es habitual para tarjetas gráficas. PCI convencional es un bus paralelo de expansión más antiguo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "22–24"
+        }
       },
       {
         "id": "fh19-025",
-        "pregunta": "¿Qué tipo de bus de datos podemos ver en la imagen? EXAM",
+        "pregunta": "¿Qué conector USB pequeño y simétrico se puede insertar en ambas orientaciones?",
         "respuestas": [
           "USB-B",
           "USB-C",
           "MicroUSB",
           "USB-A"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "USB tipo C tiene un conector pequeño, ovalado y simétrico que puede insertarse en las dos orientaciones. La forma no identifica por sí sola la velocidad.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 26
+        }
       },
       {
         "id": "fh19-026",
-        "pregunta": "¿Qué tipo de Bus podemos ver en la imagen? EXAM",
+        "pregunta": "¿Qué conector USB clásico es rectangular, no reversible y habitual en los ordenadores?",
         "respuestas": [
           "USB-A",
           "USB-C",
           "MicroUSB",
           "USB-B"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "USB tipo A tiene el conector rectangular clásico que suele encontrarse en ordenadores y concentradores. Su forma no es reversible.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 26
+        }
       },
       {
         "id": "fh19-027",
-        "pregunta": "¿que tipo de cable es el que se ve en la imagen? EXAM",
+        "pregunta": "¿Cómo se llama el cable Ethernet que sigue el esquema T568A en un extremo y T568B en el otro?",
         "respuestas": [
           "Cable Lan",
           "Cable ethernet Estandar",
-          "Cable ethernet Cruzado",
+          "Cable Ethernet cruzado",
           "Cable de cobre"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En el ejemplo de cable cruzado, un extremo sigue T568A y el otro T568B. Así se cruzan los pares utilizados por ciertas conexiones Ethernet.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 67
+        }
       },
       {
         "id": "fh19-028",
-        "pregunta": "¿Cuántos pines tienen los conectores molex de las placas base mas modernas?",
+        "pregunta": "¿Cuántos pines tiene el conector principal de alimentación ATX de una placa base moderna?",
         "respuestas": [
           "8 pines",
           "24 pines",
           "15 pines",
           "6 pines"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El conector de alimentación principal ATX tiene 24 contactos en las placas del ejemplo. También existen cables con una sección 20+4.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 39
+        }
       },
       {
         "id": "fh19-029",
@@ -3789,29 +5730,47 @@
           "Cuestionario sobre la calidad del servicio de atención al cliente",
           "Cuestionario sobre las áreas de mejora de las aplicaciones instaladas"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El cuestionario pide a los usuarios valorar la experiencia con los equipos y programas implantados. Sus respuestas ayudan a elegir qué conviene mejorar.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 87
+        }
       },
       {
         "id": "fh19-030",
         "pregunta": "¿Qué es la memoria virtual?",
         "respuestas": [
-          "Un tipo de memoria que utiliza el disco duro como extensión de la memoria RAM",
+          "Un mecanismo que proporciona un espacio de direcciones virtual y puede usar el disco como respaldo.",
           "Un tipo de memoria RAM",
           "Un tipo de memoria ROM",
           "Un tipo de memoria volátil"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "La memoria virtual da a los procesos un espacio de direcciones que el sistema traduce a memoria física. La paginación puede usar almacenamiento secundario como respaldo.",
+        "referencia": {
+          "libro": "Implantación de Sistemas Operativos – A",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "20, 190–191"
+        }
       },
       {
         "id": "fh19-031",
-        "pregunta": "¿Cómo se denomina el grupo electrógeno o batería que alimenta a un ordenador en caso de caída del suministro eléctrico?",
+        "pregunta": "¿Qué dispositivo aporta energía de respaldo inmediata durante un corte de corriente?",
         "respuestas": [
           "Servidor de alimentación inteligente, o SAI.",
           "Sistema de alimentación ininterrumpida, o SAI.",
           "Energía ininterrumpida del dispositivo (Uninterrupted Device Power, o UDP).",
           "Voltaje sobre IP (Voltage over IP, o VolP)."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un SAI proporciona energía temporal cuando falla el suministro eléctrico y puede dar tiempo para apagar o conmutar el equipo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 145
+        }
       },
       {
         "id": "fh19-032",
@@ -3822,18 +5781,30 @@
           "Un programa que se utiliza para realizar pruebas de integración",
           "Un software que proporciona herramientas para el desarrollo de programas, como editores de código, depuradores y \ncompiladores"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Un IDE reúne las herramientas de desarrollo en una interfaz, como editor, depurador y acceso al compilador o intérprete.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 89
+        }
       },
       {
         "id": "fh19-033",
-        "pregunta": "Definicion de rack",
+        "pregunta": "¿Qué es un rack en un centro de procesamiento de datos?",
         "respuestas": [
           "Un tipo de computadora portátil de alto rendimiento.",
           "Un dispositivo de almacenamiento en la nube.",
-          "Armarios metálicos con bastidores denominados racks.",
+          "Un bastidor normalizado para instalar servidores y equipos de red.",
           "Un software de gestión de servidores."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Un rack es un bastidor que permite montar de forma ordenada servidores, equipos de red y otros dispositivos compatibles.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 143
+        }
       },
       {
         "id": "fh19-034",
@@ -3844,40 +5815,64 @@
           "Hornos y microondas",
           "Lavadoras y secadoras"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Los frigoríficos y congeladores se incluyen en la categoría de aparatos que intercambian temperatura y suelen contener un circuito refrigerante.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 169
+        }
       },
       {
         "id": "fh19-035",
         "pregunta": "¿Qué es un periférico?",
         "respuestas": [
           "Un dispositivo que se conecta a la red",
-          "Un dispositivo que se conecta a la placa base",
+          "Un dispositivo auxiliar que amplía las funciones del ordenador.",
           "Un dispositivo que se conecta a la memoria RAM",
           "Un dispositivo que se conecta a la fuente de alimentación"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un periférico amplía las funciones del equipo. Puede conectarse internamente o por una interfaz externa para aportar entrada, salida, almacenamiento o comunicación.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 56
+        }
       },
       {
         "id": "fh19-036",
         "pregunta": "¿Qué es un archivo ejecutable en el contexto de la programación?",
         "respuestas": [
-          "Un archivo que contiene el código y los recursos necesarios para ejecutar un programa",
+          "Un archivo que el sistema operativo puede cargar para ejecutar las instrucciones de un programa.",
           "Un conjunto de programas que procesan datos para obtener un resultado determinado",
           "Un archivo que contiene recursos comunes a todas las aplicaciones que funcionan bajo el mismo sistema operativo",
           "Un programa que se utiliza para realizar pruebas de integración"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Un archivo ejecutable contiene instrucciones y una estructura que el sistema operativo sabe cargar. Puede depender de bibliotecas o recursos externos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "75, 78"
+        }
       },
       {
         "id": "fh19-037",
-        "pregunta": "¿Qué es un puerto en un ordenador?",
+        "pregunta": "¿Qué es un puerto lógico en una conexión de red?",
         "respuestas": [
           "Un dispositivo de entrada y salida de datos",
           "Un componente que controla la velocidad del procesador",
-          "Un canal por donde circula la información que comparten dos programas",
+          "Un número que identifica un servicio o aplicación en un protocolo de transporte.",
           "Un dispositivo de almacenamiento de datos"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En redes, un puerto lógico es un número que permite al transporte identificar el servicio o aplicación al que van los datos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "67–68"
+        }
       },
       {
         "id": "fh19-038",
@@ -3888,7 +5883,13 @@
           "Servidor de base de datos y servidor de proxy.",
           "Servidor de imágenes y servidor web."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Un servidor de archivos aloja y comparte los datos. El de directorio centraliza usuarios, grupos y la información utilizada para controlar el acceso.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 136
+        }
       },
       {
         "id": "fh19-039",
@@ -3899,7 +5900,13 @@
           "Agencia Europea para la Seguridad y la Salud en el Trabajo.",
           "Comisión Nacional de Seguridad y Salud en el Trabajo."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La Organización Internacional del Trabajo adopta convenios laborales internacionales, que resultan vinculantes para los Estados que los ratifican.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "164–165"
+        }
       },
       {
         "id": "fh19-040",
@@ -3910,18 +5917,30 @@
           "Un conjunto de datos que se procesan mediante un programa",
           "Un conjunto de programas que procesan datos para obtener un resultado determinado"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El sistema operativo administra CPU, memoria y dispositivos. También ofrece servicios e interfaces para ejecutar las aplicaciones.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "71–72"
+        }
       },
       {
         "id": "fh19-041",
         "pregunta": "¿Qué tipo de clientes se recomienda que tenga una solución de control remoto para diversos sistemas?",
         "respuestas": [
           "Clientes para Android únicamente",
-          "Clientes para diversos sistemas, como Windows, Linux o Android, y que cumpla con todos los estándares de \nseguridad y privacidad recogidos en el RGPD",
+          "Clientes para los distintos sistemas utilizados y con controles de seguridad adecuados.",
           "Clientes para Windows únicamente",
           "Clientes para Linux únicamente"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un cliente multiplataforma facilita dar soporte a equipos distintos. También conviene comprobar sus controles de acceso, protección de datos y cifrado.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 146
+        }
       },
       {
         "id": "fh19-042",
@@ -3932,7 +5951,8 @@
           "Un canal por donde circula la información que comparten dos programas",
           "Un conjunto de programas que procesan datos para obtener un resultado determinado"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El control de versiones registra cambios y permite consultar, comparar o recuperar revisiones anteriores de un proyecto."
       },
       {
         "id": "fh19-043",
@@ -3943,7 +5963,13 @@
           "Un conector que permite conectar la placa base a la fuente de alimentación",
           "Un conector que permite conectar teclado y ratón a la placa base"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El socket proporciona la conexión física y eléctrica de un procesador compatible con la placa base.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "32, 45"
+        }
       },
       {
         "id": "fh19-044",
@@ -3954,7 +5980,13 @@
           "La eliminación de archivos innecesarios",
           "La organización de un disco duro en secciones separadas"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "Particionar divide el espacio de una unidad en regiones que el sistema puede gestionar como volúmenes o usar para funciones específicas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "119–121"
+        }
       },
       {
         "id": "fh19-045",
@@ -3965,7 +5997,13 @@
           "Servidor web y servidor de imágenes.",
           "Servidor de correo electrónico y servidor de directorio."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un proxy intermedia en las peticiones y puede registrar o filtrar tráfico. Un servidor de escritorio remoto o virtualización proporciona el entorno remoto a los empleados.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 136
+        }
       },
       {
         "id": "fh19-046",
@@ -3976,7 +6014,13 @@
           "Un tipo de memoria intermedia",
           "Un tipo de memoria no aérea"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La caché es una memoria intermedia rápida que conserva copias de datos o instrucciones usados con frecuencia para reducir la espera de la CPU.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 47
+        }
       },
       {
         "id": "fh19-047",
@@ -3987,7 +6031,13 @@
           "Un conjunto de chips que se encargan de procesar las imágenes en el monitor",
           "Un conjunto de chips que se encargan de la gestión de la energía"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El chipset coordina conexiones entre el procesador y otros componentes. En equipos modernos parte de esas funciones está integrada en la CPU.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "20–23"
+        }
       },
       {
         "id": "fh19-048",
@@ -3998,7 +6048,13 @@
           "Pruebas de velocidad de internet",
           "Pruebas de sonido"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Las pruebas de rendimiento comparables utilizan los mismos datos, equipo y criterios para medir tiempo, recursos o capacidad de respuesta.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "85–87"
+        }
       },
       {
         "id": "fh19-049",
@@ -4009,18 +6065,30 @@
           "El sistema operativo que se ejecuta en una máquina virtual.",
           "El medio externo en el que se almacena una máquina virtual exportada."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El anfitrión es el equipo físico cuyos recursos usa el hipervisor para ejecutar una o varias máquinas virtuales invitadas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 130
+        }
       },
       {
         "id": "fh19-050",
-        "pregunta": "¿Qué tipos de servidores son los más utilizados actualmente?",
+        "pregunta": "¿Qué combinación proporciona un servicio de mensajería y escritorios virtuales para los usuarios?",
         "respuestas": [
           "De correo electrónico y de instalación",
           "De correo electrónico y de virtualización",
           "De correo electrónico y de ofimática",
           "De normalización y de correo electrónico"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El servidor de correo gestiona el envío o la recepción de mensajes. El de virtualización aloja escritorios o entornos de ejecución remotos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "135–136"
+        }
       },
       {
         "id": "fh19-051",
@@ -4031,7 +6099,13 @@
           "Entre 400 y 600 W.",
           "Tres líneas de 12, 5 y 3,3 voltamperios."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "El ATX convencional del temario proporciona las líneas de +12 V, −12 V, +5 V y +3,3 V. Los componentes reciben la tensión que requieren.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "38–39"
+        }
       },
       {
         "id": "fh19-052",
@@ -4042,18 +6116,30 @@
           "Un proceso para organizar los archivos en el disco duro para mejorar el rendimiento",
           "Un proceso para formatear el disco duro y borrar todos los datos"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Desfragmentar un disco mecánico reúne fragmentos dispersos en zonas contiguas. Así reduce los movimientos necesarios del cabezal.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "111–114"
+        }
       },
       {
         "id": "fh19-053",
         "pregunta": "¿Qué es el bus de datos?",
         "respuestas": [
           "Un programa que se encarga de la gestión de los recursos del sistema",
-          "Un conjunto de cables que conectan los componentes del sistema",
+          "El conjunto de líneas que transporta los valores entre componentes del equipo.",
           "Un programa que se encarga de la gestión de la energía",
           "Un programa que se encarga de la gestión del arranque del sistema"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El bus de datos transporta valores entre componentes del equipo. El bus de direcciones señala dónde leer o escribir y las señales de control indican la operación.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "17–19"
+        }
       },
       {
         "id": "fh19-054",
@@ -4064,7 +6150,13 @@
           "Un tipo de hardware que controla el hardware de un dispositivo",
           "Un tipo de hardware que controla el software de un dispositivo"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El firmware contiene instrucciones de bajo nivel que controlan un dispositivo. BIOS y UEFI son ejemplos de firmware de placa base.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 61
+        }
       },
       {
         "id": "fh19-055",
@@ -4075,7 +6167,13 @@
           "Un bus de expansión utilizado en los servidores",
           "Un bus de expansión utilizado en los ordenadores portátiles"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "ISA fue un bus paralelo de expansión de los primeros PC. Luego aparecieron buses como PCI y PCI Express.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "19–20, 27"
+        }
       },
       {
         "id": "fh19-056",
@@ -4086,7 +6184,13 @@
           "Un tipo de memoria RAM",
           "Un tipo de disco duro"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "UEFI es la interfaz de firmware que sucedió al BIOS tradicional en muchos PC. Inicializa el equipo y ejecuta el cargador que corresponde a la configuración de arranque.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 61
+        }
       },
       {
         "id": "fh19-057",
@@ -4097,7 +6201,13 @@
           "Utiliza memorias separadas para programas y datos",
           "Uso exclusivo de cintas perforadas para almacenar programas"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El modelo de von Neumann comparte la memoria para datos e instrucciones. Los programas se pueden cargar y cambiar como parte de su contenido.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 9
+        }
       },
       {
         "id": "fh19-058",
@@ -4108,7 +6218,13 @@
           "Administra el almacenamiento externo del sistema",
           "Controla la temperatura del procesador"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La unidad de control busca e interpreta instrucciones y coordina las señales que permiten ejecutarlas. La ALU realiza las operaciones aritméticas y lógicas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "11–12"
+        }
       },
       {
         "id": "fh19-059",
@@ -4119,7 +6235,13 @@
           "Indirecto",
           "Directo"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "En direccionamiento inmediato el valor del operando forma parte de la instrucción y no hay que leerlo de una dirección de datos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 15
+        }
       },
       {
         "id": "fh19-060",
@@ -4130,18 +6252,30 @@
           "Un tipo de memoria RAM",
           "Un tipo de disco duro"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La RAM necesita alimentación para conservar los datos, de modo que su contenido se pierde al apagar el equipo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "14–16"
+        }
       },
       {
         "id": "fh19-061",
         "pregunta": "¿Cuál es el principal beneficio del uso de arquitectura de Harvard modificada frente a la von Neumann clásica? TEMA1",
         "respuestas": [
           "Utiliza un único bus para datos e instrucciones",
-          "Se elimina el cuello de botella al usar buses separados para instrucciones y datos",
+          "Permite acceder a datos e instrucciones en paralelo mediante vías separadas.",
           "Menor consumo energético",
           "Un tipo de disco duro"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Usar vías separadas para instrucciones y datos permite realizar ambos accesos en paralelo y reduce la contención del bus compartido.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 9
+        }
       },
       {
         "id": "fh19-062",
@@ -4152,7 +6286,13 @@
           "El bus de control",
           "El acumulador"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El reloj genera pulsos de referencia que sincronizan las operaciones de los circuitos y ayudan a coordinar las etapas de ejecución.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "12, 16–19"
+        }
       },
       {
         "id": "fh19-063",
@@ -4163,7 +6303,13 @@
           "Unidad de control",
           "Registro de instrucciones"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La ALU efectúa cálculos y operaciones lógicas, como sumas, comparaciones y operaciones sobre bits.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "13–14"
+        }
       },
       {
         "id": "fh19-064",
@@ -4174,18 +6320,30 @@
           "La arquitectura de Harvard usa memorias separadas para programas y datos.",
           "La arquitectura von Neumann es Turing completa."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En Harvard, instrucciones y datos tienen memorias y vías de acceso separadas. En von Neumann comparten un espacio principal de memoria.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 9
+        }
       },
       {
         "id": "fh19-065",
-        "pregunta": "En un módulo de memoria RAM, latencia es:",
+        "pregunta": "¿Cómo se calcula en unidades de tiempo la latencia CAS de un módulo de RAM?",
         "respuestas": [
           "El valor de CL proporcionado por el fabricante de la memoria.",
           "La latencia de columna multiplicada por la duración del ciclo de reloj.",
           "Igual a la suma del tRAS y el tRP.",
           "Ninguna de las anteriores."
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "La cifra CL mide ciclos de espera de columna. Para obtener el tiempo correspondiente se multiplica esa cantidad de ciclos por la duración de cada ciclo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "50–51"
+        }
       },
       {
         "id": "fh19-066",
@@ -4196,7 +6354,13 @@
           "El esquema de particiones EFI.",
           "La partición de sistema EFI donde se ubica el cargador de arranque."
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "La ESP es la partición de sistema EFI. Guarda archivos de inicio que el firmware UEFI puede cargar.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 119
+        }
       },
       {
         "id": "fh19-067",
@@ -4207,7 +6371,13 @@
           "En el esquema MBR podemos reemplazar una partición primaria por una extendida.",
           "El tamaño de las particiones es inamovible, no se puede aumentar ni reducir."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El MBR ofrece cuatro entradas principales. Una puede describir una partición extendida que agrupa varias particiones lógicas.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 119
+        }
       },
       {
         "id": "fh19-068",
@@ -4218,18 +6388,30 @@
           "PXE.",
           "Clonezilla"
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "DRBL proporciona un entorno de arranque remoto para clientes Linux sin disco local. Se combina, por ejemplo, con Clonezilla Server Edition.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 128
+        }
       },
       {
         "id": "fh19-069",
-        "pregunta": "Indica cuál de las siguientes afirmaciones es correcta:",
+        "pregunta": "¿Qué condición describe el manual para clonar un disco a otro de distinto tamaño?",
         "respuestas": [
           "Es posible clonar un disco en otro de mayor tamaño y viceversa siempre que el espacio requerido por los datos de origen no supere el espacio disponible en el destino.",
           "Es posible clonar un disco en otro de mayor tamaño y viceversa siempre que tengan el mismo número de particiones.",
-          "Para clonar un disco en otro de menor capacidad es necesario ajustar previamente el tamaño de las particiones del disco de origen al de destino.",
+          "El disco de destino debe tener siempre el mismo modelo que el original.",
           "Las clonaciones deben realizarse en discos de igual capacidad."
         ],
-        "correcta": 0
+        "correcta": 0,
+        "explicacion": "Se pueden clonar discos de distintos tamaños si el método es compatible y los datos y la estructura de destino caben. Al reducir tamaño puede ser necesario adaptar las particiones.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 133
+        }
       },
       {
         "id": "fh19-070",
@@ -4240,7 +6422,13 @@
           "Protecciones contra atmósferas contaminantes.",
           "Protecciones contra riesgos eléctricos."
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La extracción de gases actúa sobre el ambiente al retirar contaminantes de la zona. Como medida colectiva protege a quienes trabajan en ese espacio.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 158
+        }
       },
       {
         "id": "fh19-071",
@@ -4251,7 +6439,13 @@
           "John von Neumann",
           "Konrad Zuse"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "John von Neumann presentó en 1945 un diseño teórico con procesador, memoria y entrada/salida. El libro explica la influencia de los trabajos de Turing.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 8
+        }
       },
       {
         "id": "fh19-072",
@@ -4262,7 +6456,13 @@
           "Adición, sustracción, multiplicación, división y raíz cuadrada",
           "Exclusivamente funciones trigonométricas"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La propuesta asignaba a la unidad aritmética cinco operaciones básicas y resolvía otros cálculos mediante tablas e interpolación.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 8
+        }
       },
       {
         "id": "fh19-073",
@@ -4273,18 +6473,30 @@
           "Es una versión reducida del DIMM, pensada para portátiles",
           "Solo se utiliza en tarjetas gráficas dedicadas"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "SO-DIMM es un formato de módulo más compacto que DIMM. Se encuentra con frecuencia en portátiles y equipos de tamaño reducido.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 49
+        }
       },
       {
         "id": "fh19-074",
-        "pregunta": "¿Qué tecla se suele utilizar para acceder a la configuración del BIOS o UEFI durante el arranque?",
+        "pregunta": "¿Qué tecla de las siguientes se utiliza habitualmente en placas de sobremesa para entrar en la configuración BIOS o UEFI?",
         "respuestas": [
           "F12",
           "Esc",
           "Suprimir (Del)",
           "Tab"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Suprimir es una tecla habitual para entrar en la configuración del firmware en placas de sobremesa. El fabricante puede usar otra combinación.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 61
+        }
       },
       {
         "id": "fh19-075",
@@ -4295,7 +6507,13 @@
           "Reducir la velocidad del reloj por debajo de la frecuencia nominal",
           "Cambiar la arquitectura del procesador"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "El underclocking reduce la frecuencia respecto a la especificación nominal. Se puede hacer para disminuir consumo o temperatura.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 64
+        }
       },
       {
         "id": "fh19-076",
@@ -4303,10 +6521,16 @@
         "respuestas": [
           "Para traducir código máquina a lenguaje natural",
           "Para ejecutar directamente el código fuente línea por línea",
-          "Para convertir el código fuente en un archivo ejecutable en lenguaje máquina",
+          "Para traducir el código fuente a código máquina u otra representación ejecutable.",
           "Para almacenar variables en la memoria RAM"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Un compilador traduce el código fuente a otra representación, como código máquina o bytecode. En el ejemplo del temario genera un ejecutable.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 75
+        }
       },
       {
         "id": "fh19-077",
@@ -4317,7 +6541,13 @@
           "Un método para optimizar gráficos en videojuegos",
           "Un proceso para medir y comparar parámetros críticos con buenas prácticas o competidores"
         ],
-        "correcta": 3
+        "correcta": 3,
+        "explicacion": "El benchmarking mide indicadores con una metodología comparable para evaluar el rendimiento de equipos, aplicaciones o soluciones.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "85–86"
+        }
       },
       {
         "id": "fh19-078",
@@ -4328,7 +6558,13 @@
           "Un programa utilizado en oficinas para gestionar tareas administrativas y de gestión",
           "Una herramienta para desarrollar sistemas operativos"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Una aplicación ofimática facilita tareas de oficina como preparar documentos, hojas de cálculo, presentaciones y comunicaciones.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "88–89"
+        }
       },
       {
         "id": "fh19-079",
@@ -4339,7 +6575,13 @@
           "Porque estas utilidades pueden intervenir sobre aspectos críticos del sistema",
           "Porque las utilidades de terceros siempre mejoran el rendimiento del sistema"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "Las utilidades pueden cambiar configuraciones u otros elementos del sistema. Una copia o punto de restauración permite recuperar el estado anterior si algo falla.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 96
+        }
       },
       {
         "id": "fh19-080",
@@ -4347,10 +6589,16 @@
         "respuestas": [
           "Porque las unidades SSD no son compatibles con los sistemas operativos modernos",
           "Porque las SSD funcionan solo con almacenamiento secuencial, lo que lo hace más eficiente",
-          "Porque la desfragmentación puede dañar las celdas de almacenamiento, limitando la vida útil del dispositivo",
+          "Porque aporta poco para el acceso y añade escrituras innecesarias al SSD.",
           "Porque las unidades SSD no permiten realizar operaciones de lectura/escritura"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "En un SSD no hay cabezal mecánico que tenga que recorrer los fragmentos. La desfragmentación clásica añade escrituras, con escaso beneficio para el acceso.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "113–114"
+        }
       },
       {
         "id": "fh19-081",
@@ -4361,7 +6609,13 @@
           "Una copia exacta de las particiones donde está instalado el sistema operativo, incluyendo particiones ocultas",
           "Un archivo que contiene únicamente los programas instalados"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La imagen del sistema captura las particiones necesarias para recuperar el entorno instalado, incluidas las de arranque o recuperación si corresponden.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 122
+        }
       },
       {
         "id": "fh19-082",
@@ -4370,9 +6624,15 @@
           "Solo los datos de la unidad anfitriona",
           "Tanto los datos de la máquina virtual como los de la unidad anfitriona",
           "Solo los datos de la máquina virtual",
-          "Solo la configuración del sistema operativo"
+          "Los archivos de otros equipos de la red"
         ],
-        "correcta": 1
+        "correcta": 2,
+        "explicacion": "Una instantánea registra el estado de la máquina virtual y permite volver a él. El disco y los demás datos del anfitrión requieren protección por separado.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "130, 173"
+        }
       },
       {
         "id": "fh19-083",
@@ -4383,7 +6643,13 @@
           "En la migración en frío, la máquina de destino está apagada",
           "En la migración en caliente, la máquina de destino se apaga temporalmente"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "En una migración en caliente el origen sigue prestando servicio durante el traslado. En una migración en frío se detiene antes de moverlo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 133
+        }
       },
       {
         "id": "fh19-084",
@@ -4394,7 +6660,13 @@
           "Un ordenador dedicado únicamente a almacenar archivos personales",
           "Un dispositivo que solo permite la comunicación entre impresoras"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un servidor atiende peticiones de otros equipos o aplicaciones de la red, llamados clientes. Puede suministrar archivos, correo, aplicaciones u otros recursos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "135–136"
+        }
       },
       {
         "id": "fh19-085",
@@ -4405,7 +6677,13 @@
           "Un sistema de almacenamiento distribuido sin servidores",
           "Un tipo de red local de ordenadores que no comparten recursos"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un clúster reúne nodos que cooperan y se presentan como un servicio común. Puede mejorar la disponibilidad o repartir el trabajo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "141–144"
+        }
       },
       {
         "id": "fh19-086",
@@ -4416,7 +6694,13 @@
           "RAID 5 escribe los datos de paridad por duplicado, mientras que RAID 6 solo lo hace una vez",
           "RAID 6 utiliza solo discos duros SSD, mientras que RAID 5 usa discos duros tradicionales"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "RAID 5 usa una paridad, requiere tres discos y tolera un fallo. RAID 6 usa doble paridad, requiere cuatro discos como mínimo y tolera dos fallos.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "144–145"
+        }
       },
       {
         "id": "fh19-087",
@@ -4427,7 +6711,13 @@
           "Uninterruptible Power Supply (UPS), o Sistema de Alimentación Ininterrumpida",
           "Unidad de Procesamiento Secuencial de Información"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "SAI significa Sistema de Alimentación Ininterrumpida, llamado UPS en inglés. Mantiene el suministro durante interrupciones breves.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 145
+        }
       },
       {
         "id": "fh19-088",
@@ -4438,7 +6728,13 @@
           "Un dispositivo de control para gestionar equipos informáticos",
           "Un sistema para almacenar información en la nube"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un EPI se destina a llevarse o sujetarse para proteger frente a riesgos concretos para la salud o la seguridad durante el trabajo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 161
+        }
       },
       {
         "id": "fh19-089",
@@ -4449,7 +6745,13 @@
           "Código de Conducta de Seguridad en el Trabajo",
           "Real Decreto 154/2015, de 20 de febrero"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El Real Decreto 773/1997 establece disposiciones mínimas de seguridad y salud relativas al uso de EPI en el trabajo.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 161
+        }
       },
       {
         "id": "fh19-090",
@@ -4460,18 +6762,30 @@
           "Equipos de protección médica",
           "Equipos de protección contra incendios"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un EPI de protección parcial protege una zona concreta, como ojos o manos. Es el grupo de protección que destaca el manual para este ámbito.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 163
+        }
       },
       {
         "id": "fh19-091",
-        "pregunta": "¿que tipo de cable es el que se ve en la imagen? EXAM",
+        "pregunta": "En Ethernet, ¿cómo se llama el cable con la misma asignación T568B en los dos extremos?",
         "respuestas": [
           "Cable Lan",
-          "Cable ethernet Estandar",
+          "Cable Ethernet directo",
           "Cable ethernet Cruzado",
           "Cable de cobre"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "Un cable Ethernet directo tiene el mismo orden de hilos en ambos extremos, por ejemplo T568B en los dos. Un cable cruzado combina esquemas diferentes.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 67
+        }
       },
       {
         "id": "fh19-092",
@@ -4482,29 +6796,37 @@
           "Los trabajos de Charles Babbage en el siglo XVIII",
           "El desarrollo del sistema operativo UNIX"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "El manual relaciona la máquina abstracta de Turing con la evolución de las primeras arquitecturas de cómputo y con los trabajos de von Neumann.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "8–9"
+        }
       },
       {
         "id": "fh19-093",
-        "pregunta": "¿que tipo de conexion es el que se ve en la imagen?",
+        "pregunta": "¿Qué variante de DVI combina vídeo digital y analógico y tiene cuatro contactos junto a la lámina plana?",
         "respuestas": [
           "VGA",
           "DVI-D",
           "DVI-I",
           "HDMI"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "La I de DVI-I indica señal integrada digital y analógica. Los cuatro contactos alrededor de la lámina plana identifican la parte analógica."
       },
       {
         "id": "fh19-094",
-        "pregunta": "¿que tipo de conexion es el que se ve en la imagen?",
+        "pregunta": "¿Qué variante de DVI transmite solo vídeo digital y carece de los cuatro contactos analógicos junto a la lámina plana?",
         "respuestas": [
           "VGA",
           "DVI-D",
           "DVI-I",
           "HDMI"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "DVI-D transporta vídeo digital y carece de los cuatro contactos analógicos que rodean la lámina plana en DVI-I."
       },
       {
         "id": "fh19-095",
@@ -4515,7 +6837,13 @@
           "Central Processor Unit",
           "Control Processing Unit"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "CPU son las siglas de Central Processing Unit, o unidad central de procesamiento.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": 11
+        }
       },
       {
         "id": "fh19-096",
@@ -4526,7 +6854,13 @@
           "Un tipo de conector USB de alta velocidad",
           "Una interfaz para conectar tarjetas gráficas modernas"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "PATA es una interfaz paralela usada para discos duros y unidades ópticas de generaciones anteriores. SATA la sustituyó progresivamente.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "27–29"
+        }
       },
       {
         "id": "fh19-097",
@@ -4537,7 +6871,13 @@
           "Conectar discos duros y unidades ópticas mediante una interfaz serial",
           "Conectar monitores a tarjetas gráficas"
         ],
-        "correcta": 2
+        "correcta": 2,
+        "explicacion": "SATA transmite en serie y ofrece una conexión individual para unidades de almacenamiento, incluidas unidades de disco y ópticas compatibles.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "29–30"
+        }
       },
       {
         "id": "fh19-098",
@@ -4548,7 +6888,13 @@
           "Establecer conexiones inalámbricas entre computadoras",
           "Sustituir la conexión HDMI para salida de video"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "SCSI es una interfaz para conectar almacenamiento y otros periféricos. Se utilizó especialmente en equipos profesionales y servidores.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "30–31"
+        }
       },
       {
         "id": "fh19-099",
@@ -4559,7 +6905,13 @@
           "Para conectar dispositivos USB al sistema",
           "Para conectar tarjetas gráficas al puerto AGP"
         ],
-        "correcta": 1
+        "correcta": 1,
+        "explicacion": "PATA surgió como interfaz de almacenamiento para PC y se vinculó al bus ISA en sus primeros diseños. Su transmisión es paralela.",
+        "referencia": {
+          "libro": "Fundamentos de Hardware",
+          "edicion": "2.ª ed. (marzo de 2025)",
+          "pagina": "27–28"
+        }
       }
     ]
   }
@@ -4780,4 +7132,5 @@
   }
 ];
 })();
+
 

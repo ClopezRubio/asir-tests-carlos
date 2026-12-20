@@ -36,7 +36,7 @@ Los datos están en los archivos JavaScript de la raíz del repositorio. El arch
 - Catálogo de Daypo marcados como muy importantes o muy recomendables.
 - Selección de 10, 20, 30 o todas las preguntas.
 - Orden original o aleatorio.
-- Corrección inmediata, puntuación y explicaciones con referencias al libro cuando están disponibles (ASO: 85 preguntas revisadas).
+- Corrección inmediata, puntuación y explicaciones en los ocho tests, con referencias a la edición y página del libro cuando están disponibles.
 - Repetición de preguntas falladas.
 - Mejor resultado guardado en `localStorage`.
 
