@@ -167,6 +167,8 @@
     const renderTarjetaLocal = (test) => {
       const guardado = progreso[test.id];
       const referencia = obtenerReferenciaDaypo(test);
+      const cantidades = [...new Set(test.preguntas.map((pregunta) => pregunta.respuestas.length))].sort((a, b) => a - b);
+      const opciones = cantidades.join(" o ");
       return `
         <article class="test-card">
           <div>
@@ -178,7 +180,7 @@
             <p>${escapar(test.descripcion)}</p>
             <div class="test-tags">
               <span class="tag">${test.preguntas.length} preguntas</span>
-              <span class="tag">4 opciones</span>
+              <span class="tag">${opciones} opciones</span>
               <span class="tag">Corrección inmediata</span>
               <span class="tag">Actualizado: ${escapar(test.actualizado)}</span>
             </div>
@@ -287,9 +289,13 @@
 
   function prepararPreguntas(preguntas, aleatorio = true) {
     const preparadas = preguntas.map((pregunta) => {
-      const correctaTexto = pregunta.respuestas[pregunta.correcta];
-      const respuestas = aleatorio ? barajar(pregunta.respuestas) : [...pregunta.respuestas];
-      return { ...pregunta, respuestas, correcta: respuestas.indexOf(correctaTexto) };
+      const posiciones = pregunta.respuestas.map((_, indice) => indice);
+      const orden = aleatorio ? barajar(posiciones) : posiciones;
+      return {
+        ...pregunta,
+        respuestas: orden.map((indice) => pregunta.respuestas[indice]),
+        correcta: orden.indexOf(pregunta.correcta)
+      };
     });
     return aleatorio ? barajar(preparadas) : preparadas;
   }
@@ -404,6 +410,7 @@
   function responder(indice) {
     if (!sesion || sesion.respondida || sesion.terminada) return;
     const pregunta = sesion.preguntas[sesion.indice];
+    if (!Number.isInteger(indice) || indice < 0 || indice >= pregunta.respuestas.length) return;
     sesion.respondida = true;
     sesion.seleccionada = indice;
     if (indice === pregunta.correcta) {
