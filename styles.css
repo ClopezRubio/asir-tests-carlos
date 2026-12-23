@@ -121,9 +121,6 @@ button.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shado
 .test-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: .77rem; }
 .test-actions { min-width: 185px; }
-.extra-practice { margin-top: 24px; }
-.extra-practice summary { width: fit-content; color: var(--accent-dark); font-weight: 700; cursor: pointer; }
-.extra-practice .test-list { margin-top: 14px; }
 .primary-button, .secondary-button { width: 100%; border-radius: 13px; padding: 12px 17px; cursor: pointer; font-weight: 700; border: 1px solid transparent; }
 .primary-button { background: var(--accent); color: white; box-shadow: 0 8px 20px rgba(91,76,240,.2); }
 .primary-button:hover { background: var(--accent-dark); }

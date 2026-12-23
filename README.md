@@ -2,7 +2,7 @@
 
 Aplicación web estática para practicar preguntas tipo test de las asignaturas de ASIR.
 
-La web incluye 11 tests principales con 1.043 preguntas y un catálogo de 27 enlaces a Daypo. Los tres bancos nuevos de ASO contienen 154, 174 y 39 preguntas reformuladas, con corrección y repaso en ASIR Test Lab. Las prácticas complementarias también están disponibles en ASO. Las etiquetas de relevancia se muestran cuando constan en Notion.
+La web incluye 8 tests interactivos con 676 preguntas y un catálogo de 27 enlaces a Daypo. En ASO hay un test de 85 preguntas y enlaces a los bancos originales. Las etiquetas de relevancia se muestran cuando constan en Notion.
 
 ## Publicación
 

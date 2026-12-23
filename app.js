@@ -113,8 +113,7 @@
   function renderInicio() {
     document.title = "ASIR Test Lab";
     const progreso = leerProgreso();
-    const principales = data.tests.filter((test) => !test.complementaria);
-    const totalPreguntas = principales.reduce((total, test) => total + test.preguntas.length, 0);
+    const totalPreguntas = data.tests.reduce((total, test) => total + test.preguntas.length, 0);
     const totalEnlaces = data.enlacesDaypo?.length || 0;
     app.innerHTML = `
       <section class="hero">
@@ -125,11 +124,11 @@
 
       <div class="section-head">
         <h2>Asignaturas</h2>
-        <p>${principales.length} tests interactivos · ${totalPreguntas} preguntas · ${totalEnlaces} Daypo catalogados</p>
+        <p>${data.tests.length} tests interactivos · ${totalPreguntas} preguntas · ${totalEnlaces} Daypo catalogados</p>
       </div>
       <section class="subject-grid" aria-label="Listado de asignaturas">
         ${data.asignaturas.map((asignatura) => {
-          const tests = principales.filter((test) => test.asignaturaId === asignatura.id);
+          const tests = data.tests.filter((test) => test.asignaturaId === asignatura.id);
           const enlaces = (data.enlacesDaypo || []).filter((enlace) => enlace.asignaturaId === asignatura.id);
           const intentos = tests.reduce((total, test) => total + (progreso[test.id]?.intentos || 0), 0);
           const tieneContenido = tests.length || enlaces.length;
@@ -159,9 +158,6 @@
     const repaso = obtenerTestRepaso(asignaturaId);
     const importados = enlaces.filter((enlace) => enlace.importado).length;
     const pendientesDaypo = enlaces.length - importados;
-    const pruebasLocales = tests.filter((test) => !test.complementaria);
-    const practicas = tests.filter((test) => test.complementaria);
-    const disponibles = pruebasLocales.length;
     const pendientes = repaso.preguntas.length;
     let textoRepaso = "Aquí aparecerán las preguntas que falles o añadas al repaso.";
     if (repaso.guardadoNoDisponible) textoRepaso = "No se puede acceder a las preguntas guardadas en este navegador.";
@@ -178,7 +174,7 @@
               <h3>${escapar(test.titulo)}</h3>
               ${referencia?.prioridad ? `<span class="priority-badge ${referencia.prioridad === "Muy importante" ? "important" : "recommended"}">${escapar(referencia.prioridad)}</span>` : ""}
             </div>
-            ${test.fuente ? `<p class="test-source-name">${test.complementaria ? "Práctica complementaria ·" : "Banco independiente ·"} ${escapar(test.fuente.nombre)}</p>` : ""}
+            ${test.fuente ? `<p class="test-source-name">Banco independiente · ${escapar(test.fuente.nombre)}</p>` : ""}
             <p>${escapar(test.descripcion)}</p>
             <div class="test-tags">
               <span class="tag">${test.preguntas.length} preguntas</span>
@@ -207,10 +203,10 @@
       </header>
       <div class="section-head">
         <h2>Tests disponibles</h2>
-        <p>${disponibles} encontrado${disponibles === 1 ? "" : "s"}</p>
+        <p>${tests.length} encontrado${tests.length === 1 ? "" : "s"}</p>
       </div>
       <section class="test-list">
-        ${disponibles ? pruebasLocales.map(renderTarjetaLocal).join("") : '<div class="empty-state">Todavía no hay tests en esta asignatura.</div>'}
+        ${tests.length ? tests.map(renderTarjetaLocal).join("") : '<div class="empty-state">Todavía no hay tests en esta asignatura.</div>'}
         ${tests.length ? `
           <article class="test-card review-card">
             <div>
@@ -223,11 +219,6 @@
           </article>` : ""}
       </section>
       ${tests.length ? '<p class="source-note">El repaso reúne las preguntas que falles y las que añadas desde cada test.</p>' : ""}
-      ${practicas.length ? `
-        <details class="extra-practice">
-          <summary>Prácticas complementarias</summary>
-          <div class="test-list">${practicas.map(renderTarjetaLocal).join("")}</div>
-        </details>` : ""}
       ${enlaces.length ? `
         <div class="section-head catalog-heading">
           <div>
@@ -511,10 +502,6 @@
     if (!partes.length) return renderInicio();
     if (partes[0] === "asignatura" && partes[1]) return renderAsignatura(partes[1]);
     if (partes[0] === "test" && partes[1]) return renderPreparacion(data.tests.find((test) => test.id === partes[1]));
-    if (partes[0] === "daypo" && partes[1]?.startsWith("daypo-")) {
-      const testId = `${partes[1].slice(6)}-daypo`;
-      return renderPreparacion(data.tests.find((test) => test.id === testId));
-    }
     if (partes[0] === "repaso" && partes[1]) return renderPreparacion(obtenerTestRepaso(partes[1]));
     return renderNoEncontrado();
   }
