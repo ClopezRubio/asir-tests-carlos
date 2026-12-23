@@ -156,6 +156,9 @@
     const enlaces = (data.enlacesDaypo || []).filter((enlace) => enlace.asignaturaId === asignaturaId);
     const progreso = leerProgreso();
     const repaso = obtenerTestRepaso(asignaturaId);
+    const importados = enlaces.filter((enlace) => enlace.importado).length;
+    const enlazados = enlaces.filter((enlace) => enlace.edicionPropia).length;
+    const pendientesDaypo = enlaces.length - importados - enlazados;
     const pendientes = repaso.preguntas.length;
     let textoRepaso = "Aquí aparecerán las preguntas que falles o añadas al repaso.";
     if (repaso.guardadoNoDisponible) textoRepaso = "No se puede acceder a las preguntas guardadas en este navegador.";
@@ -186,9 +189,9 @@
               <div>
                 <div class="test-title-row">
                   <h3>${escapar(test.titulo)}</h3>
-                  ${referencia ? `<span class="priority-badge ${referencia.prioridad === "Muy importante" ? "important" : "recommended"}">${escapar(referencia.prioridad)}</span>` : ""}
+                  ${referencia?.prioridad ? `<span class="priority-badge ${referencia.prioridad === "Muy importante" ? "important" : "recommended"}">${escapar(referencia.prioridad)}</span>` : ""}
                 </div>
-                ${test.fuente ? `<p class="test-source-name">Banco independiente · ${escapar(test.fuente.nombre)}</p>` : ""}
+                ${test.fuente ? `<p class="test-source-name">${referencia?.edicionPropia ? "Práctica propia · Basada en los temas de" : "Banco independiente ·"} ${escapar(test.fuente.nombre)}</p>` : ""}
                 <p>${escapar(test.descripcion)}</p>
                 <div class="test-tags">
                   <span class="tag">${test.preguntas.length} preguntas</span>
@@ -214,22 +217,22 @@
             </div>
           </article>` : ""}
       </section>
-      ${tests.length ? '<p class="source-note">Cada banco de preguntas mantiene su enlace de origen y su relevancia. El repaso reúne las preguntas que falles y las que añadas desde cada test.</p>' : ""}
+      ${tests.length ? '<p class="source-note">El repaso reúne las preguntas que falles y las que añadas desde cada test.</p>' : ""}
       ${enlaces.length ? `
         <div class="section-head catalog-heading">
           <div>
             <h2>Todos los Daypo de la asignatura</h2>
-            <p class="section-description">Cada banco se mantiene separado y conserva la relevancia indicada en Notion.</p>
+            <p class="section-description">Abre cada banco en Daypo. Cuando consta en Notion, verás su relevancia.</p>
           </div>
-          <p>${enlaces.filter((enlace) => enlace.importado).length} importado${enlaces.filter((enlace) => enlace.importado).length === 1 ? "" : "s"} · ${enlaces.filter((enlace) => !enlace.importado).length} pendiente${enlaces.filter((enlace) => !enlace.importado).length === 1 ? "" : "s"}</p>
+          <p>${importados} importado${importados === 1 ? "" : "s"}${enlazados ? ` · ${enlazados} con práctica propia` : ""}${pendientesDaypo ? ` · ${pendientesDaypo} pendiente${pendientesDaypo === 1 ? "" : "s"}` : ""}</p>
         </div>
-        <section class="daypo-list" aria-label="Enlaces Daypo prioritarios">
+        <section class="daypo-list" aria-label="Enlaces a Daypo">
           ${enlaces.map((enlace) => `
             <a class="daypo-card" href="${escapar(enlace.url)}" target="_blank" rel="noopener noreferrer">
               <div>
                 <div class="daypo-badges">
-                  <span class="priority-badge ${enlace.prioridad === "Muy importante" ? "important" : "recommended"}">${escapar(enlace.prioridad)}</span>
-                  <span class="import-badge ${enlace.importado ? "done" : "pending"}">${enlace.importado ? "Importado" : "Pendiente"}</span>
+                  ${enlace.prioridad ? `<span class="priority-badge ${enlace.prioridad === "Muy importante" ? "important" : "recommended"}">${escapar(enlace.prioridad)}</span>` : ""}
+                  <span class="import-badge ${enlace.importado || enlace.edicionPropia ? "done" : "pending"}">${enlace.importado ? "Importado" : enlace.edicionPropia ? "Con práctica propia" : "Pendiente"}</span>
                 </div>
                 <h3>${escapar(enlace.titulo)}</h3>
                 <p>${enlace.preguntas} preguntas en la fuente</p>
