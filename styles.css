@@ -121,7 +121,6 @@ button.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shado
 .test-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: .77rem; }
 .test-actions { min-width: 185px; }
-.test-link { display: inline-block; text-align: center; text-decoration: none; }
 .extra-practice { margin-top: 24px; }
 .extra-practice summary { width: fit-content; color: var(--accent-dark); font-weight: 700; cursor: pointer; }
 .extra-practice .test-list { margin-top: 14px; }
@@ -138,9 +137,6 @@ button.subject-card:hover { transform: translateY(-4px); box-shadow: var(--shado
 .catalog-heading > div { min-width: 0; }
 .catalog-heading .section-description { margin-top: 6px; }
 .daypo-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.daypo-heading { flex-wrap: wrap; justify-content: space-between; }
-.daypo-heading .test-link { width: auto; }
-.daypo-frame { display: block; width: 100%; height: max(580px, 76dvh); background: white; border: 1px solid var(--line); border-radius: var(--radius); }
 .daypo-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none; display: flex; justify-content: space-between; gap: 16px; transition: transform .18s, border-color .18s, box-shadow .18s; }
 .daypo-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow); }
 .daypo-card h3 { margin: 13px 0 6px; font-size: 1rem; line-height: 1.35; }

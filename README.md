@@ -2,7 +2,7 @@
 
 Aplicación web estática para practicar preguntas tipo test de las asignaturas de ASIR.
 
-La web incluye 11 tests locales con 766 preguntas y un catálogo de 27 enlaces a Daypo. En ASO, los tres botones «Hacer test completo» muestran los Daypo originales dentro de la web. Daypo se encarga de la corrección y de los resultados de sus propios tests. Las prácticas complementarias se conservan debajo del repaso de ASO. Las etiquetas de relevancia se muestran cuando constan en Notion.
+La web incluye 11 tests principales con 1.043 preguntas y un catálogo de 27 enlaces a Daypo. Los tres bancos nuevos de ASO contienen 154, 174 y 39 preguntas reformuladas, con corrección y repaso en ASIR Test Lab. Las prácticas complementarias también están disponibles en ASO. Las etiquetas de relevancia se muestran cuando constan en Notion.
 
 ## Publicación
 

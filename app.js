@@ -113,7 +113,8 @@
   function renderInicio() {
     document.title = "ASIR Test Lab";
     const progreso = leerProgreso();
-    const totalPreguntas = data.tests.reduce((total, test) => total + test.preguntas.length, 0);
+    const principales = data.tests.filter((test) => !test.complementaria);
+    const totalPreguntas = principales.reduce((total, test) => total + test.preguntas.length, 0);
     const totalEnlaces = data.enlacesDaypo?.length || 0;
     app.innerHTML = `
       <section class="hero">
@@ -124,18 +125,16 @@
 
       <div class="section-head">
         <h2>Asignaturas</h2>
-        <p>${data.tests.length} tests interactivos · ${totalPreguntas} preguntas · ${totalEnlaces} Daypo catalogados</p>
+        <p>${principales.length} tests interactivos · ${totalPreguntas} preguntas · ${totalEnlaces} Daypo catalogados</p>
       </div>
       <section class="subject-grid" aria-label="Listado de asignaturas">
         ${data.asignaturas.map((asignatura) => {
-          const tests = data.tests.filter((test) => test.asignaturaId === asignatura.id);
+          const tests = principales.filter((test) => test.asignaturaId === asignatura.id);
           const enlaces = (data.enlacesDaypo || []).filter((enlace) => enlace.asignaturaId === asignatura.id);
           const intentos = tests.reduce((total, test) => total + (progreso[test.id]?.intentos || 0), 0);
           const tieneContenido = tests.length || enlaces.length;
-          const disponibles = tests.filter((test) => !obtenerReferenciaDaypo(test)?.enWeb).length
-            + enlaces.filter((enlace) => enlace.enWeb).length;
           const resumen = tests.length
-            ? `${disponibles} test${disponibles === 1 ? "" : "s"} · ${intentos} intento${intentos === 1 ? "" : "s"}`
+            ? `${tests.length} test${tests.length === 1 ? "" : "s"} · ${intentos} intento${intentos === 1 ? "" : "s"}`
             : `${enlaces.length} Daypo pendiente${enlaces.length === 1 ? "" : "s"}`;
           const contenido = `
             <span class="subject-code">${escapar(asignatura.codigo)}</span>
@@ -159,11 +158,10 @@
     const progreso = leerProgreso();
     const repaso = obtenerTestRepaso(asignaturaId);
     const importados = enlaces.filter((enlace) => enlace.importado).length;
-    const daypoEnWeb = enlaces.filter((enlace) => enlace.enWeb);
-    const pendientesDaypo = enlaces.length - importados - daypoEnWeb.length;
-    const pruebasLocales = tests.filter((test) => !obtenerReferenciaDaypo(test)?.enWeb);
-    const practicas = tests.filter((test) => obtenerReferenciaDaypo(test)?.enWeb);
-    const disponibles = pruebasLocales.length + daypoEnWeb.length;
+    const pendientesDaypo = enlaces.length - importados;
+    const pruebasLocales = tests.filter((test) => !test.complementaria);
+    const practicas = tests.filter((test) => test.complementaria);
+    const disponibles = pruebasLocales.length;
     const pendientes = repaso.preguntas.length;
     let textoRepaso = "Aquí aparecerán las preguntas que falles o añadas al repaso.";
     if (repaso.guardadoNoDisponible) textoRepaso = "No se puede acceder a las preguntas guardadas en este navegador.";
@@ -180,7 +178,7 @@
               <h3>${escapar(test.titulo)}</h3>
               ${referencia?.prioridad ? `<span class="priority-badge ${referencia.prioridad === "Muy importante" ? "important" : "recommended"}">${escapar(referencia.prioridad)}</span>` : ""}
             </div>
-            ${test.fuente ? `<p class="test-source-name">${referencia?.enWeb ? "Práctica complementaria ·" : "Banco independiente ·"} ${escapar(test.fuente.nombre)}</p>` : ""}
+            ${test.fuente ? `<p class="test-source-name">${test.complementaria ? "Práctica complementaria ·" : "Banco independiente ·"} ${escapar(test.fuente.nombre)}</p>` : ""}
             <p>${escapar(test.descripcion)}</p>
             <div class="test-tags">
               <span class="tag">${test.preguntas.length} preguntas</span>
@@ -213,17 +211,6 @@
       </div>
       <section class="test-list">
         ${disponibles ? pruebasLocales.map(renderTarjetaLocal).join("") : '<div class="empty-state">Todavía no hay tests en esta asignatura.</div>'}
-        ${daypoEnWeb.map((enlace) => `
-          <article class="test-card">
-            <div>
-              <h3>${escapar(enlace.titulo)}</h3>
-              <p class="test-source-name">Test original de Daypo</p>
-              <div class="test-tags"><span class="tag">${enlace.preguntas} preguntas</span></div>
-            </div>
-            <div class="test-actions">
-              <a class="primary-button test-link" href="#/daypo/${escapar(enlace.id)}">Hacer test completo</a>
-            </div>
-          </article>`).join("")}
         ${tests.length ? `
           <article class="test-card review-card">
             <div>
@@ -247,7 +234,7 @@
             <h2>Todos los Daypo de la asignatura</h2>
             <p class="section-description">Abre cada banco en Daypo. Cuando consta en Notion, verás su relevancia.</p>
           </div>
-          <p>${importados} importado${importados === 1 ? "" : "s"}${daypoEnWeb.length ? ` · ${daypoEnWeb.length} integrados` : ""}${pendientesDaypo ? ` · ${pendientesDaypo} pendiente${pendientesDaypo === 1 ? "" : "s"}` : ""}</p>
+          <p>${importados} disponible${importados === 1 ? "" : "s"} en la web${pendientesDaypo ? ` · ${pendientesDaypo} pendiente${pendientesDaypo === 1 ? "" : "s"}` : ""}</p>
         </div>
         <section class="daypo-list" aria-label="Enlaces a Daypo">
           ${enlaces.map((enlace) => `
@@ -255,7 +242,7 @@
               <div>
                 <div class="daypo-badges">
                   ${enlace.prioridad ? `<span class="priority-badge ${enlace.prioridad === "Muy importante" ? "important" : "recommended"}">${escapar(enlace.prioridad)}</span>` : ""}
-                  <span class="import-badge ${enlace.importado || enlace.enWeb ? "done" : "pending"}">${enlace.importado ? "Importado" : enlace.enWeb ? "Test completo" : "Pendiente"}</span>
+                  <span class="import-badge ${enlace.importado ? "done" : "pending"}">${enlace.importado ? "Disponible en la web" : "Pendiente"}</span>
                 </div>
                 <h3>${escapar(enlace.titulo)}</h3>
                 <p>${enlace.preguntas} preguntas en la fuente</p>
@@ -263,29 +250,6 @@
               <span class="external-mark" aria-hidden="true">↗</span>
             </a>`).join("")}
         </section>` : ""}`;
-  }
-
-  function renderDaypo(enlace) {
-    if (!enlace?.enWeb) return renderNoEncontrado();
-    const asignatura = data.asignaturas.find((item) => item.id === enlace.asignaturaId);
-    if (!asignatura) return renderNoEncontrado();
-    const urlTest = `${normalizarUrlDaypo(enlace.url)}#test`;
-    document.title = `${enlace.titulo} · ASIR Test Lab`;
-
-    app.innerHTML = `
-      <nav class="breadcrumb" aria-label="Migas de pan">
-        <button class="link-button" data-subject="${escapar(asignatura.id)}">${escapar(asignatura.codigo)}</button><span>/</span><span>Test original</span>
-      </nav>
-      <header class="page-heading daypo-heading">
-        <div>
-          <h1>${escapar(enlace.titulo)}</h1>
-          <p>${enlace.preguntas} preguntas · Daypo gestiona la corrección y el resultado.</p>
-        </div>
-        <a class="secondary-button test-link" href="${escapar(urlTest)}" target="_blank" rel="noopener noreferrer">Abrir en Daypo ↗</a>
-      </header>
-      <iframe class="daypo-frame" src="${escapar(urlTest)}" title="${escapar(enlace.titulo)} · Test original de Daypo" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-    app.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
   }
 
   function renderPreparacion(test) {
@@ -547,7 +511,10 @@
     if (!partes.length) return renderInicio();
     if (partes[0] === "asignatura" && partes[1]) return renderAsignatura(partes[1]);
     if (partes[0] === "test" && partes[1]) return renderPreparacion(data.tests.find((test) => test.id === partes[1]));
-    if (partes[0] === "daypo" && partes[1]) return renderDaypo(data.enlacesDaypo?.find((enlace) => enlace.id === partes[1]));
+    if (partes[0] === "daypo" && partes[1]?.startsWith("daypo-")) {
+      const testId = `${partes[1].slice(6)}-daypo`;
+      return renderPreparacion(data.tests.find((test) => test.id === testId));
+    }
     if (partes[0] === "repaso" && partes[1]) return renderPreparacion(obtenerTestRepaso(partes[1]));
     return renderNoEncontrado();
   }
