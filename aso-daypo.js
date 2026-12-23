@@ -2609,7 +2609,7 @@
       "preguntas": 154,
       "url": "https://www.daypo.com/preparacion-examen-aso.html",
       "importado": false,
-      "edicionPropia": true
+      "enWeb": true
     },
     {
       "id": "daypo-aso-administracion-asir",
@@ -2618,7 +2618,7 @@
       "preguntas": 174,
       "url": "https://www.daypo.com/administracion-sistemas-operativos-asir.html",
       "importado": false,
-      "edicionPropia": true
+      "enWeb": true
     },
     {
       "id": "daypo-aso-administracion-marta",
@@ -2627,7 +2627,7 @@
       "preguntas": 39,
       "url": "https://www.daypo.com/administracion-sistemas-operativos-36.html",
       "importado": false,
-      "edicionPropia": true
+      "enWeb": true
     }
   ];
   data.enlacesDaypo ??= [];
