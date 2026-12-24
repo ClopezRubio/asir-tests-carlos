@@ -156,8 +156,10 @@
     const enlaces = (data.enlacesDaypo || []).filter((enlace) => enlace.asignaturaId === asignaturaId);
     const progreso = leerProgreso();
     const repaso = obtenerTestRepaso(asignaturaId);
-    const importados = enlaces.filter((enlace) => enlace.importado).length;
-    const pendientesDaypo = enlaces.length - importados;
+    const examenDaypo = enlaces.find((enlace) => enlace.id === "daypo-10" && !enlace.importado);
+    const catalogo = enlaces.filter((enlace) => enlace !== examenDaypo);
+    const importados = catalogo.filter((enlace) => enlace.importado).length;
+    const pendientesDaypo = catalogo.length - importados;
     const pendientes = repaso.preguntas.length;
     let textoRepaso = "Aquí aparecerán las preguntas que falles o añadas al repaso.";
     if (repaso.guardadoNoDisponible) textoRepaso = "No se puede acceder a las preguntas guardadas en este navegador.";
@@ -192,6 +194,19 @@
         </article>`;
     };
 
+    const renderTarjetaDaypo = (enlace, destacado = false) => `
+      <a class="daypo-card" href="${escapar(enlace.url)}" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="daypo-badges">
+            ${enlace.prioridad ? `<span class="priority-badge ${enlace.prioridad === "Muy importante" ? "important" : "recommended"}">${escapar(enlace.prioridad)}</span>` : ""}
+            <span class="import-badge ${enlace.importado ? "done" : "pending"}">${destacado ? "Daypo · Martiruli" : enlace.importado ? "Disponible en la web" : "Pendiente"}</span>
+          </div>
+          <h3>${escapar(enlace.titulo)}</h3>
+          <p>${enlace.preguntas} preguntas${destacado ? "" : " en la fuente"}</p>
+        </div>
+        ${destacado ? '<span class="tag">Abrir en Daypo</span>' : '<span class="external-mark" aria-hidden="true">↗</span>'}
+      </a>`;
+
     app.innerHTML = `
       <nav class="breadcrumb" aria-label="Migas de pan">
         <button class="link-button" data-action="home">Asignaturas</button><span>/</span><span>${escapar(asignatura.codigo)}</span>
@@ -205,10 +220,11 @@
       </header>
       <div class="section-head">
         <h2>Tests disponibles</h2>
-        <p>${tests.length} encontrado${tests.length === 1 ? "" : "s"}</p>
+        <p>${tests.length} encontrado${tests.length === 1 ? "" : "s"}${examenDaypo ? " · 1 en Daypo" : ""}</p>
       </div>
       <section class="test-list">
         ${tests.length ? tests.map(renderTarjetaLocal).join("") : '<div class="empty-state">Todavía no hay tests en esta asignatura.</div>'}
+        ${examenDaypo ? renderTarjetaDaypo(examenDaypo, true) : ""}
         ${tests.length ? `
           <article class="test-card review-card">
             <div>
@@ -221,27 +237,16 @@
           </article>` : ""}
       </section>
       ${tests.length ? '<p class="source-note">El repaso reúne las preguntas que falles y las que añadas desde cada test.</p>' : ""}
-      ${enlaces.length ? `
+      ${catalogo.length ? `
         <div class="section-head catalog-heading">
           <div>
-            <h2>Todos los Daypo de la asignatura</h2>
+            <h2>${examenDaypo ? "Más tests de Daypo" : "Todos los Daypo de la asignatura"}</h2>
             <p class="section-description">Abre cada banco en Daypo. Cuando consta en Notion, verás su relevancia.</p>
           </div>
           <p>${importados} disponible${importados === 1 ? "" : "s"} en la web${pendientesDaypo ? ` · ${pendientesDaypo} pendiente${pendientesDaypo === 1 ? "" : "s"}` : ""}</p>
         </div>
         <section class="daypo-list" aria-label="Enlaces a Daypo">
-          ${enlaces.map((enlace) => `
-            <a class="daypo-card" href="${escapar(enlace.url)}" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="daypo-badges">
-                  ${enlace.prioridad ? `<span class="priority-badge ${enlace.prioridad === "Muy importante" ? "important" : "recommended"}">${escapar(enlace.prioridad)}</span>` : ""}
-                  <span class="import-badge ${enlace.importado ? "done" : "pending"}">${enlace.importado ? "Disponible en la web" : "Pendiente"}</span>
-                </div>
-                <h3>${escapar(enlace.titulo)}</h3>
-                <p>${enlace.preguntas} preguntas en la fuente</p>
-              </div>
-              <span class="external-mark" aria-hidden="true">↗</span>
-            </a>`).join("")}
+          ${catalogo.map((enlace) => renderTarjetaDaypo(enlace)).join("")}
         </section>` : ""}`;
   }
 
