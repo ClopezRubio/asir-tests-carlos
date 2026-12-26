@@ -329,8 +329,8 @@
       "id": "iaw-asir-jaycee-original",
       "asignaturaId": "iaw",
       "titulo": "Implantación de aplicaciones web - ASIR · JayCee",
-      "descripcion": "Banco original de Daypo con la clave de corrección de su autor.",
-      "actualizado": "23/12/2026",
+      "descripcion": "Banco de JayCee con explicaciones y correcciones basadas en el manual de ILERNA.",
+      "actualizado": "26/12/2026",
       "fuente": {
         "nombre": "Daypo de JayCee",
         "url": "https://www.daypo.com/implantacion-aplicaciones-web-asir.html"
