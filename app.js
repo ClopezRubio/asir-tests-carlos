@@ -295,7 +295,7 @@
   function prepararPreguntas(preguntas, aleatorio = true) {
     const preparadas = preguntas.map((pregunta) => {
       const posiciones = pregunta.respuestas.map((_, indice) => indice);
-      const orden = aleatorio ? barajar(posiciones) : posiciones;
+      const orden = aleatorio && !pregunta.mantenerOrdenRespuestas ? barajar(posiciones) : posiciones;
       return {
         ...pregunta,
         respuestas: orden.map((indice) => pregunta.respuestas[indice]),
