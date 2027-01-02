@@ -322,6 +322,7 @@
     sesion = {
       test,
       preguntas,
+      guardarProgreso: !test.esRepaso && preguntasPersonalizadas === null,
       indice: 0,
       aciertos: 0,
       fallos: 0,
@@ -479,7 +480,7 @@
     sesion.terminada = true;
     const total = sesion.preguntas.length;
     const porcentaje = Math.round((sesion.aciertos / total) * 100);
-    if (!test.esRepaso) guardarResultado(test.id, porcentaje);
+    if (sesion.guardarProgreso) guardarResultado(test.id, porcentaje);
     document.title = `Resultado: ${porcentaje}% · ASIR Test Lab`;
     const mensaje = porcentaje >= 90 ? "Dominio excelente" : porcentaje >= 70 ? "Vas por muy buen camino" : porcentaje >= 50 ? "Buena base, toca afianzar" : "Ahora sabes qué debes repasar";
 
